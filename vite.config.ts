@@ -1,0 +1,33 @@
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
+import type { Plugin } from 'vite';
+
+// Precache the complete hashed bundle, including the solver worker. Each build
+// has an isolated cache; a waiting worker activates on the next app launch.
+function offlineShell(): Plugin {
+  return {
+    name: 'offline-shell',
+    generateBundle(_, bundle) {
+      const assets = ['./', './index.html', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png', './manifest.webmanifest',
+        ...Object.keys(bundle).map((name) => `./${name}`)];
+      this.emitFile({ type: 'asset', fileName: 'sw.js', source: `
+const PREFIX = 'sea-battle:' + self.registration.scope + ':';
+const CACHE = PREFIX + ${JSON.stringify(Date.now().toString(36))};
+const ASSETS = ${JSON.stringify(assets)};
+self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))));
+self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key))))));
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
+  // Static same-origin assets are identical regardless of Origin request header.
+  // Preview/CDN Vary: Origin must not defeat the cross-origin-mode module cache.
+  event.respondWith(caches.open(CACHE).then(async cache => (await cache.match(event.request, { ignoreVary: true })) || fetch(event.request)));
+});` });
+    },
+  };
+}
+
+export default defineConfig({
+  base: process.env.VITE_BASE_PATH || '/sea-battle-solver/',
+  plugins: [react(), offlineShell()],
+  test: { environment: 'jsdom', setupFiles: ['src/test/setup.ts'], include: ['src/**/*.test.{ts,tsx}'] },
+});

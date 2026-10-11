@@ -1,0 +1,3771 @@
+{
+  "createdAt": "2026-10-11T12:02:01.414Z",
+  "environment": {
+    "node": "v24.21.0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700F",
+    "platform": "linux",
+    "viewport": 390,
+    "deviceEmulation": "iPhone 13",
+    "physicalMobile": false,
+    "cpuThrottling": false
+  },
+  "workerFile": "solver.worker-DLG6D_GF.js",
+  "rows": [
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "state": "opening",
+      "maxNodes": 8000,
+      "samples": [
+        {
+          "solverMs": 13.100000001490116,
+          "roundTripMs": 26,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.200000002980232,
+          "roundTripMs": 18.30000000447035,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.800000004470348,
+          "roundTripMs": 18.099999994039536,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14.5,
+          "roundTripMs": 23.600000001490116,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 16.600000001490116,
+          "roundTripMs": 34.899999998509884,
+          "ticks": 13,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.600000001490116,
+          "roundTripMs": 19.399999998509884,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.100000001490116,
+          "roundTripMs": 17.700000002980232,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.399999998509884,
+          "roundTripMs": 18.100000001490116,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15.300000004470348,
+          "roundTripMs": 22.5,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.100000001490116,
+          "roundTripMs": 22,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.100000001490116,
+          "roundTripMs": 18.5,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14.700000002980232,
+          "roundTripMs": 21.5,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14,
+          "roundTripMs": 27.69999999552965,
+          "ticks": 11,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7.600000001490116,
+          "roundTripMs": 15.800000004470348,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.700000002980232,
+          "roundTripMs": 18.799999997019768,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.600000001490116,
+          "roundTripMs": 15.100000001490116,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.700000002980232,
+          "roundTripMs": 17.100000001490116,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6.299999997019768,
+          "roundTripMs": 14.199999995529652,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7.600000001490116,
+          "roundTripMs": 12.100000001490116,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.200000002980232,
+          "roundTripMs": 23.399999998509884,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.600000001490116,
+          "roundTripMs": 19.600000001490116,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.600000001490116,
+          "roundTripMs": 24.700000002980232,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.899999998509884,
+          "roundTripMs": 20.19999999552965,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.399999998509884,
+          "roundTripMs": 20.200000002980232,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.699999995529652,
+          "roundTripMs": 21.899999998509884,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14.699999995529652,
+          "roundTripMs": 22.100000001490116,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 17.30000000447035,
+          "roundTripMs": 35.69999999552965,
+          "ticks": 13,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.599999994039536,
+          "roundTripMs": 22.600000001490116,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.299999997019768,
+          "roundTripMs": 14.100000001490116,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.600000001490116,
+          "roundTripMs": 15.700000002980232,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.199999995529652,
+          "roundTripMs": 12.599999994039536,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15.5,
+          "roundTripMs": 24.5,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.700000002980232,
+          "roundTripMs": 23.400000005960464,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15.200000002980232,
+          "roundTripMs": 23.5,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6.700000002980232,
+          "roundTripMs": 13,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6.699999995529652,
+          "roundTripMs": 12.699999995529652,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6.899999998509884,
+          "roundTripMs": 11.700000002980232,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7.9000000059604645,
+          "roundTripMs": 13.600000001490116,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10,
+          "roundTripMs": 17.69999999552965,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 16,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6.5,
+          "roundTripMs": 13.5,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 5.899999998509884,
+          "roundTripMs": 10.200000002980232,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 5.700000002980232,
+          "roundTripMs": 11.599999994039536,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.300000004470348,
+          "roundTripMs": 16.900000005960464,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6.600000001490116,
+          "roundTripMs": 13.800000004470348,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.099999994039536,
+          "roundTripMs": 18.299999997019768,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.899999998509884,
+          "roundTripMs": 15.899999998509884,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.100000001490116,
+          "roundTripMs": 15.800000004470348,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.400000005960464,
+          "roundTripMs": 14.599999994039536,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.200000002980232,
+          "roundTripMs": 13.700000002980232,
+          "ticks": 7,
+          "method": "Heuristic"
+        }
+      ],
+      "solverP50": 10.650000002235174,
+      "solverP95": 15.410000002011657,
+      "roundTripP50": 18.099999997764826,
+      "roundTripP95": 26.934999997541304,
+      "samplesWithHeartbeat": 50
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "state": "opening",
+      "maxNodes": 80000,
+      "samples": [
+        {
+          "solverMs": 25.5,
+          "roundTripMs": 32.600000001490116,
+          "ticks": 12,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14.5,
+          "roundTripMs": 23.899999998509884,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.799999997019768,
+          "roundTripMs": 17,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.399999998509884,
+          "roundTripMs": 14.400000005960464,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 15.399999998509884,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.799999997019768,
+          "roundTripMs": 14.799999997019768,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.5,
+          "roundTripMs": 14.200000002980232,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.900000005960464,
+          "roundTripMs": 16.100000001490116,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.5,
+          "roundTripMs": 14.799999997019768,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.700000002980232,
+          "roundTripMs": 16.100000001490116,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15.799999997019768,
+          "roundTripMs": 20.399999998509884,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.200000002980232,
+          "roundTripMs": 16.200000002980232,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20.80000000447035,
+          "roundTripMs": 25.599999994039536,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.300000004470348,
+          "roundTripMs": 17.700000002980232,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15.700000002980232,
+          "roundTripMs": 20,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15.100000001490116,
+          "roundTripMs": 19.600000001490116,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 18.899999998509884,
+          "roundTripMs": 23.19999999552965,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15.399999998509884,
+          "roundTripMs": 22.600000001490116,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.699999995529652,
+          "roundTripMs": 15.299999997019768,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.200000002980232,
+          "roundTripMs": 14.600000001490116,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.700000002980232,
+          "roundTripMs": 14.800000004470348,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14,
+          "roundTripMs": 17.799999997019768,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 17.399999998509884,
+          "roundTripMs": 22,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14.200000002980232,
+          "roundTripMs": 19.799999997019768,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.899999998509884,
+          "roundTripMs": 15.600000001490116,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.900000005960464,
+          "roundTripMs": 13.700000002980232,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.600000001490116,
+          "roundTripMs": 14.5,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14.399999998509884,
+          "roundTripMs": 18.69999999552965,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 18.299999997019768,
+          "roundTripMs": 24.200000002980232,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15.399999998509884,
+          "roundTripMs": 19.399999998509884,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 17.200000002980232,
+          "roundTripMs": 22.100000001490116,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14.100000001490116,
+          "roundTripMs": 17.899999998509884,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 17.100000001490116,
+          "roundTripMs": 21.600000001490116,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19.100000001490116,
+          "roundTripMs": 25.299999997019768,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.299999997019768,
+          "roundTripMs": 14.100000001490116,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15.199999995529652,
+          "roundTripMs": 19.299999997019768,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15.399999998509884,
+          "roundTripMs": 20.200000002980232,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 16.600000001490116,
+          "roundTripMs": 21.600000001490116,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 16.5,
+          "roundTripMs": 20.100000001490116,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 17.30000000447035,
+          "roundTripMs": 23,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.5,
+          "roundTripMs": 14.800000004470348,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 17.30000000447035,
+          "roundTripMs": 21.799999997019768,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 29.600000001490116,
+          "roundTripMs": 41.600000001490116,
+          "ticks": 14,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.699999995529652,
+          "roundTripMs": 16.399999998509884,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 14.600000001490116,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.100000001490116,
+          "roundTripMs": 16.700000002980232,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 16.799999997019768,
+          "roundTripMs": 22.599999994039536,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.600000001490116,
+          "roundTripMs": 16.5,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.100000001490116,
+          "roundTripMs": 17.5,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14.800000004470348,
+          "roundTripMs": 20.5,
+          "ticks": 9,
+          "method": "Heuristic"
+        }
+      ],
+      "solverP50": 14.150000002235174,
+      "solverP95": 20.035000003129237,
+      "roundTripP50": 18.299999997019768,
+      "roundTripP95": 25.46499999538064,
+      "samplesWithHeartbeat": 50
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "state": "targeting",
+      "maxNodes": 8000,
+      "samples": [
+        {
+          "solverMs": 11.299999997019768,
+          "roundTripMs": 21,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.699999995529652,
+          "roundTripMs": 18.5,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7.5999999940395355,
+          "roundTripMs": 16.5,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6.799999997019768,
+          "roundTripMs": 15.100000001490116,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7.5999999940395355,
+          "roundTripMs": 13.299999997019768,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14.799999997019768,
+          "roundTripMs": 28.700000002980232,
+          "ticks": 11,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15.099999994039536,
+          "roundTripMs": 29.399999998509884,
+          "ticks": 11,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.199999995529652,
+          "roundTripMs": 19.399999998509884,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6.5,
+          "roundTripMs": 12.299999997019768,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.100000001490116,
+          "roundTripMs": 15.5,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.800000004470348,
+          "roundTripMs": 26.100000001490116,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.100000001490116,
+          "roundTripMs": 21.700000002980232,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7.200000002980232,
+          "roundTripMs": 13.699999995529652,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.700000002980232,
+          "roundTripMs": 22.30000000447035,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7.300000004470348,
+          "roundTripMs": 13.199999995529652,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.899999998509884,
+          "roundTripMs": 15.200000002980232,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.699999995529652,
+          "roundTripMs": 25,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6.100000001490116,
+          "roundTripMs": 14.700000002980232,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14.399999998509884,
+          "roundTripMs": 25.599999994039536,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6.799999997019768,
+          "roundTripMs": 16.100000001490116,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.799999997019768,
+          "roundTripMs": 17.700000002980232,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.700000002980232,
+          "roundTripMs": 24.399999998509884,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 24.799999997019768,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 22.100000001490116,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.099999994039536,
+          "roundTripMs": 24.399999998509884,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6.9000000059604645,
+          "roundTripMs": 17.200000002980232,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6.5,
+          "roundTripMs": 11.600000001490116,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.299999997019768,
+          "roundTripMs": 17.100000001490116,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 4.600000001490116,
+          "roundTripMs": 11.799999997019768,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 4.399999998509884,
+          "roundTripMs": 8.800000004470348,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 4.5,
+          "roundTripMs": 8.299999997019768,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 5.9000000059604645,
+          "roundTripMs": 12.399999998509884,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6.700000002980232,
+          "roundTripMs": 11.800000004470348,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.700000002980232,
+          "roundTripMs": 20.600000001490116,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.799999997019768,
+          "roundTripMs": 25.799999997019768,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.699999995529652,
+          "roundTripMs": 26,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 5.5,
+          "roundTripMs": 14.200000002980232,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 5.299999997019768,
+          "roundTripMs": 9.399999998509884,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.299999997019768,
+          "roundTripMs": 19.5,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.099999994039536,
+          "roundTripMs": 25.69999999552965,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.600000001490116,
+          "roundTripMs": 22.30000000447035,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.599999994039536,
+          "roundTripMs": 20.69999999552965,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.5,
+          "roundTripMs": 15.399999998509884,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.600000001490116,
+          "roundTripMs": 21.700000002980232,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 16.19999999552965,
+          "roundTripMs": 25.899999998509884,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.699999995529652,
+          "roundTripMs": 29.5,
+          "ticks": 11,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 14.800000004470348,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 16,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.899999998509884,
+          "roundTripMs": 23.599999994039536,
+          "ticks": 10,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6.800000004470348,
+          "roundTripMs": 16,
+          "ticks": 8,
+          "method": "Heuristic"
+        }
+      ],
+      "solverP50": 8.949999999254942,
+      "solverP95": 14.61999999769032,
+      "roundTripP50": 18.100000001490116,
+      "roundTripP95": 27.530000002309674,
+      "samplesWithHeartbeat": 50
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "state": "targeting",
+      "maxNodes": 80000,
+      "samples": [
+        {
+          "solverMs": 16.399999998509884,
+          "roundTripMs": 20.899999998509884,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 18.700000002980232,
+          "roundTripMs": 26.30000000447035,
+          "ticks": 11,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.800000004470348,
+          "roundTripMs": 13,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.5,
+          "roundTripMs": 12.099999994039536,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.100000001490116,
+          "roundTripMs": 13.400000005960464,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15.199999995529652,
+          "roundTripMs": 19.700000002980232,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.200000002980232,
+          "roundTripMs": 18.600000001490116,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.799999997019768,
+          "roundTripMs": 14.299999997019768,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.199999995529652,
+          "roundTripMs": 14.399999998509884,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.600000001490116,
+          "roundTripMs": 14.300000004470348,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14.699999995529652,
+          "roundTripMs": 18.899999998509884,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14.300000004470348,
+          "roundTripMs": 18.700000002980232,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19.30000000447035,
+          "roundTripMs": 27.5,
+          "ticks": 11,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.5,
+          "roundTripMs": 12.199999995529652,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.5,
+          "roundTripMs": 11.700000002980232,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.600000001490116,
+          "roundTripMs": 12.100000001490116,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.800000004470348,
+          "roundTripMs": 16.099999994039536,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.100000001490116,
+          "roundTripMs": 12.400000005960464,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.600000001490116,
+          "roundTripMs": 16,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.700000002980232,
+          "roundTripMs": 12.899999998509884,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.399999998509884,
+          "roundTripMs": 17,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.400000005960464,
+          "roundTripMs": 16.69999999552965,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.300000004470348,
+          "roundTripMs": 17.400000005960464,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.299999997019768,
+          "roundTripMs": 17.19999999552965,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.5,
+          "roundTripMs": 17.899999998509884,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15.700000002980232,
+          "roundTripMs": 20.30000000447035,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 15.599999994039536,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.299999997019768,
+          "roundTripMs": 15.700000002980232,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.899999998509884,
+          "roundTripMs": 13.5,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.5,
+          "roundTripMs": 12.299999997019768,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.5,
+          "roundTripMs": 13.600000001490116,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.600000001490116,
+          "roundTripMs": 15.700000002980232,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12.299999997019768,
+          "roundTripMs": 17.19999999552965,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.399999998509884,
+          "roundTripMs": 13.200000002980232,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.199999995529652,
+          "roundTripMs": 13.399999998509884,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.5,
+          "roundTripMs": 14.399999998509884,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.300000004470348,
+          "roundTripMs": 11.800000004470348,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.100000001490116,
+          "roundTripMs": 11.399999998509884,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.899999998509884,
+          "roundTripMs": 14,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10,
+          "roundTripMs": 15.5,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.799999997019768,
+          "roundTripMs": 14.599999994039536,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14.799999997019768,
+          "roundTripMs": 19.200000002980232,
+          "ticks": 9,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.799999997019768,
+          "roundTripMs": 14.5,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 17.299999997019768,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10.899999998509884,
+          "roundTripMs": 16,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8.5,
+          "roundTripMs": 12.300000004470348,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.100000001490116,
+          "roundTripMs": 14.100000001490116,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9.800000004470348,
+          "roundTripMs": 14.099999994039536,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11.099999994039536,
+          "roundTripMs": 15,
+          "ticks": 8,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13.700000002980232,
+          "roundTripMs": 18.399999998509884,
+          "ticks": 9,
+          "method": "Heuristic"
+        }
+      ],
+      "solverP50": 10.699999999254942,
+      "solverP95": 16.08500000052154,
+      "roundTripP50": 14.799999997019768,
+      "roundTripP95": 20.63000000119209,
+      "samplesWithHeartbeat": 50
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "state": "exact",
+      "maxNodes": 8000,
+      "samples": [
+        {
+          "solverMs": 1.5,
+          "roundTripMs": 7.399999998509884,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.6999999955296516,
+          "roundTripMs": 9.399999998509884,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.2000000029802322,
+          "roundTripMs": 7.200000002980232,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.1999999955296516,
+          "roundTripMs": 6.600000001490116,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.0999999940395355,
+          "roundTripMs": 11,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.4000000059604645,
+          "roundTripMs": 13.5,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.5999999940395355,
+          "roundTripMs": 9.5,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.4000000059604645,
+          "roundTripMs": 8.399999998509884,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2999999970197678,
+          "roundTripMs": 9.600000001490116,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2000000029802322,
+          "roundTripMs": 12.800000004470348,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.100000001490116,
+          "roundTripMs": 15.399999998509884,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.7999999970197678,
+          "roundTripMs": 14.5,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2000000029802322,
+          "roundTripMs": 16.100000001490116,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.7999999970197678,
+          "roundTripMs": 18.299999997019768,
+          "ticks": 9,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.600000001490116,
+          "roundTripMs": 23.5,
+          "ticks": 10,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.6999999955296516,
+          "roundTripMs": 15.899999998509884,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.5,
+          "roundTripMs": 14,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.399999998509884,
+          "roundTripMs": 16.5,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.1999999955296516,
+          "roundTripMs": 16.5,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 16.799999997019768,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.5,
+          "roundTripMs": 11.900000005960464,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.7000000029802322,
+          "roundTripMs": 9.5,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.7999999970197678,
+          "roundTripMs": 12.199999995529652,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.399999998509884,
+          "roundTripMs": 16.100000001490116,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.399999998509884,
+          "roundTripMs": 17.100000001490116,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.399999998509884,
+          "roundTripMs": 18.19999999552965,
+          "ticks": 9,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.5,
+          "roundTripMs": 17.5,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2000000029802322,
+          "roundTripMs": 18.30000000447035,
+          "ticks": 9,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.2000000029802322,
+          "roundTripMs": 14.099999994039536,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.2999999970197678,
+          "roundTripMs": 7.5,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.399999998509884,
+          "roundTripMs": 8.600000001490116,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2999999970197678,
+          "roundTripMs": 15.5,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2000000029802322,
+          "roundTripMs": 16.399999998509884,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.1999999955296516,
+          "roundTripMs": 15.100000001490116,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.7999999970197678,
+          "roundTripMs": 18.100000001490116,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.6000000014901161,
+          "roundTripMs": 12,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.7999999970197678,
+          "roundTripMs": 10.5,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.7999999970197678,
+          "roundTripMs": 10.899999998509884,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2000000029802322,
+          "roundTripMs": 15.5,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2999999970197678,
+          "roundTripMs": 14.899999998509884,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.399999998509884,
+          "roundTripMs": 15.399999998509884,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.3000000044703484,
+          "roundTripMs": 15.899999998509884,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.600000001490116,
+          "roundTripMs": 15.900000005960464,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.8000000044703484,
+          "roundTripMs": 12.5,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.899999998509884,
+          "roundTripMs": 10.899999998509884,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.9000000059604645,
+          "roundTripMs": 15.799999997019768,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2999999970197678,
+          "roundTripMs": 13.100000001490116,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.6999999955296516,
+          "roundTripMs": 19.5,
+          "ticks": 9,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.399999998509884,
+          "roundTripMs": 16.600000001490116,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2,
+          "roundTripMs": 16.299999997019768,
+          "ticks": 8,
+          "method": "Exact"
+        }
+      ],
+      "solverP50": 2.9500000029802322,
+      "solverP95": 3.609999997541308,
+      "roundTripP50": 15,
+      "roundTripP95": 18.30000000111759,
+      "samplesWithHeartbeat": 50
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "state": "exact",
+      "maxNodes": 80000,
+      "samples": [
+        {
+          "solverMs": 6.5,
+          "roundTripMs": 22.5,
+          "ticks": 9,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.5999999940395355,
+          "roundTripMs": 17.69999999552965,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2,
+          "roundTripMs": 13.100000001490116,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4.100000001490116,
+          "roundTripMs": 13,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.4000000059604645,
+          "roundTripMs": 13,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.8999999985098839,
+          "roundTripMs": 13.100000001490116,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.5,
+          "roundTripMs": 11.299999997019768,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.1999999955296516,
+          "roundTripMs": 8.200000002980232,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.8000000044703484,
+          "roundTripMs": 13.200000002980232,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2000000029802322,
+          "roundTripMs": 13.199999995529652,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.399999998509884,
+          "roundTripMs": 17.700000002980232,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2999999970197678,
+          "roundTripMs": 15.799999997019768,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2999999970197678,
+          "roundTripMs": 16,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.5,
+          "roundTripMs": 17.399999998509884,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.7000000029802322,
+          "roundTripMs": 14.200000002980232,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.5,
+          "roundTripMs": 12,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 13,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.5,
+          "roundTripMs": 13.399999998509884,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2000000029802322,
+          "roundTripMs": 15.100000001490116,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.399999998509884,
+          "roundTripMs": 15.399999998509884,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.4000000059604645,
+          "roundTripMs": 14.199999995529652,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.8999999985098839,
+          "roundTripMs": 10.100000001490116,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.6000000014901161,
+          "roundTripMs": 9.800000004470348,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.7999999970197678,
+          "roundTripMs": 11.399999998509884,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.3999999985098839,
+          "roundTripMs": 7.699999995529652,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.399999998509884,
+          "roundTripMs": 14.100000001490116,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2999999970197678,
+          "roundTripMs": 16.100000001490116,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.7999999970197678,
+          "roundTripMs": 19.299999997019768,
+          "ticks": 9,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 12.899999998509884,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.8000000044703484,
+          "roundTripMs": 12.400000005960464,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2000000029802322,
+          "roundTripMs": 19.69999999552965,
+          "ticks": 9,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.100000001490116,
+          "roundTripMs": 16.600000001490116,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2000000029802322,
+          "roundTripMs": 17.599999994039536,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.1999999955296516,
+          "roundTripMs": 14.700000002980232,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2999999970197678,
+          "roundTripMs": 14.200000002980232,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2,
+          "roundTripMs": 13.199999995529652,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.4000000059604645,
+          "roundTripMs": 9.5,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.0999999940395355,
+          "roundTripMs": 12.100000001490116,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2999999970197678,
+          "roundTripMs": 16.5,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.5,
+          "roundTripMs": 18.200000002980232,
+          "ticks": 9,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.9000000059604645,
+          "roundTripMs": 20.5,
+          "ticks": 9,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2999999970197678,
+          "roundTripMs": 17.900000005960464,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.5,
+          "roundTripMs": 19.900000005960464,
+          "ticks": 9,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.7000000029802322,
+          "roundTripMs": 13.399999998509884,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1,
+          "roundTripMs": 5.199999995529652,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 1.0999999940395355,
+          "roundTripMs": 5.5,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2,
+          "roundTripMs": 8.800000004470348,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2.7000000029802322,
+          "roundTripMs": 11.600000001490116,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.600000001490116,
+          "roundTripMs": 16.5,
+          "ticks": 8,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3.2999999970197678,
+          "roundTripMs": 17.899999998509884,
+          "ticks": 8,
+          "method": "Exact"
+        }
+      ],
+      "solverP50": 3.099999997764826,
+      "solverP95": 3.7999999970197678,
+      "roundTripP50": 13.75,
+      "roundTripP95": 19.810000001266598,
+      "samplesWithHeartbeat": 50
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "state": "opening",
+      "maxNodes": 8000,
+      "samples": [
+        {
+          "solverMs": 9,
+          "roundTripMs": 11,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 11,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 11,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 11,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10,
+          "roundTripMs": 12,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 18,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 10,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 10,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 10,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 12,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        }
+      ],
+      "solverP50": 8,
+      "solverP95": 11.549999999999997,
+      "roundTripP50": 10,
+      "roundTripP95": 14,
+      "samplesWithHeartbeat": 50
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "state": "opening",
+      "maxNodes": 80000,
+      "samples": [
+        {
+          "solverMs": 20,
+          "roundTripMs": 23,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 22,
+          "roundTripMs": 25,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 23,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19,
+          "roundTripMs": 21,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 23,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19,
+          "roundTripMs": 20,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 23,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 18,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 21,
+          "roundTripMs": 23,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 22,
+          "roundTripMs": 24,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 21,
+          "roundTripMs": 23,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 21,
+          "roundTripMs": 24,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 21,
+          "roundTripMs": 23,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 24,
+          "roundTripMs": 26,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 21,
+          "roundTripMs": 23,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 21,
+          "roundTripMs": 24,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 21,
+          "roundTripMs": 24,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19,
+          "roundTripMs": 23,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19,
+          "roundTripMs": 20,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 23,
+          "roundTripMs": 25,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 24,
+          "roundTripMs": 27,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 21,
+          "roundTripMs": 23,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 23,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 23,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 21,
+          "roundTripMs": 23,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 24,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19,
+          "roundTripMs": 21,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 18,
+          "roundTripMs": 21,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 21,
+          "roundTripMs": 24,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 21,
+          "roundTripMs": 24,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 24,
+          "roundTripMs": 27,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 23,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 20,
+          "roundTripMs": 22,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 21,
+          "roundTripMs": 24,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 19,
+          "roundTripMs": 20,
+          "ticks": 7,
+          "method": "Heuristic"
+        }
+      ],
+      "solverP50": 20,
+      "solverP95": 23.549999999999997,
+      "roundTripP50": 23,
+      "roundTripP95": 25.549999999999997,
+      "samplesWithHeartbeat": 50
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "state": "targeting",
+      "maxNodes": 8000,
+      "samples": [
+        {
+          "solverMs": 7,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 10,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 10,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 10,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 10,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 10,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 10,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14,
+          "roundTripMs": 18,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 16,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 16,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 10,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 16,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 10,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 11,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Heuristic"
+        }
+      ],
+      "solverP50": 7,
+      "solverP95": 12.099999999999994,
+      "roundTripP50": 10,
+      "roundTripP95": 16,
+      "samplesWithHeartbeat": 50
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "state": "targeting",
+      "maxNodes": 80000,
+      "samples": [
+        {
+          "solverMs": 12,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15,
+          "roundTripMs": 17,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14,
+          "roundTripMs": 17,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14,
+          "roundTripMs": 16,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14,
+          "roundTripMs": 17,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 17,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14,
+          "roundTripMs": 17,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15,
+          "roundTripMs": 18,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 16,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 16,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14,
+          "roundTripMs": 16,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15,
+          "roundTripMs": 17,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 18,
+          "roundTripMs": 20,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14,
+          "roundTripMs": 16,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 16,
+          "roundTripMs": 18,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15,
+          "roundTripMs": 18,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 17,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 16,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 12,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 15,
+          "roundTripMs": 17,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 11,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 16,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 16,
+          "roundTripMs": 19,
+          "ticks": 7,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 14,
+          "roundTripMs": 16,
+          "ticks": 6,
+          "method": "Heuristic"
+        },
+        {
+          "solverMs": 13,
+          "roundTripMs": 16,
+          "ticks": 6,
+          "method": "Heuristic"
+        }
+      ],
+      "solverP50": 13,
+      "solverP95": 15.549999999999997,
+      "roundTripP50": 15,
+      "roundTripP95": 18,
+      "samplesWithHeartbeat": 50
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "state": "exact",
+      "maxNodes": 8000,
+      "samples": [
+        {
+          "solverMs": 3,
+          "roundTripMs": 6,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 11,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 10,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 11,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2,
+          "roundTripMs": 5,
+          "ticks": 4,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 5,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 16,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 13,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 10,
+          "roundTripMs": 18,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 11,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 5,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 12,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 10,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 19,
+          "ticks": 7,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 12,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2,
+          "roundTripMs": 10,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2,
+          "roundTripMs": 5,
+          "ticks": 4,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 12,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 2,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 10,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 5,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        }
+      ],
+      "solverP50": 5,
+      "solverP95": 8.549999999999997,
+      "roundTripP50": 11,
+      "roundTripP95": 15.549999999999997,
+      "samplesWithHeartbeat": 50
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "state": "exact",
+      "maxNodes": 80000,
+      "samples": [
+        {
+          "solverMs": 4,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 10,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 17,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 12,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 10,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 11,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 9,
+          "roundTripMs": 19,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 8,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 12,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 10,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 16,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 8,
+          "roundTripMs": 17,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 11,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 6,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 10,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 7,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 12,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 4,
+          "roundTripMs": 9,
+          "ticks": 5,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 15,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 6,
+          "roundTripMs": 14,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 5,
+          "roundTripMs": 13,
+          "ticks": 6,
+          "method": "Exact"
+        },
+        {
+          "solverMs": 3,
+          "roundTripMs": 7,
+          "ticks": 5,
+          "method": "Exact"
+        }
+      ],
+      "solverP50": 5,
+      "solverP95": 7.549999999999997,
+      "roundTripP50": 13,
+      "roundTripP95": 16.549999999999997,
+      "samplesWithHeartbeat": 50
+    }
+  ]
+}
