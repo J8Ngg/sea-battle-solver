@@ -121,7 +121,7 @@ for (const width of [320,375,390]) test(`large input at ${width}px selects, corr
   await expect(page.getByRole('button',{name:/^G4 unknown/})).toBeVisible();
   await expect(page.getByRole('button',{name:'H5 hit',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  await page.getByLabel('Tap mode').selectOption('miss');
+  await page.getByRole('button',{name:'Quick miss'}).click();
   await expect(picker).toHaveCount(0);
   await page.getByRole('button',{name:/^A1 unknown/}).click();
   await expect(page.getByRole('button',{name:'A1 miss',exact:true})).toBeVisible();
@@ -159,10 +159,11 @@ test('information fallback and heatmap certification are explicit',async({page})
   await page.getByRole('button',{name:'Settings',exact:true}).click();
   await page.getByRole('combobox',{name:'Strategy',exact:true}).selectOption('information');
   await expect(page.getByText('Information gain unavailable within search budget. Using legal-placement heuristic.')).toBeVisible();
-  await expect(page.getByText('Relative placement score',{exact:true})).toBeVisible();
+  await expect(page.locator('.recommendation-context').getByText('16 equal scores',{exact:true})).toBeVisible();
   await page.getByLabel('Heatmap',{exact:true}).check();
   await expect(page.locator('.heatmap-legend')).toContainText('Only the recommended square is certified');
   await expect(page.locator('.recommendation-context')).not.toContainText('%');
+  await expect(page.locator('.cell.tied')).toHaveCount(0);
 });
 
 test('exact information positions do not show a fallback warning',async({page})=>{
@@ -180,7 +181,7 @@ test('exact information positions do not show a fallback warning',async({page})=
 
 test('page lifecycle and tab return retain observations and usable controls',async({page,context})=>{
   await page.goto('./');
-  await page.getByLabel('Tap mode').selectOption('miss');
+  await page.getByRole('button',{name:'Quick miss'}).click();
   await page.getByRole('button',{name:/^J10 unknown/}).click();
   await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true})));
   const other=await context.newPage();
@@ -207,13 +208,14 @@ test('unsupported preferences fall back without discarding a valid game',async({
 
 test('rapid input cancels old work and quick-entry does not overwrite observations', async ({page}) => {
   await page.goto('./');
-  await page.getByLabel('Tap mode').selectOption('miss');
+  await page.getByRole('button',{name:'Quick miss'}).click();
   for (const coord of ['A1','A2','A3','A4','A5','A6']) await page.getByRole('button',{name:new RegExp(`^${coord} unknown`)}).click();
   await expect(page.locator('.next-coordinate')).toHaveText(/^[A-J](10|[1-9])$/);
   const next=await page.locator('.next-coordinate').textContent();
   expect(['A1','A2','A3','A4','A5','A6']).not.toContain(next);
-  await page.getByLabel('Tap mode').selectOption('hit');
+  await page.getByRole('button',{name:'Quick hit'}).click();
   await page.getByRole('button',{name:'A1 miss',exact:true}).click();
   await expect(page.getByRole('alert')).toContainText('Quick entry only changes unknown cells');
+  await expect(page.getByRole('button',{name:'Hit',exact:true})).toBeDisabled();
   await expect(page.getByRole('button',{name:'A1 miss',exact:true})).toBeVisible();
 });

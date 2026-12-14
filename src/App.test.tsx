@@ -52,7 +52,7 @@ it('keeps the original corrupted save untouched until recovery is acknowledged',
 });
 it('keeps every shot and undo step when quick-entry events are batched', () => {
   render(<App/>);
-  fireEvent.change(screen.getByLabelText('Tap mode'),{target:{value:'miss'}});
+  fireEvent.click(screen.getByRole('button',{name:'Quick miss'}));
   const cells=['A1','A2','A3'].map(c=>screen.getByRole('button',{name:`${c} unknown`}));
   act(()=>cells.forEach(cell=>cell.click()));
   for (const c of ['A1','A2','A3']) expect(screen.getByRole('button',{name:`${c} miss`})).toBeInTheDocument();

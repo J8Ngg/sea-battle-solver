@@ -12,12 +12,16 @@ it('quick-entry guards use the latest state, including previously queued actions
   expect(s.history.present.hits).toEqual([]);
   expect(s.history.past).toHaveLength(1);
   expect(s.error).toMatch(/Quick entry/);
+  expect(s.selected).toBeNull();
+  expect(gameSession(s,{type:'mark',value:'hit'})).toBe(s);
 });
 it('sink edits and failed validation preserve the draft, inventory, and unrelated observations',()=>{
   let s=startSession(initialHistory());
   s=gameSession(s,{type:'select',cell:14});
   s=gameSession(s,{type:'start-sink'});
   s=gameSession(s,{type:'select',cell:25});
+  expect(gameSession(s,{type:'mark',value:'unavailable'})).toBe(s);
+  expect(gameSession(s,{type:'reopen'})).toBe(s);
   s=gameSession(s,{type:'confirm-sink'});
   expect(s.error).toMatch(/straight/);expect(s.draft).toEqual([14,25]);
   expect(s.history.present.sunk).toEqual([]);

@@ -35,7 +35,10 @@ export function gameSession(session: GameSession, action: SessionAction): GameSe
   const state=session.history.present;
   switch(action.type) {
     case 'message': return {...session,error:action.message};
-    case 'mode': return {...session,mode:action.value,error:''};
+    case 'mode': return {
+      ...session, mode:action.value, error:'',
+      ...(action.value === 'select' ? {} : {selected:null,row:null,column:null}),
+    };
     case 'commit': return commitSession(session,action.action,action.keepSelection);
     case 'undo':
     case 'redo': return {...startSession(action.type==='undo' ? undo(session.history) : redo(session.history)),mode:session.mode};
@@ -51,12 +54,12 @@ export function gameSession(session: GameSession, action: SessionAction): GameSe
       if(session.draft) return {...next,draft:session.draft.includes(action.cell) ? session.draft.filter(c=>c!==action.cell) : [...session.draft,action.cell]};
       if(session.mode==='select') return next;
       const d=derive(state);
-      if(d.observed.has(action.cell) || d.blocked.has(action.cell)) return {...next,error:'Quick entry only changes unknown cells. Choose Select & edit to correct this observation.'};
-      return commitSession(next,{type:'mark',cell:action.cell,value:session.mode});
+      if(d.observed.has(action.cell) || d.blocked.has(action.cell)) return {...session,error:'Quick entry only changes unknown cells. Choose Select to make corrections.'};
+      return commitSession(session,{type:'mark',cell:action.cell,value:session.mode});
     }
-    case 'mark': return session.selected===null ? session : commitSession(session,{type:'mark',cell:session.selected,value:action.value},action.value==='clear');
-    case 'reopen': return session.selected===null ? session : commitSession(session,{type:'reopen',cell:session.selected},true);
-    case 'start-sink': return session.selected===null ? session : {...session,draft:connectedHits(state,session.selected),error:''};
+    case 'mark': return session.selected===null || session.draft || session.mode!=='select' ? session : commitSession(session,{type:'mark',cell:session.selected,value:action.value},action.value==='clear');
+    case 'reopen': return session.selected===null || session.draft || session.mode!=='select' ? session : commitSession(session,{type:'reopen',cell:session.selected},true);
+    case 'start-sink': return session.selected===null || session.draft || session.mode!=='select' ? session : {...session,draft:connectedHits(state,session.selected),error:''};
     case 'confirm-sink': return session.draft ? commitSession(session,{type:'sink',cells:session.draft}) : session;
     case 'toggle-segment': return session.draft && session.selected!==null ? gameSession(session,{type:'select',cell:session.selected}) : session;
     case 'cancel-sink': return {...session,draft:null,error:''};

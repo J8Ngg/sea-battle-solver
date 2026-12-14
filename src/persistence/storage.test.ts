@@ -5,6 +5,7 @@ import { decodeSave, encodeSave, RECOVERY_KEY, restore, SAVE_KEY } from './stora
 it('round trips observations, undo and redo history', () => {
   const h = undo(commit(commit(initialHistory(), {type:'mark',cell:0,value:'miss'}),{type:'sink',cells:[15]}));
   expect(decodeSave(encodeSave(h))).toEqual(h);
+  expect(encodeSave(decodeSave(encodeSave(h)))).toBe(encodeSave(h));
 });
 it('migrates the documented v0 state-only schema', () => {
   const h = initialHistory();
@@ -33,4 +34,14 @@ it('rejects an oversized combined undo/redo history before restoration', () => {
   h.past=Array.from({length:100},()=>h.present);
   h.future=Array.from({length:100},()=>h.present);
   expect(()=>decodeSave(encodeSave(h))).toThrow(/history/);
+});
+
+it('bounds untrusted lists before comparing sunk ships and strips unknown nested properties', () => {
+  const h = initialHistory();
+  const state = {...h.present, sunk:Array(2000).fill([1])};
+  expect(() => decodeSave(JSON.stringify({version:0,state}))).toThrow();
+  const extra = {...h.present, metadata:{unknown:true}, rules:{...h.present.rules,nested:[{}]}};
+  expect(decodeSave(JSON.stringify({version:0,state:extra}))).toEqual(h);
+  const history = {past:[extra],present:extra,future:[extra]};
+  expect(decodeSave(encodeSave(history))).toEqual({past:[h.present],present:h.present,future:[h.present]});
 });

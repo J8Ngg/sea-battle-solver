@@ -1,5 +1,6 @@
 import type { CSSProperties, KeyboardEvent } from 'react';
 import { coordinate } from '../engine/coordinates';
+import { cellScore } from '../state/shotSummary';
 import { derive } from '../engine/gameState';
 import type { GameState, SolveResult } from '../engine/types';
 
@@ -10,9 +11,10 @@ interface Props {
   sinkDraft: number[] | null;
   result?: SolveResult;
   heatmap: boolean;
+  alternatives?: ReadonlySet<number>;
 }
 
-export function Board({ state, selected, onSelect, sinkDraft, result, heatmap }: Props) {
+export function Board({ state, selected, onSelect, sinkDraft, result, heatmap, alternatives }: Props) {
   const d = derive(state);
   const size = state.rules.size;
   const maximum = Math.max(...(result?.scores ?? [0]), 1e-10);
@@ -41,14 +43,18 @@ export function Board({ state, selected, onSelect, sinkDraft, result, heatmap }:
         const kind = d.sunk.has(cell) ? 'sunk' : state.hits.includes(cell) ? 'hit' : state.misses.includes(cell) ? 'miss' : unavailable ? 'unavailable' : d.blocked.has(cell) ? 'blocked' : 'unknown';
         const recommended = result?.recommendation === cell;
         const draft = sinkDraft?.includes(cell);
-        const label = `${coordinate(cell, size)} ${kind}${recommended ? ', recommended' : ''}${unavailable ? `: ${unavailable.reason}` : ''}`;
+        const tied = alternatives?.has(cell);
+        const score = result && kind === 'unknown' ? ', ' + cellScore(result, cell) : '';
+        const tieLabel = tied ? result?.strategyUsed === 'information' ? ', tied for information' : ', equally likely' : '';
+        const label = `${coordinate(cell, size)} ${kind}${recommended ? ', recommended' : ''}${tieLabel}${score}${unavailable ? `: ${unavailable.reason}` : ''}`;
         const value = result?.scores[cell] ?? 0;
         return <button id={`cell-${cell}`} key={cell} type="button"
-          className={`cell ${kind}${selected === cell ? ' selected' : ''}${recommended ? ' recommended' : ''}${draft ? ' draft' : ''}`}
+          className={`cell ${kind}${selected === cell ? ' selected' : ''}${recommended ? ' recommended' : ''}${tied ? ' tied' : ''}${draft ? ' draft' : ''}`}
           aria-label={label} aria-pressed={sinkDraft ? Boolean(draft) : selected === cell}
           tabIndex={cell === (selected ?? result?.recommendation ?? 0) ? 0 : -1}
           onKeyDown={event => navigate(event, cell)} onClick={() => onSelect(cell)}
-          style={heatmap && kind === 'unknown' ? { backgroundColor: `color-mix(in srgb, var(--ink) ${Math.round(value / maximum * 30)}%, var(--paper))` } : undefined}>
+          style={heatmap && kind === 'unknown' && value > 0
+            ? { '--shade': `${Math.round(6 + value / maximum * 26)}%` } as CSSProperties : undefined}>
           {kind === 'hit' ? '+' : kind === 'sunk' ? '■' : kind === 'miss' ? '×' : kind === 'blocked' ? '·' : kind === 'unavailable' ? '–' : ''}
         </button>;
       }),

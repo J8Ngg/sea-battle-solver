@@ -90,9 +90,17 @@ UI transactions now use a pure session reducer. Batched quick entries, undo/redo
 
 Solver result metadata explicitly distinguishes the requested strategy, search-budget fallback, and certificate scope. The UI hides old shading as well as old recommendations while a new request is pending. These changes add no search/pruning/ranking rules and make no new inference claims.
 
+## Interpreting a suggestion
+
+The display derives its summary from a ready worker response and the same board as the grid. During a sink draft it hides suggestions until the shape is confirmed or canceled. Peer comparisons use the engine's unrounded primary score. Exact hit ties use equal counts divided by the same total. Information ties use equality of the computed entropy, so tiny floating-point differences can separate theoretically equal entropies. The secondary ordering favors more hits and then row-major order. A cell with zero feasible hits never receives an alternative marker, even when all scores are zero bits.
+
+For one remaining length-one boat with no afloat hits, each legal open square defines exactly one completion. The uniform model gives each 1/N. With several boats, exclusion neighborhoods can leave different numbers of completions. Heuristic ties count equal positive placement scores without marking alternatives as feasible. The selected cell shows its own score. Heatmap intensity maps positive scores from 6% to 32% ink against the paper color, relative to the current maximum. A zero score receives no tint. While targeting a hit, a zero heuristic score can still be occupied.
+
+The v0 import and v1 history formats and preference keys are unchanged. Only recognized fields are restored. A file import inserts its current board as an undoable edit. A normal page restore retains past and future. Storage writes compare the previously read serialized value with the latest browser copy. A detected conflict pauses writing and offers export, reload or an explicit overwrite. This protects against a stale tab hiding later. Browser storage does not provide an atomic merge for precisely simultaneous writes. Prefer editing in one tab.
+
 ## References reviewed
 
 - [Game-Pigeon-Solvers, Sea Battle README](https://github.com/k-gerner/Game-Pigeon-Solvers/blob/master/seabattle/README.md): community GamePigeon turn/spacing description and example density approach; no source copied.
 - [Patrick O'Neill, Battleship](https://nulliq.dev/posts/battleship/): first-person fleet/spacing description and heuristic ideas. Its heuristic terminology is not treated as calibrated probability here.
-- The other two suggested sites, `admiral-weld.vercel.app` and `battleship-calculator.udia.workers.dev`, could not be retrieved through the research browser. They were not run or used for comparisons.
+- [Current comparison of Admiral and Battleship Calculator](product-reevaluation.md#research-checked-on-13-december-2026) includes mobile browser checks.
 - [Vite static deployment](https://vite.dev/guide/static-deploy) and [GitHub custom Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages): deployment preparation only; no deployment has been performed.

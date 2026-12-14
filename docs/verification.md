@@ -1,5 +1,7 @@
 # Verification record
 
+See the [December 2026 review](product-reevaluation.md#evidence-and-limits) for the current release candidate. The original October results below remain historical.
+
 Local implementation checked October 11, 2026. Node v24.21.0, npm 12.0.2, Linux, Intel Core i7-13700F.
 
 | Command / check | Observed result |

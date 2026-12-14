@@ -16,7 +16,7 @@ export function useSolver(state: GameState, options: SolveOptions): { result?: S
         if (gate.current.accepts(data.id)) setReply({ key, result: data.result, error: data.error,roundTripMs:performance.now()-started });
       };
       worker.onerror = () => {
-        if (gate.current.accepts(id)) setReply({ key, error: 'The solver worker could not load. Reload the app to retry. Your observations are saved.' });
+        if (gate.current.accepts(id)) setReply({ key, error: 'The solver worker could not load. Export your board before reloading to retry.' });
       };
       worker.postMessage({ id, state, options });
     } catch {
