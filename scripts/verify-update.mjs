@@ -19,7 +19,10 @@ const server=createServer(async(req,res)=>{
     if(name==='sw.js') contents=Buffer.from(contents.toString().replace(/const CACHE = PREFIX \+ [^;]+;/,`const CACHE = PREFIX + 'update-fixture-${revision}';`));
     if(name==='index.html') contents=Buffer.from(contents.toString().replace('<head>',`<head><meta name="qa-build" content="${revision}">`));
     const extension=name.slice(name.lastIndexOf('.'));
-    res.writeHead(200,{'Content-Type':types[extension]||'application/octet-stream','Cache-Control':'no-store'}).end(contents);
+    // Pages serves cacheable HTML. A new worker must fetch the new shell even
+    // when the previous HTML is still fresh in the browser's HTTP cache.
+    const cacheControl = name === 'sw.js' ? 'no-store' : 'public, max-age=600';
+    res.writeHead(200,{'Content-Type':types[extension]||'application/octet-stream','Cache-Control':cacheControl}).end(contents);
   } catch {res.writeHead(404).end();}
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));

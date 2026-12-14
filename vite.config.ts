@@ -14,7 +14,12 @@ function offlineShell(): Plugin {
 const PREFIX = 'sea-battle:' + self.registration.scope + ':';
 const CACHE = PREFIX + ${JSON.stringify(Date.now().toString(36))};
 const ASSETS = ${JSON.stringify(assets)};
-self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))));
+self.addEventListener('install', event => {
+  // The browser may still have the last release's HTML cached for ten minutes.
+  // Fill each new offline cache from the network, leaving active clients alone.
+  const requests = ASSETS.map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' }));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(requests)));
+});
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key))))));
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
