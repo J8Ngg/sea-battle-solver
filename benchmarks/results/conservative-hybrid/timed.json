@@ -1,0 +1,46 @@
+[
+  {
+    "arm": "guard",
+    "limit": 48,
+    "games": 50,
+    "decisions": 2842,
+    "eligible": 1346,
+    "expired": 0,
+    "changes": 866,
+    "unexplained": 0,
+    "diverged": 0
+  },
+  {
+    "arm": "diversity",
+    "limit": 48,
+    "games": 50,
+    "decisions": 2908,
+    "eligible": 1390,
+    "expired": 0,
+    "changes": 836,
+    "unexplained": 0,
+    "diverged": 0
+  },
+  {
+    "arm": "guard",
+    "limit": 1,
+    "games": 50,
+    "decisions": 2863,
+    "eligible": 1388,
+    "expired": 1243,
+    "changes": 32,
+    "unexplained": 0,
+    "diverged": 50
+  },
+  {
+    "arm": "diversity",
+    "limit": 1,
+    "games": 50,
+    "decisions": 2850,
+    "eligible": 1384,
+    "expired": 1234,
+    "changes": 23,
+    "unexplained": 0,
+    "diverged": 50
+  }
+]
