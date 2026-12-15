@@ -1,0 +1,3 @@
+# Neutral sampling development plan
+
+Baseline 0556e38, historical replay only from adaptive-opponents. Fresh development block 2110000001 + 30000023 p + 7919 i, 75 per generator. Five historical proposal laws, new separate xoshiro128** layout streams. Whole labeled tuple rejection on any conflict. Compare Standard, Deeper, historical F1 and forced D4, Standard with F1 or exact immediate-best A3, canonical pooled discovery without confirmation, independent paired confirmation for all eligible hunts or only after three sinks. No timing-dependent decisions in game experiments. Preserve witness checks. Use development only to select a single candidate and plan sample size. No change to proposed product thresholds. Freeze the confirmatory protocol before main generation.

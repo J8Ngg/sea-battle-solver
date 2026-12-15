@@ -1,0 +1,374 @@
+{
+  "signature": "b7af1b88949aeb94ffe31dd8ab8073480af6a144cd9840b53bd66bf93d008b66",
+  "hashes": {
+    "src/engine/types.ts": "e92afc619ec68503b0d236eaae72b71c8b3647d18fdceedda70717f02cbec8af",
+    "src/engine/solver.ts": "ea460ac4cb72071125683ac16984a14fbf2af3d1b4f1d80ceff10c6aea2f2d62",
+    "src/engine/placements.ts": "ed77e334fbb8b3f370914de5bf6ea230813397b64cf82a08a91f7aba7d03230e",
+    "src/engine/search.ts": "a6196c55df09d29855711a8c12626fcc2a771abbe8bfdecbdd73c81e2f858df7",
+    "src/engine/gameState.ts": "873227dad20d6416281ed4bbdeebb9a39fe46317691467dd5e8bef2752c99b61",
+    "src/engine/simulation.ts": "17993bb1f7de96a218176a74aeef9660ebc92a528e24b2e538743888a46b99c7",
+    "src/engine/coordinates.ts": "247c0e206c2b69874f17aa132a2d3022e3acb26ff7ebb3bee4183c9ea535f940",
+    "src/engine/random.ts": "d4121104276d041f4c811cbd3f8365e5e4be86e5d9e237a8e416557fc7af3e45",
+    "benchmarks/opponents/model.ts": "d4cef0b9028fbd7e80bbd0d8dc6e2ca67d7ca1d57bd58f9320681b3602afc84d",
+    "benchmarks/opponents/policy.ts": "435157f6e9a797b2789eeb11f7a70efa31f32cdd9d435c8cf408d77c43548acb",
+    "benchmarks/opponents/boards.ts": "85a0d1f5d5a3b572be4ab274b0d237f8dc0873eee5ee30c706bc2fe0b355c406",
+    "benchmarks/opponents/game.ts": "e05dd1131a3711168838ab09317e13d48a9a2bd97d86e9477740b60d752d44bf",
+    "benchmarks/opponents/run.ts": "1ab5eb69698b5d02da7b471bfacd15060372dc533f49f3b0f91ebe53c92afa1c",
+    "benchmarks/opponents/normalizers.cpp": "667d56fbdb44aea95ce9f726668363f4abbd0829489c37fba16cf5ccca284d2d",
+    "benchmarks/statistics.ts": "107c310bf9037f307eb3df3dad61e6a6e2bb11a56d289c60b41864e4081ffda2",
+    "docs/adaptive-opponent-design.md": "d10dd7c542f0d5436906fc0c02e3ec2ce69bc7e8f9a063d40c9cc9298d738a3a"
+  },
+  "matchedDecisions": 2749,
+  "records": [
+    {
+      "pop": "uniform",
+      "seed": 1560000001,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 58
+    },
+    {
+      "pop": "uniform",
+      "seed": 1560000001,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 59
+    },
+    {
+      "pop": "edge",
+      "seed": 1570000020,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 48
+    },
+    {
+      "pop": "edge",
+      "seed": 1570000020,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 52
+    },
+    {
+      "pop": "corner",
+      "seed": 1580000039,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 62
+    },
+    {
+      "pop": "corner",
+      "seed": 1580000039,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 50
+    },
+    {
+      "pop": "interior",
+      "seed": 1590000058,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 55
+    },
+    {
+      "pop": "interior",
+      "seed": 1590000058,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 56
+    },
+    {
+      "pop": "smallEdge",
+      "seed": 1600000077,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 44
+    },
+    {
+      "pop": "smallEdge",
+      "seed": 1600000077,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 49
+    },
+    {
+      "pop": "uniform",
+      "seed": 1560007920,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 63
+    },
+    {
+      "pop": "uniform",
+      "seed": 1560007920,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 49
+    },
+    {
+      "pop": "edge",
+      "seed": 1570007939,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 55
+    },
+    {
+      "pop": "edge",
+      "seed": 1570007939,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 43
+    },
+    {
+      "pop": "corner",
+      "seed": 1580007958,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 57
+    },
+    {
+      "pop": "corner",
+      "seed": 1580007958,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 57
+    },
+    {
+      "pop": "interior",
+      "seed": 1590007977,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 58
+    },
+    {
+      "pop": "interior",
+      "seed": 1590007977,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 63
+    },
+    {
+      "pop": "smallEdge",
+      "seed": 1600007996,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 65
+    },
+    {
+      "pop": "smallEdge",
+      "seed": 1600007996,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 64
+    },
+    {
+      "pop": "uniform",
+      "seed": 1560015839,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 58
+    },
+    {
+      "pop": "uniform",
+      "seed": 1560015839,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 45
+    },
+    {
+      "pop": "edge",
+      "seed": 1570015858,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 48
+    },
+    {
+      "pop": "edge",
+      "seed": 1570015858,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 50
+    },
+    {
+      "pop": "corner",
+      "seed": 1580015877,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 58
+    },
+    {
+      "pop": "corner",
+      "seed": 1580015877,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 64
+    },
+    {
+      "pop": "interior",
+      "seed": 1590015896,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 43
+    },
+    {
+      "pop": "interior",
+      "seed": 1590015896,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 58
+    },
+    {
+      "pop": "smallEdge",
+      "seed": 1600015915,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 51
+    },
+    {
+      "pop": "smallEdge",
+      "seed": 1600015915,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 63
+    },
+    {
+      "pop": "uniform",
+      "seed": 1560023758,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 49
+    },
+    {
+      "pop": "uniform",
+      "seed": 1560023758,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 57
+    },
+    {
+      "pop": "edge",
+      "seed": 1570023777,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 74
+    },
+    {
+      "pop": "edge",
+      "seed": 1570023777,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 63
+    },
+    {
+      "pop": "corner",
+      "seed": 1580023796,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 60
+    },
+    {
+      "pop": "corner",
+      "seed": 1580023796,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 54
+    },
+    {
+      "pop": "interior",
+      "seed": 1590023815,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 50
+    },
+    {
+      "pop": "interior",
+      "seed": 1590023815,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 51
+    },
+    {
+      "pop": "smallEdge",
+      "seed": 1600023834,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 50
+    },
+    {
+      "pop": "smallEdge",
+      "seed": 1600023834,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 58
+    },
+    {
+      "pop": "uniform",
+      "seed": 1560031677,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 59
+    },
+    {
+      "pop": "uniform",
+      "seed": 1560031677,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 53
+    },
+    {
+      "pop": "edge",
+      "seed": 1570031696,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 54
+    },
+    {
+      "pop": "edge",
+      "seed": 1570031696,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 60
+    },
+    {
+      "pop": "corner",
+      "seed": 1580031715,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 58
+    },
+    {
+      "pop": "corner",
+      "seed": 1580031715,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 50
+    },
+    {
+      "pop": "interior",
+      "seed": 1590031734,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 55
+    },
+    {
+      "pop": "interior",
+      "seed": 1590031734,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 55
+    },
+    {
+      "pop": "smallEdge",
+      "seed": 1600031753,
+      "arm": "standard",
+      "opening": 33,
+      "shots": 49
+    },
+    {
+      "pop": "smallEdge",
+      "seed": 1600031753,
+      "arm": "matched",
+      "opening": 50,
+      "shots": 45
+    }
+  ]
+}
