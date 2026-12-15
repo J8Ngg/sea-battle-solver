@@ -1,0 +1,9 @@
+{
+  "states": 600,
+  "hunts": 318,
+  "actions": 6226,
+  "outcomes": 13218,
+  "paths": 31220,
+  "maxWeightError": 4.440892098500626e-16,
+  "maxEntropyError": 2.220446049250313e-16
+}

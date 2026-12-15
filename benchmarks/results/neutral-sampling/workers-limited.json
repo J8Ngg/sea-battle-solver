@@ -1,0 +1,1189 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700F",
+  "scriptBytes": 17592,
+  "percentiles": [
+    "median",
+    "p95",
+    "p99",
+    "max"
+  ],
+  "results": [
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "cold": {
+        "ms": 120.09999999997672,
+        "inside": 97.40000000002328,
+        "extra": 58.29999999993015,
+        "reason": "time",
+        "cell": 13,
+        "work": 1024,
+        "first": 61.90000000002328
+      },
+      "stale": 0,
+      "discarded": 2224,
+      "partial": 267,
+      "expired": {
+        "ms": 79.60000000009313,
+        "inside": 56.90000000002328,
+        "extra": 0.2000000000698492,
+        "reason": "time",
+        "cell": 33,
+        "work": 0,
+        "first": 79.5
+      },
+      "killed": 25,
+      "final": {
+        "ms": 35,
+        "inside": 2.599999999976717,
+        "extra": 0.09999999997671694,
+        "reason": "exact",
+        "cell": 1,
+        "work": 0,
+        "first": 34.90000000002328
+      },
+      "cancelMs": [
+        4.9,
+        15.14,
+        19.532,
+        20.9
+      ],
+      "aggregated": [
+        {
+          "name": "opening",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            80.3,
+            88.825,
+            97.692,
+            99.2
+          ],
+          "inside": [
+            43.25,
+            59.01,
+            60.378,
+            60.9
+          ],
+          "baselineReady": [
+            80.3,
+            88.825,
+            97.692,
+            99.2
+          ],
+          "extra": [
+            0.2,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "opening",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            137.25,
+            154.4,
+            158.637,
+            160
+          ],
+          "inside": [
+            99.65,
+            117.095,
+            129.073,
+            133.8
+          ],
+          "baselineReady": [
+            79.95,
+            94.225,
+            98.805,
+            100.4
+          ],
+          "extra": [
+            57.95,
+            60.165,
+            60.726,
+            60.9
+          ],
+          "maxWork": 2048,
+          "reasons": [
+            "time"
+          ],
+          "timeouts": 30
+        },
+        {
+          "name": "after2",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            63.75,
+            186.055,
+            300.086,
+            316.5
+          ],
+          "inside": [
+            42.3,
+            84.165,
+            141.966,
+            157.8
+          ],
+          "baselineReady": [
+            63.75,
+            186.055,
+            300.086,
+            316.5
+          ],
+          "extra": [
+            0.2,
+            8.815,
+            15.7,
+            15.7
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "target"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after2",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            76.35,
+            89.05,
+            97.717,
+            98.5
+          ],
+          "inside": [
+            41.8,
+            58.01,
+            58.597,
+            58.8
+          ],
+          "baselineReady": [
+            76.2,
+            88.95,
+            97.617,
+            98.4
+          ],
+          "extra": [
+            0.2,
+            0.3,
+            11.163,
+            15.6
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "target"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after20",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            59.95,
+            63.5,
+            63.997,
+            64.2
+          ],
+          "inside": [
+            24.55,
+            48.105,
+            53.762,
+            54.4
+          ],
+          "baselineReady": [
+            59.95,
+            63.5,
+            63.997,
+            64.2
+          ],
+          "extra": [
+            0.2,
+            0.3,
+            11.518,
+            16.1
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after20",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            119.95,
+            136.32,
+            136.5,
+            136.5
+          ],
+          "inside": [
+            93.7,
+            97.155,
+            97.271,
+            97.3
+          ],
+          "baselineReady": [
+            61.15,
+            78.88,
+            79.671,
+            79.7
+          ],
+          "extra": [
+            57,
+            59.51,
+            60.168,
+            60.4
+          ],
+          "maxWork": 2048,
+          "reasons": [
+            "time"
+          ],
+          "timeouts": 30
+        },
+        {
+          "name": "after36",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            57.35,
+            60.785,
+            61.881,
+            62.2
+          ],
+          "inside": [
+            20.95,
+            40.24,
+            40.742,
+            40.8
+          ],
+          "baselineReady": [
+            57.35,
+            60.785,
+            61.881,
+            62.2
+          ],
+          "extra": [
+            0.3,
+            0.4,
+            0.471,
+            0.5
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after36",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            49.6,
+            61.345,
+            72.282,
+            76.4
+          ],
+          "inside": [
+            19.95,
+            37.155,
+            38.975,
+            39.7
+          ],
+          "baselineReady": [
+            44.5,
+            61.245,
+            63.52,
+            64.1
+          ],
+          "extra": [
+            0.2,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after40",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            37.45,
+            57.405,
+            59.368,
+            59.6
+          ],
+          "inside": [
+            2.5,
+            15.41,
+            17.962,
+            18.6
+          ],
+          "baselineReady": [
+            37.45,
+            57.405,
+            59.368,
+            59.6
+          ],
+          "extra": [
+            0.2,
+            11.5,
+            11.642,
+            11.7
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after40",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            35.45,
+            41.375,
+            47.754,
+            49.9
+          ],
+          "inside": [
+            2.5,
+            14.41,
+            14.642,
+            14.7
+          ],
+          "baselineReady": [
+            26.8,
+            41.275,
+            47.725,
+            49.9
+          ],
+          "extra": [
+            0.1,
+            6.515,
+            11.671,
+            11.7
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "manual",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            62.6,
+            82.765,
+            82.971,
+            83
+          ],
+          "inside": [
+            39.55,
+            57.7,
+            59.097,
+            59.3
+          ],
+          "baselineReady": [
+            62.6,
+            82.765,
+            82.971,
+            83
+          ],
+          "extra": [
+            0.2,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "manual",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            119.85,
+            140.05,
+            149.446,
+            153.1
+          ],
+          "inside": [
+            97.35,
+            114.265,
+            115.655,
+            115.8
+          ],
+          "baselineReady": [
+            63.95,
+            81.85,
+            90.726,
+            93.8
+          ],
+          "extra": [
+            57.2,
+            60.355,
+            61.252,
+            61.6
+          ],
+          "maxWork": 2048,
+          "reasons": [
+            "time"
+          ],
+          "timeouts": 30
+        },
+        {
+          "name": "concentrated",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            58.75,
+            78.415,
+            90.786,
+            95.6
+          ],
+          "inside": [
+            19.85,
+            38.12,
+            39.365,
+            39.8
+          ],
+          "baselineReady": [
+            58.75,
+            78.415,
+            90.786,
+            95.6
+          ],
+          "extra": [
+            0.2,
+            0.3,
+            8.394,
+            11.7
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "concentrated",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            100.55,
+            120.275,
+            131.576,
+            136.1
+          ],
+          "inside": [
+            76.3,
+            87.155,
+            95.275,
+            96
+          ],
+          "baselineReady": [
+            54.1,
+            62.48,
+            74.347,
+            78.9
+          ],
+          "extra": [
+            56.85,
+            58.72,
+            59.113,
+            59.2
+          ],
+          "maxWork": 1024,
+          "reasons": [
+            "time",
+            "support"
+          ],
+          "timeouts": 23
+        },
+        {
+          "name": "complete",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            25.5,
+            52.91,
+            55.698,
+            56.8
+          ],
+          "inside": [
+            1.2,
+            17.12,
+            28.021,
+            32.4
+          ],
+          "baselineReady": [
+            25.5,
+            52.91,
+            55.698,
+            56.8
+          ],
+          "extra": [
+            0.2,
+            0.3,
+            8.962,
+            12.5
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "complete"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "complete",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            23.5,
+            40.065,
+            51.773,
+            56.5
+          ],
+          "inside": [
+            1.3,
+            16.855,
+            30.745,
+            36.4
+          ],
+          "baselineReady": [
+            21.95,
+            39.485,
+            40.013,
+            40.1
+          ],
+          "extra": [
+            0.2,
+            0.41,
+            14.203,
+            19.8
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "complete"
+          ],
+          "timeouts": 0
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "cold": {
+        "ms": 197,
+        "inside": 140,
+        "extra": 59,
+        "reason": "time",
+        "cell": 13,
+        "work": 1024,
+        "first": 138
+      },
+      "stale": 0,
+      "discarded": 2224,
+      "partial": 267,
+      "expired": {
+        "ms": 133,
+        "inside": 100,
+        "extra": 0,
+        "reason": "time",
+        "cell": 33,
+        "work": 0,
+        "first": 133
+      },
+      "killed": 25,
+      "final": {
+        "ms": 40,
+        "inside": 3,
+        "extra": 0,
+        "reason": "exact",
+        "cell": 1,
+        "work": 0,
+        "first": 40
+      },
+      "cancelMs": [
+        6,
+        39,
+        66.36,
+        75
+      ],
+      "aggregated": [
+        {
+          "name": "opening",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            120,
+            142.1,
+            165.01,
+            174
+          ],
+          "inside": [
+            84,
+            118.55,
+            119.71,
+            120
+          ],
+          "baselineReady": [
+            120,
+            142.1,
+            165.01,
+            174
+          ],
+          "extra": [
+            0,
+            1,
+            10.94,
+            15
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "opening",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            178.5,
+            200,
+            222.01,
+            231
+          ],
+          "inside": [
+            144,
+            177,
+            179.13,
+            180
+          ],
+          "baselineReady": [
+            120,
+            140.55,
+            151.65,
+            156
+          ],
+          "extra": [
+            57,
+            68.8,
+            76.71,
+            77
+          ],
+          "maxWork": 2048,
+          "reasons": [
+            "time"
+          ],
+          "timeouts": 30
+        },
+        {
+          "name": "after2",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            116,
+            139,
+            153.91,
+            160
+          ],
+          "inside": [
+            82.5,
+            117.1,
+            119.42,
+            120
+          ],
+          "baselineReady": [
+            116,
+            139,
+            153.91,
+            160
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "target"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after2",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            118.5,
+            137,
+            139.13,
+            140
+          ],
+          "inside": [
+            80,
+            101,
+            102.42,
+            103
+          ],
+          "baselineReady": [
+            117.5,
+            137,
+            139.13,
+            140
+          ],
+          "extra": [
+            0,
+            1,
+            11.65,
+            16
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "target"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after20",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            99.5,
+            120.65,
+            134.07,
+            139
+          ],
+          "inside": [
+            60,
+            80.55,
+            91.65,
+            96
+          ],
+          "baselineReady": [
+            99.5,
+            120.65,
+            134.07,
+            139
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after20",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            160,
+            186.5,
+            199.52,
+            203
+          ],
+          "inside": [
+            122,
+            157,
+            159.84,
+            161
+          ],
+          "baselineReady": [
+            101,
+            122,
+            129.1,
+            132
+          ],
+          "extra": [
+            59,
+            71.9,
+            80,
+            80
+          ],
+          "maxWork": 2048,
+          "reasons": [
+            "time",
+            "sample"
+          ],
+          "timeouts": 29
+        },
+        {
+          "name": "after36",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            79.5,
+            100.55,
+            115.2,
+            121
+          ],
+          "inside": [
+            43,
+            68.7,
+            77.84,
+            79
+          ],
+          "baselineReady": [
+            79.5,
+            100.55,
+            115.2,
+            121
+          ],
+          "extra": [
+            0,
+            8.7,
+            15.71,
+            16
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after36",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            77.5,
+            100,
+            112.07,
+            117
+          ],
+          "inside": [
+            41,
+            60.65,
+            63.42,
+            64
+          ],
+          "baselineReady": [
+            77.5,
+            100,
+            112.07,
+            117
+          ],
+          "extra": [
+            0,
+            1,
+            10.94,
+            15
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after40",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            40.5,
+            58,
+            59.42,
+            60
+          ],
+          "inside": [
+            19.5,
+            30.9,
+            40.42,
+            41
+          ],
+          "baselineReady": [
+            40.5,
+            58,
+            59.42,
+            60
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after40",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            39.5,
+            56.1,
+            57.71,
+            58
+          ],
+          "inside": [
+            10.5,
+            20.55,
+            21.71,
+            22
+          ],
+          "baselineReady": [
+            39,
+            48.6,
+            56.84,
+            58
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "manual",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            116,
+            148.25,
+            160.68,
+            163
+          ],
+          "inside": [
+            81.5,
+            112.35,
+            122.13,
+            123
+          ],
+          "baselineReady": [
+            116,
+            148.25,
+            160.68,
+            163
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "manual",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            175,
+            206.6,
+            212.71,
+            213
+          ],
+          "inside": [
+            138,
+            168.8,
+            176.71,
+            177
+          ],
+          "baselineReady": [
+            116,
+            141.1,
+            149.1,
+            152
+          ],
+          "extra": [
+            58,
+            69.35,
+            77.71,
+            78
+          ],
+          "maxWork": 2048,
+          "reasons": [
+            "time"
+          ],
+          "timeouts": 30
+        },
+        {
+          "name": "concentrated",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            60,
+            81.55,
+            91.23,
+            95
+          ],
+          "inside": [
+            38.5,
+            58.55,
+            59.71,
+            60
+          ],
+          "baselineReady": [
+            60,
+            81.55,
+            91.23,
+            95
+          ],
+          "extra": [
+            0,
+            7.05,
+            16.97,
+            19
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "concentrated",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            119,
+            138.2,
+            150.65,
+            155
+          ],
+          "inside": [
+            97,
+            105.65,
+            115.52,
+            119
+          ],
+          "baselineReady": [
+            62,
+            99.55,
+            108.52,
+            112
+          ],
+          "extra": [
+            59,
+            74,
+            75.42,
+            76
+          ],
+          "maxWork": 1024,
+          "reasons": [
+            "time",
+            "support"
+          ],
+          "timeouts": 27
+        },
+        {
+          "name": "complete",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            21,
+            39.55,
+            52.07,
+            57
+          ],
+          "inside": [
+            2,
+            18,
+            28.65,
+            33
+          ],
+          "baselineReady": [
+            21,
+            39.55,
+            52.07,
+            57
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "complete"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "complete",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            23,
+            41.55,
+            51.23,
+            55
+          ],
+          "inside": [
+            2,
+            18,
+            28.65,
+            33
+          ],
+          "baselineReady": [
+            23,
+            40.55,
+            41.71,
+            42
+          ],
+          "extra": [
+            0,
+            1,
+            10.94,
+            15
+          ],
+          "maxWork": 0,
+          "reasons": [
+            "complete"
+          ],
+          "timeouts": 0
+        }
+      ]
+    }
+  ]
+}
