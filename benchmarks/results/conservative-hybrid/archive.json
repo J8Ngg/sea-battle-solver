@@ -1,0 +1,45 @@
+{
+  "signature": "1ff6229fc65d951d4c1227bed03f98dc0685e9270d36ab38f18b71525699a42c",
+  "files": 23,
+  "openings": {
+    "standard": 33,
+    "history": 50,
+    "guard": 2,
+    "mid": 33
+  },
+  "decisions": 3434,
+  "games": 60,
+  "delayed": -0.24,
+  "effects": [
+    {
+      "p": "uniform",
+      "mean": -1.0395,
+      "sd": 8.019107980093436,
+      "severe": 52
+    },
+    {
+      "p": "edge",
+      "mean": -1.9285,
+      "sd": 8.681997252253858,
+      "severe": 72
+    },
+    {
+      "p": "corner",
+      "mean": -1.107,
+      "sd": 7.5941679395011255,
+      "severe": 49
+    },
+    {
+      "p": "interior",
+      "mean": 0.302,
+      "sd": 7.399673883813632,
+      "severe": 49
+    },
+    {
+      "p": "smallEdge",
+      "mean": -1.9685,
+      "sd": 8.002845151273242,
+      "severe": 43
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+*/checkpoints/
+local-*/
+*.local.json
+*/failure-*.json
