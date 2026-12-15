@@ -102,7 +102,7 @@ export function sample(f:ReturnType<typeof frame>,attempts:number,id:string|numb
       for(let j=offset;j<offset+6;j++) count+=pop(masks[j]);
       if(!count) continue outer;
       inv*=count;
-      let rank=0,j=offset;
+      let rank:number,j=offset;
       if(historical)rank=Math.floor(old()*count);
       else {
         // Avoid modulo bias. Abort the estimate on an exceptional rejection run.

@@ -26,10 +26,10 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 const dir=root+'benchmarks/results/neutral-sampling/'+out+'/';
 const files=['types','solver','placements','search','gameState','simulation','coordinates','random'].map(n=>'src/engine/'+n+'.ts')
   .concat(['sample.ts','streams.ts','policy.ts','boards.ts','game.ts','run.ts','opening.cpp'].map(n=>'benchmarks/neutral/'+n),
-    ['benchmarks/statistics.ts','docs/neutral-sampling-design.md']);
+    ['benchmarks/statistics.ts','docs/neutral-sampling-design.md','benchmarks/neutral/fixtures.json','src/test/neutral.test.ts','benchmarks/neutral/validate.ts','benchmarks/neutral/oracle.ts','src/test/oracle.ts','package-lock.json']);
 const hash=(x:string|Buffer)=>createHash('sha256').update(x).digest('hex');
 const hashes=Object.fromEntries(files.map(f=>[f,hash(readFileSync(root+f))]));
-const cfg={stage,workers,n,seed,settings,arms,populations,rules:DEFAULT_RULES,
+const cfg={stage,workers,n,seed,settings,arms,panel:pilot?0:40,additionalStreams:4,probeBoards:pilot?0:200,populations,rules:DEFAULT_RULES,
   formula:'seed + 30000023*populationIndex + 7919*index',base:'0556e38f85274934fb9f138a3330e8f991e1f888',
   node:process.version,os:release(),cpu:cpus()[0].model};
 const signature=hash(JSON.stringify({hashes,cfg}));
@@ -63,6 +63,8 @@ if(slot===-1) {
     boardSeconds+=r.ms/1000;
     return [r.seed,r.pop,r.ships];
   });
+  const unique=new Set(boards.map(b=>(b[2] as number[][]).map(t=>t.join()).sort().join('|')));
+  if(unique.size!==boards.length)throw Error('Duplicate layout');
   const result={signature,boardHash:hash(JSON.stringify(boards)),boards:boards.length,complete:true,games,decisions,
     workerMaxRSSKiB:high,boardSeconds,wallSeconds:(performance.now()-start)/1000,resumed:args.includes('--resume')};
   save('completed.json',result);
@@ -77,7 +79,7 @@ if(slot===-1) {
     const key=seed+pi*30000023+index*7919;
     if(existsSync(path(i))) {
       const prev=read(path(i));
-      if(prev.seed!==key||prev.pop!==pop||prev.index!==index||arms.some(a=>!prev.games[a]?.shots))
+      if(Object.keys(prev.games).length!==arms.length+(!pilot&&index<40?8:0)||prev.seed!==key||prev.pop!==pop||prev.index!==index||arms.some(a=>!prev.games[a]?.shots))
         throw new Error('Checkpoint mismatch');
       continue;
     }

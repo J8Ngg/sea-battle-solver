@@ -20,7 +20,7 @@ export function play(ships:number[][],arm:Arm,rep=0,probes?:Arm) {
       throw Error('uncertified '+JSON.stringify({s,choice,b}));
     const next=feedback(s,ships,cell);
     const occupied=(c:number)=>ships.some(t=>t.includes(c));
-    const probe=probes&&steps.length%10===0?refine(s,b,probes,Infinity):undefined;
+    const probe:ReturnType<typeof refine>|undefined=probes&&steps.length%10===0?refine(s,b,probes,Infinity):undefined;
     if(probe&&(probe.cell===null||!legal.includes(probe.cell)))throw Error('bad probe');
     steps.push({...choice,cell,base,hit:occupied(cell),baseHit:occupied(base),sunk:s.sunk.length,
       phase:s.hits.length?'target':s.sunk.length>=7?'late':s.sunk.length>=3?'middle':'early',
