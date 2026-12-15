@@ -1,0 +1,81 @@
+{
+  "hashes": {
+    "src/engine/types.ts": "e92afc619ec68503b0d236eaae72b71c8b3647d18fdceedda70717f02cbec8af",
+    "src/engine/solver.ts": "ea460ac4cb72071125683ac16984a14fbf2af3d1b4f1d80ceff10c6aea2f2d62",
+    "src/engine/placements.ts": "ed77e334fbb8b3f370914de5bf6ea230813397b64cf82a08a91f7aba7d03230e",
+    "src/engine/search.ts": "a6196c55df09d29855711a8c12626fcc2a771abbe8bfdecbdd73c81e2f858df7",
+    "src/engine/gameState.ts": "873227dad20d6416281ed4bbdeebb9a39fe46317691467dd5e8bef2752c99b61",
+    "src/engine/simulation.ts": "17993bb1f7de96a218176a74aeef9660ebc92a528e24b2e538743888a46b99c7",
+    "src/engine/coordinates.ts": "247c0e206c2b69874f17aa132a2d3022e3acb26ff7ebb3bee4183c9ea535f940",
+    "src/engine/random.ts": "d4121104276d041f4c811cbd3f8365e5e4be86e5d9e237a8e416557fc7af3e45",
+    "benchmarks/neutral/sample.ts": "f5a621533a60249c9d4d66f61efa95195a95e031baa9a51e95127bfcc295604e",
+    "benchmarks/neutral/streams.ts": "01a958ce5ab0fa0840a9782a16334fe6dafd98de3298d4e70abdb8fff5888e7c",
+    "benchmarks/neutral/policy.ts": "88f2a6b1ab069beccb1d301f4c3f7986aaee2c830f5677606fdf8a2e344f0de7",
+    "benchmarks/neutral/boards.ts": "d1b5844148759b7e06e9549bb84d881438d073bcf37cfdc36fc97fa58f973e29",
+    "benchmarks/neutral/game.ts": "1440be26895ddcae208a386cf89aedaf1fe999cdcd70bbde1903dbaea2ad99f7",
+    "benchmarks/neutral/run.ts": "b57212193a6c9ef97f1765ccc89565aafe23a62ecb4a9f781176cba65640e994",
+    "benchmarks/neutral/opening.cpp": "a94a19186bfd05f1199f0591e51802180edb1a0d7b1d1c8c287dc97097b90b0d",
+    "benchmarks/statistics.ts": "107c310bf9037f307eb3df3dad61e6a6e2bb11a56d289c60b41864e4081ffda2",
+    "docs/neutral-sampling-design.md": "ca87b64cec8dcf6e0e3d388aaa99ba28d231f01efa126a6be822b24a0b315e30",
+    "benchmarks/neutral/fixtures.json": "c34d1dee6a65e11e9cd79867ca53c320e7db4e399408ae85460bc9884e8de6e7",
+    "src/test/neutral.test.ts": "c945d8a50959ab22da628b78705c4db7bb40eb1c2f01e437948781628c652261",
+    "benchmarks/neutral/validate.ts": "ef353efe94fae3f3da5a2fce4694146c27f112a0ea084ef9cc7c520d3da8f632",
+    "benchmarks/neutral/oracle.ts": "b42a1cca69926a40c1e836ca90b8486fd2ce590ab3355238610ad34870e8469c",
+    "src/test/oracle.ts": "419941ccc0dc09e7d6a030c69a8742dd33671083eb55b5629adac27ccfe22029",
+    "package-lock.json": "3ab0a5c089284320fa28381d051d5a63bc4e4a8b102a740b75f08aa1c941b374"
+  },
+  "cfg": {
+    "stage": "main",
+    "workers": 12,
+    "n": 2000,
+    "seed": 2910000001,
+    "settings": {
+      "trials": 1024,
+      "extraMs": 48,
+      "standardMs": 700,
+      "nodes": 8000,
+      "minFraction": 0.2,
+      "maxShare": 0.025,
+      "floor": 0.01,
+      "z": 1.5
+    },
+    "arms": [
+      "standard",
+      "history",
+      "guard"
+    ],
+    "panel": 40,
+    "additionalStreams": 4,
+    "probeBoards": 200,
+    "populations": [
+      "uniform",
+      "edge",
+      "corner",
+      "interior",
+      "smallEdge"
+    ],
+    "rules": {
+      "size": 10,
+      "fleet": [
+        4,
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "noTouch": true,
+      "hitContinues": true
+    },
+    "formula": "seed + 30000023*populationIndex + 7919*index",
+    "base": "0556e38f85274934fb9f138a3330e8f991e1f888",
+    "node": "v24.22.2",
+    "os": "7.2.15+kali-amd64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700F"
+  },
+  "signature": "1ff6229fc65d951d4c1227bed03f98dc0685e9270d36ab38f18b71525699a42c"
+}
