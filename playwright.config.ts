@@ -6,7 +6,8 @@ const baseURL = `http://127.0.0.1:4173${basePath}`;
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
-  workers: 2,
+  // Avoid competing browser sessions during checks of the 48 ms sampling budget on CI.
+  workers: process.env.CI ? 1 : 2,
   timeout: 30_000,
   reporter: 'list',
   use: { baseURL, trace: 'retain-on-failure', screenshot: 'only-on-failure' },
