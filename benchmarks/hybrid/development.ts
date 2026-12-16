@@ -28,7 +28,7 @@ for(const pop of populations)for(const arm of names){
   const data=describe(group,arm);
   const d=group.map(r=>r.games[arm].shots-r.games.standard.shots);
   const h=group.map(r=>r.games[arm].shots-r.games.guard.shots);
-  const [ds,hs]=draws([d,h],stage+pop+arm);
+  const [ds,hs]=draws([d,h],cfg.stage+pop+arm);
   details.push({pop,...data,vsStandard:contrast(d,ds),vsGuard:contrast(h,hs)});
   measures.push({pop,arm,delta:mean(d),severe:mean(d.map(x=>+(x>=15))),border:data.fields.borderHunt10.mean,early:data.fields.early.mean});
 }
