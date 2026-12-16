@@ -17,10 +17,27 @@
     <link rel="apple-touch-icon" href="%BASE_URL%icon-180.png" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <title>Sea Battle Solver for GamePigeon</title>
+    <script>
+      (() => {
+        const page = document.documentElement;
+        page.dataset.boardStartup = 'loading';
+
+        function showStartupHelp() {
+          if (!document.getElementById('root')?.firstElementChild) page.dataset.boardStartup = 'failed';
+        }
+
+        window.addEventListener('error', (event) => {
+          if (event.target instanceof HTMLScriptElement && event.target.type === 'module') showStartupHelp();
+        }, true);
+        window.setTimeout(showStartupHelp, 12000);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Enable JavaScript to use the interactive Sea Battle board.</noscript>
+    <p class="app-shell startup-loading" role="status" hidden>Loading the board…</p>
+    <p class="app-shell startup-failed" role="status" hidden>The board couldn’t load. <a href="./">Reload the board</a> to try again.</p>
+    <noscript><p class="app-shell startup-notice">Enable JavaScript to use the interactive Sea Battle board.</p></noscript>
     <footer class="guide">
       <p class="guide-intro">Use this free GamePigeon Sea Battle solver for iMessage. Record misses, hits and sunk ships by hand, then inspect the board and see a suggested next shot. The solver runs in your browser and has no access to Messages.</p>
       <p>On 20,000 fresh simulated fleet layouts, Balanced search used 1.079 fewer shots on average than the previous Standard Hit strategy across five equally weighted synthetic placement models. The benchmark measures shots to clear a fleet. Real matches depend on both players.</p>

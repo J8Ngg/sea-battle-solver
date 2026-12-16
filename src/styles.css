@@ -34,6 +34,18 @@ a { color: inherit; text-underline-offset: .2em; }
   overflow-wrap: anywhere;
 }
 .app-shell { padding-top: env(safe-area-inset-top); }
+.startup-notice,
+[data-board-startup='loading'] #root:empty ~ .startup-loading,
+[data-board-startup='failed'] #root:empty ~ .startup-failed {
+  display: block;
+  padding-block: max(16px, env(safe-area-inset-top)) 16px;
+  color: var(--muted);
+}
+[data-board-startup='loading'] #root:empty ~ .startup-loading {
+  /* Keep the guide below the first screen until the real board replaces this slot. */
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+}
 .header, .section-heading, .selection-row, .board-footer, .recommendation {
   display: flex;
   align-items: center;
