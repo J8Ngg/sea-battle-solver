@@ -1,0 +1,11 @@
+{
+  "stage": "screen",
+  "layouts": 50,
+  "decisions": 2908,
+  "changed": 836,
+  "belowLeader": 191,
+  "exact": 778,
+  "targeting": 808,
+  "clockFallbacks": 0,
+  "discrepancies": 0
+}

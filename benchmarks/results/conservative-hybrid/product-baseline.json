@@ -1,0 +1,493 @@
+{
+  "baseline": true,
+  "base": "/sea-battle-solver/",
+  "assets": [
+    {
+      "file": "index-BcHNiXXj.css",
+      "bytes": 9621,
+      "sha256": "81337ee6cd618d917802939bfbb6b53064b700382a649299416a97f93f5b3208"
+    },
+    {
+      "file": "index-lYDxiHt7.js",
+      "bytes": 251271,
+      "sha256": "a3eba6282cc6dd929956afaf36dfc23a35205a2cc6db019d01ff1f6e3b093df3"
+    },
+    {
+      "file": "solver.worker-DLG6D_GF.js",
+      "bytes": 7660,
+      "sha256": "bf9dedc5b952dcfa24c8811f1ebe728b5d9d0ef6ae77733d21c5158675e21c47"
+    }
+  ],
+  "percentiles": [
+    "p50",
+    "p95",
+    "p99",
+    "max"
+  ],
+  "results": [
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "fixtures": [
+        {
+          "name": "opening",
+          "expected": 33,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            11.4,
+            15.985,
+            17.862,
+            18.5
+          ],
+          "inside": [
+            6.35,
+            9.71,
+            9.8,
+            9.8
+          ]
+        },
+        {
+          "name": "after2",
+          "expected": 34,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            13.65,
+            26.21,
+            30.372,
+            31.3
+          ],
+          "inside": [
+            7.4,
+            14.695,
+            16.591,
+            17.2
+          ]
+        },
+        {
+          "name": "after20",
+          "expected": 13,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            14.6,
+            20.11,
+            22.023,
+            22.4
+          ],
+          "inside": [
+            7.6,
+            10.25,
+            11.41,
+            11.7
+          ]
+        },
+        {
+          "name": "after36",
+          "expected": 40,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            12.05,
+            19.215,
+            21.268,
+            21.5
+          ],
+          "inside": [
+            5.7,
+            8.265,
+            9.536,
+            10
+          ]
+        },
+        {
+          "name": "after40",
+          "expected": 1,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            10.4,
+            15.815,
+            17.891,
+            18.5
+          ],
+          "inside": [
+            2.4,
+            3.665,
+            4.084,
+            4.2
+          ]
+        },
+        {
+          "name": "manual",
+          "expected": 36,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            12.05,
+            21.915,
+            23.471,
+            23.5
+          ],
+          "inside": [
+            5.85,
+            11.25,
+            12.268,
+            12.5
+          ]
+        },
+        {
+          "name": "concentrated",
+          "expected": 92,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            10.45,
+            23.17,
+            26.12,
+            26.7
+          ],
+          "inside": [
+            4.2,
+            8.46,
+            10.207,
+            10.7
+          ]
+        },
+        {
+          "name": "complete",
+          "expected": null,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            6.45,
+            16.205,
+            16.7,
+            16.7
+          ],
+          "inside": [
+            0.6,
+            1.51,
+            1.6,
+            1.6
+          ]
+        },
+        {
+          "name": "early",
+          "expected": 58,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            10.45,
+            15.23,
+            16.068,
+            16.3
+          ],
+          "inside": [
+            5.45,
+            8.51,
+            8.742,
+            8.8
+          ]
+        },
+        {
+          "name": "middle",
+          "expected": 29,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            8.4,
+            15.675,
+            16.184,
+            16.3
+          ],
+          "inside": [
+            3.9,
+            7.46,
+            8.497,
+            8.7
+          ]
+        },
+        {
+          "name": "late",
+          "expected": 4,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            7.25,
+            12.275,
+            14.133,
+            14.8
+          ],
+          "inside": [
+            2.55,
+            5.14,
+            5.784,
+            5.9
+          ]
+        }
+      ],
+      "ui": {
+        "frames": 95,
+        "frameInterval": [
+          16.7,
+          16.8,
+          16.8,
+          16.8
+        ],
+        "over50ms": 0,
+        "edits": 60,
+        "editToFrame": [
+          33,
+          33.6,
+          50.082,
+          50.2
+        ]
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "fixtures": [
+        {
+          "name": "opening",
+          "expected": 33,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            9,
+            12,
+            12.71,
+            13
+          ],
+          "inside": [
+            7,
+            9.55,
+            10,
+            10
+          ]
+        },
+        {
+          "name": "after2",
+          "expected": 34,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            9,
+            11,
+            12.42,
+            13
+          ],
+          "inside": [
+            7,
+            8.55,
+            9,
+            9
+          ]
+        },
+        {
+          "name": "after20",
+          "expected": 13,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            9,
+            13,
+            17.26,
+            19
+          ],
+          "inside": [
+            6.5,
+            9,
+            13.26,
+            15
+          ]
+        },
+        {
+          "name": "after36",
+          "expected": 40,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            7,
+            10,
+            10.71,
+            11
+          ],
+          "inside": [
+            5,
+            6,
+            6.71,
+            7
+          ]
+        },
+        {
+          "name": "after40",
+          "expected": 1,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            9.5,
+            14,
+            14.71,
+            15
+          ],
+          "inside": [
+            4,
+            6,
+            6,
+            6
+          ]
+        },
+        {
+          "name": "manual",
+          "expected": 36,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            8,
+            10.55,
+            15.26,
+            17
+          ],
+          "inside": [
+            6,
+            8.55,
+            11.84,
+            13
+          ]
+        },
+        {
+          "name": "concentrated",
+          "expected": 92,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            6,
+            10.55,
+            13.84,
+            15
+          ],
+          "inside": [
+            3,
+            7.1,
+            8,
+            8
+          ]
+        },
+        {
+          "name": "complete",
+          "expected": null,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            9,
+            12,
+            13.42,
+            14
+          ],
+          "inside": [
+            2,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "name": "early",
+          "expected": 58,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            8,
+            9.55,
+            10,
+            10
+          ],
+          "inside": [
+            5.5,
+            7,
+            7.71,
+            8
+          ]
+        },
+        {
+          "name": "middle",
+          "expected": 29,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            7,
+            8.55,
+            9,
+            9
+          ],
+          "inside": [
+            5,
+            6,
+            6,
+            6
+          ]
+        },
+        {
+          "name": "late",
+          "expected": 4,
+          "n": 30,
+          "fallback": 0,
+          "changed": 0,
+          "roundTrip": [
+            8.5,
+            12.55,
+            16.55,
+            18
+          ],
+          "inside": [
+            5,
+            9.1,
+            11.42,
+            12
+          ]
+        }
+      ],
+      "ui": {
+        "frames": 60,
+        "frameInterval": [
+          25,
+          28,
+          28,
+          28
+        ],
+        "over50ms": 0,
+        "edits": 60,
+        "editToFrame": [
+          25,
+          27.05,
+          28,
+          28
+        ]
+      }
+    }
+  ]
+}
