@@ -22,6 +22,9 @@
     <div id="root"></div>
     <noscript>Enable JavaScript to use the interactive Sea Battle board.</noscript>
     <footer class="guide">
+      <p class="guide-intro">Use this free GamePigeon Sea Battle solver for iMessage. Record misses, hits and sunk ships by hand, then inspect the board and see a suggested next shot. The solver runs in your browser and has no access to Messages.</p>
+      <p>On 20,000 fresh simulated fleet layouts, Balanced search used 1.079 fewer shots on average than the previous Standard Hit strategy across five equally weighted synthetic placement models. The benchmark measures shots to clear a fleet. Real matches depend on both players.</p>
+      <p><a href="https://github.com/J8Ngg/sea-battle-solver/blob/cec6eb282ea52ee346c0cb64ff84ed7674c4891a/benchmarks/results/conservative-hybrid/report.md">Benchmark and limitations</a> · <a href="https://github.com/J8Ngg/sea-battle-solver">Open-source code</a></p>
       <details id="help">
         <summary>How to use the GamePigeon Sea Battle solver</summary>
         <p>Enter results by hand. Rows run from A at the top to J at the bottom. Columns run from 1 on the left to 10 on the right. H4 means row H, column 4. Use Large controls to pick them separately.</p>
@@ -37,13 +40,13 @@
       <details id="model">
         <summary>How the solver works and what the scores mean</summary>
         <p>The default board has ten straight ships with 20 occupied squares. Different ships cannot touch, even diagonally. Dots around a sink follow from that rule. A hit gives another shot and a miss ends the turn.</p>
-        <p><strong>Exact</strong> counts all legal remaining fleets and treats them as equally likely. Percentages show hit chances under those assumptions. A forced hit depends on correct rules and observations. With one last single-cell boat and no unresolved hits, each legal square is equally likely. Use your knowledge of the player to choose among ties.</p>
+        <p><strong>Exact</strong> shows hit probabilities only when the solver finishes counting all legal remaining fleets under a model that gives each fleet equal weight. A forced hit depends on correct rules and observations. With one last single-cell boat and no unresolved hits, each legal square is equally likely. Use your knowledge of the player to choose among ties.</p>
         <p><strong>Information gain</strong> scores how much a miss, hit or particular sink is expected to teach you, in bits. Two tied scores can have different hit chances. Ties favor a higher hit count, then earlier board order.</p>
-        <p><strong>Balanced search</strong> can refine a Standard Hit suggestion by sampling complete legal fleets. Early on, it can favor an interior square when the estimates are close. The outline marks the suggestion. Shading and scores still describe local ship placements.</p>
+        <p><strong>Balanced search</strong> can refine a Standard Hit suggestion by sampling complete legal fleets. Early on, it can favor a supported interior square when the estimates are close. A separate sample checks the proposed change. If that check does not support it or sampling runs out of time, the solver keeps the original suggestion. Shading and scores describe local ship placements in these cases.</p>
         <p><strong>Heuristic</strong> ranks local placements when counting runs out of time or search nodes. Only the suggestion has a full fleet check. Other squares with the same score could be impossible. Scores give no hit odds. Select any open square to inspect its value.</p>
         <p>See the <a href="https://github.com/J8Ngg/sea-battle-solver/blob/0650f61826d80efebbceedd5561aa949fe662604/benchmarks/results/expanded/README.md">original 10,000 simulated games and limitations</a>. These measure shots to clear a fleet. Actual match outcomes depend on both players.</p>
       </details>
-      <p>Unaffiliated with GamePigeon. No access to Messages. Games stay in this browser unless you export them. Clear this site’s browser data to delete local history. After the first online load and cache installation, the board works offline.</p>
+      <p>Unaffiliated with GamePigeon. Game data stays in this browser unless you export it. Clear this site’s browser data to delete local history. After a successful online load and cache installation, the board works offline.</p>
       <a href="#root">Back to board</a>
     </footer>
     <script type="module" src="/src/main.tsx"></script>
