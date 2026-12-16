@@ -40,7 +40,7 @@ test.describe('JavaScript disabled', () => {
 
   test('the instructions and evidence remain available at the top of the page', async ({ page }) => {
     await page.goto('./');
-    await expect(page.getByText('Enable JavaScript to use the interactive Sea Battle board.')).toBeInViewport();
+    await expect(page.locator('.board')).toHaveCount(0);
     await expect(page.locator('.guide-intro')).toBeInViewport();
     await expect(page.getByRole('link', { name: 'Open-source code' })).toBeInViewport();
     await page.locator('#help summary').click();
