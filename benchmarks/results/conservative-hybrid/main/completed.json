@@ -1,0 +1,12 @@
+{
+  "signature": "eb960e26fd76338d1fd8bb3c10d230ec2c069901c73c06e778ebb3ef16bf8325",
+  "boardHash": "c4425d3ace44bc716acd626b60f111cdccd32725072b4bcc9e6af19cc76cce12",
+  "boards": 20000,
+  "complete": true,
+  "games": 63000,
+  "decisions": 3582281,
+  "workerMaxRSSKiB": 303060,
+  "boardSeconds": 11971.300593869995,
+  "wallSeconds": 1036.718593219,
+  "resumed": false
+}
