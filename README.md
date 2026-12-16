@@ -28,7 +28,7 @@ This doesn't read your opponent's board or connect to Messages. You still enter 
 
 It keeps track of the **whole remaining fleet**. Ships must fit in straight lines, respect the no-touch rule, explain your hits, and avoid your misses and confirmed sinks.
 
-When a position is small enough, it checks every legal remaining fleet and gives exact hit probabilities under a uniform-fleet assumption. When that's too much work, it says so and uses a placement heuristic. Even then, the recommended square must be supported by at least one complete legal fleet.
+When a position is small enough, it checks every legal remaining fleet and gives exact hit probabilities under a uniform-fleet assumption. When counting runs out of budget, it ranks placements and checks that the suggestion fits a complete legal fleet. In this local candidate, **Balanced search** can refine a Standard Hit suggestion using samples of legal fleets. Before the third sink it can favor an interior square in a close call. The heatmap still shows placement scores.
 
 Tap a square in **Select** to see its score. The outlined square is the suggestion. Circles show other exact choices tied on the current objective. Information Gain can tie even when the hit chances differ. Heuristic scores give no odds, and other squares with the same score might be impossible.
 
@@ -48,7 +48,7 @@ The [original benchmark](https://github.com/J8Ngg/sea-battle-solver/tree/0650f61
 | Solver hit scoring | 57.10 | 61.13 |
 | Solver information gain | 57.09 | 61.13 |
 
-The default solver took about **18.6 fewer shots than random legal guessing** on uniform boards—roughly 25% fewer. Across all **625,378 decisions**, there were **zero illegal recommendations or consistency failures**.
+The original solver took about **18.6 fewer shots than random legal guessing** on uniform boards—roughly 25% fewer. Across all **625,378 decisions**, there were **zero illegal recommendations or consistency failures**.
 
 The comparison didn't establish an advantage over ordinary placement density on uniform boards. On edge-biased boards, it saved about half a shot versus density, while parity had the lowest average. Whole-fleet checking is a useful safeguard. These games measure shot counts. Real match win rates are unknown.
 
@@ -56,12 +56,12 @@ The hit-scoring solver's paired difference versus density was **−0.11 shots [�
 
 [Full benchmark write-up](benchmarks/results/expanded/README.md) · [JSON summary](benchmarks/results/expanded/summary.json) · [CSV](benchmarks/results/expanded/summary.csv) · [Raw games](benchmarks/results/expanded/results.json)
 
-Reproduce the same paired comparison with Node 24 and `npm ci`, then run `npm run benchmark -- --games 1000 --seed 482917 --out reproduction`. This writes a separate report and leaves the published results alone. The scoring code is unchanged in this UI update.
+Reproduce the same paired comparison with Node 24 and `npm ci`, then run `npm run benchmark -- --games 1000 --seed 482917 --out reproduction`. This writes a separate report and leaves the published results alone. The [local hybrid study](benchmarks/results/conservative-hybrid/report.md) compares the new search with that original Standard Hit fallback on fresh layouts.
 
 ## A few more nerdy details
 
 - React + TypeScript + Vite. The solver runs in a worker so it doesn't take over the UI thread.
-- 72 unit and integration tests, 42 Chromium and WebKit browser checks, plus offline update tests. [Review and verification](docs/product-reevaluation.md)
+- 89 unit and integration tests, 48 Chromium and WebKit browser checks per base path, plus offline update tests. [Review and verification](docs/product-reevaluation.md)
 - Independent exhaustive small-board validation matched 480 cell marginals exactly in the expanded benchmark.
 - Earlier desktop-browser worker round-trip p95 was about **14–28 ms** across measured positions and budgets. Phone performance can differ. [Measurement details](docs/performance.md)
 - The default fleet is 4, 3, 3, 2, 2, 2, 1, 1, 1, 1. Ships can't touch, including diagonally. The model follows community GamePigeon references. Current iOS behavior still deserves a hands-on check.

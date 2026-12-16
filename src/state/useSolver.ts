@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import type { GameState, SolveOptions, SolveResult } from '../engine/types';
-import { RequestGate, type SolveResponse } from '../workers/protocol';
+import type { WorkerResult } from '../engine/balanced';
+import type { GameState, SolveOptions } from '../engine/types';
+import { RequestGate, validReply, type SolveResponse } from '../workers/protocol';
 
-export function useSolver(state: GameState, options: SolveOptions): { result?: SolveResult; error?: string; roundTripMs?:number; pending: boolean } {
+export function useSolver(state: GameState, options: SolveOptions): { result?: WorkerResult; error?: string; roundTripMs?:number; pending: boolean } {
   const key = JSON.stringify([state, options]);
   const gate = useRef(new RequestGate());
-  const [reply, setReply] = useState<{ key: string; result?: SolveResult; error?: string; roundTripMs?:number }>();
+  const [reply, setReply] = useState<{ key: string; result?: WorkerResult; error?: string; roundTripMs?:number }>();
   useEffect(() => {
     const id = gate.current.next();
     const started=performance.now();
@@ -13,7 +14,10 @@ export function useSolver(state: GameState, options: SolveOptions): { result?: S
     try {
       worker = new Worker(new URL('../workers/solver.worker.ts', import.meta.url), { type: 'module' });
       worker.onmessage = ({ data }: MessageEvent<SolveResponse>) => {
-        if (gate.current.accepts(data.id)) setReply({ key, result: data.result, error: data.error,roundTripMs:performance.now()-started });
+        if (data?.id !== id || !gate.current.accepts(id) || !validReply(data, state, options)) return;
+        const { result, error } = data;
+        gate.current.invalidate();
+        setReply({ key, result, error, roundTripMs: performance.now() - started });
       };
       worker.onerror = () => {
         if (gate.current.accepts(id)) setReply({ key, error: 'The solver worker could not load. Export your board before reloading to retry.' });

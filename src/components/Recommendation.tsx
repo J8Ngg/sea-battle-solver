@@ -1,9 +1,9 @@
 import { coordinate } from '../engine/coordinates';
-import type { SolveResult } from '../engine/types';
+import type { WorkerResult } from '../engine/balanced';
 import type { summarizeShots } from '../state/shotSummary';
 
 interface Props {
-  result?: SolveResult;
+  result?: WorkerResult;
   summary: ReturnType<typeof summarizeShots>;
   pending: boolean;
   size: number;
@@ -19,7 +19,7 @@ export function Recommendation({result, summary, pending, size, shots, misses, d
   const label = complete ? 'Fleet cleared' : drafting ? 'Editing ship' : 'Suggested';
   const name = target == null ? undefined : coordinate(target, size);
   const method = pending ? 'Checking fleet…' : result?.status === 'impossible' ? 'Conflicting evidence'
-    : result?.status === 'unresolved' ? 'Budget reached' : result?.method ?? 'Unavailable';
+    : result?.status === 'unresolved' ? 'Budget reached' : result?.balanced ? 'Balanced search' : result?.method ?? 'Unavailable';
   return <div className="recommendation" aria-live="polite" aria-atomic="true">
     <div className="aim">
       <p className="eyebrow">{label}</p>
@@ -37,7 +37,7 @@ export function Recommendation({result, summary, pending, size, shots, misses, d
         <strong className="method">{method}</strong>
         {summary && <>
           {summary.chance ? <span>{summary.forced && 'Forced hit · '}{summary.chance} hit chance</span>
-            : <span>{result?.strategyRequested === 'information' ? 'Information unavailable' : 'Placement ranking'}</span>}
+            : !result?.balanced && <span>{result?.strategyRequested === 'information' ? 'Information unavailable' : 'Placement ranking'}</span>}
           {summary.detail && <span>{summary.detail}</span>}
         </>}
       </>}
@@ -45,13 +45,14 @@ export function Recommendation({result, summary, pending, size, shots, misses, d
   </div>;
 }
 
-export function HeatmapKey({result}: {result?: SolveResult}) {
+export function HeatmapKey({result}: {result?: WorkerResult}) {
   if (result?.status !== 'ready') return <p className="heatmap-legend">No current heatmap. Waiting for a valid recommendation.</p>;
   const units = result.method === 'Heuristic' ? 'relative placement score'
     : result.strategyUsed === 'information' ? 'expected information in bits' : 'exact hit probability';
   return <p className="heatmap-legend">
     More contrast means higher {units}, scaled to this board’s maximum. Dots mark exclusions.{' '}
-    {result.method === 'Heuristic'
+    {result.balanced ? 'The outline shows the fleet-based suggestion. Shading shows placement scores only.'
+      : result.method === 'Heuristic'
       ? 'Scores give no odds. Only the recommended square is certified to fit a complete fleet.'
       : 'All positive-scoring cells occur in legal complete fleets.'}
   </p>;

@@ -1,4 +1,5 @@
 import { hitChance } from '../engine/format';
+import type { WorkerResult } from '../engine/balanced';
 import type { GameState, SolveResult } from '../engine/types';
 import type { derive } from '../engine/gameState';
 
@@ -6,14 +7,15 @@ export function recordedShots(state: GameState): number {
   return state.misses.length + state.hits.length + state.sunk.reduce((n, ship) => n + ship.length, 0);
 }
 
-export function summarizeShots(state: GameState, board: ReturnType<typeof derive>, result?: SolveResult) {
+export function summarizeShots(state: GameState, board: ReturnType<typeof derive>, result?: WorkerResult) {
   if (result?.status !== 'ready' || result.recommendation === null) return;
   const target = result.recommendation;
   const score = result.scores[target];
   const probabilities = result.probabilities;
   // Mirror the engine's primary sort key, before its count and board-order tie breaks.
   // A forced hit can have zero entropy. An impossible hit can also have zero entropy.
-  const peers = board.available.filter(cell => result.scores[cell] === score &&
+  // Equal placement counts do not imply a tie in the two-batch decision.
+  const peers = result.balanced ? [target] : board.available.filter(cell => result.scores[cell] === score &&
     (probabilities ? probabilities[cell] > 0 : score > 0));
   const singleton = probabilities && !state.hits.length && board.remaining.length === 1 && board.remaining[0] === 1;
   const information = result.strategyUsed === 'information';
@@ -21,7 +23,9 @@ export function summarizeShots(state: GameState, board: ReturnType<typeof derive
   const forced = result.forced.includes(target);
 
   let detail = '';
-  if (!probabilities) {
+  if (result.balanced) {
+    detail = 'Sampled legal fleets';
+  } else if (!probabilities) {
     detail = peers.length > 1 ? `${peers.length} equal scores` : 'Relative placement score';
   } else if (singleton && peers.length > 1) {
     detail = `${peers.length} equally likely · 1/${peers.length} each`;
