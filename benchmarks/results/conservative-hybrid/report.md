@@ -1,6 +1,8 @@
 # A safer opening for whole-fleet search
 
-**Verdict, December 15, 2026. The six-point interior preference qualifies for local integration.** The hybrid saved 1.079 shots on average across the five equally weighted synthetic groups. It cleared the interior safety margin that Guard missed. The cost was about half a shot against edge-heavy boards compared with Guard. Keep D4, keep the current manual advice and change only incomplete Standard Hit hunts. This is a local candidate. No push, merge, deployment, article or player data collection. Physical iPhone review remains pending.
+**Integrated locally on December 15, 2026. All binding local gates passed.** The hybrid saved 1.079 shots on average across the five equally weighted synthetic groups. It cleared the interior safety margin that Guard missed. The cost was about half a shot against edge-heavy boards compared with Guard. D4 and the manual opening tip stay. Only incomplete Standard Hit hunts can change. No push, merge to main, deployment, article or player data collection. [Physical iPhone review](#physical-iphone-checklist) remains pending.
+
+The isolated research branch `astra/conservative-hybrid` ends at `2a4f8b6`. Local branch `astra/conservative-hybrid-candidate` adds the worker and display in `05e1429` and parity checks in `a7daab0`. Main and the local origin/main reference are unchanged at `0556e38`.
 
 ## The one frozen holdout
 
@@ -20,6 +22,7 @@
 * **PASS systematic checks.** No hybrid warning on the fixed edge subgroup, interior trajectory or stream panel under the [rules frozen before generation](../../../docs/hybrid-confirmation.md). See uncertainty below.
 * **PASS research correctness and behavioral checks.** [Independent replay](main/recheck.json) found zero violations in 3,582,281 actions over 63,000 completed games. [Separate Python tabulation](main/crosscheck.json) verified the primary results. [Numerical validation and bypasses](methods.md) include an initial shortfall in completed large reference cases and how it was resolved.
 * **PASS research speed and cancellation.** All fixtures met the ordinary 100 ms worker p95 cap. The extra 48 ms is a cooperative deadline. See stress limitations below.
+* **PASS production behavior, performance and product checks.** The built candidate matched frozen choices. Both browsers passed on both paths, including delayed worker messages, offline operation and waiting updates. [Integration evidence](#local-integration) follows.
 * **PASS engineering target.** Balanced saving 1.079 [95% 0.982, 1.175] versus Guard 1.180 [1.070, 1.291]. Hybrid cost an extra 0.101 [−0.002, +0.207] relative to Guard. Retained 91.45% [83.28%, 100.20%], above 75%, with all 10,000 denominators positive. The earlier 1.148 saving used different boards.
 
 ## Why this policy
@@ -34,7 +37,7 @@ Five small changes competed in two development stages. [Methods, formulae and fu
 | Interior | 4.17 → 0.73 | −0.498 [−0.719, −0.276] | −0.212 |
 | Small perimeter | 4.13 → 0.68 | +0.135 [−0.106, +0.379] | −1.618 |
 
-On interior boards the first hit averaged 4.007 shots versus 4.602 for Guard and 4.070 for Standard. The early hunt difference vs Standard had a 99.9% interval [−0.460, +0.046]. At sink seven the averages were still 40.24, 40.84 and 40.56. The safety improvement was already visible before the endgame. All 4,000 games in each arm and law reached each of the 10, 20 and 30 shot windows. In the small opening control on 60 interior development layouts, forcing D4 alone left Guard at +1.40 vs Standard compared to +0.48 naturally and +0.20 for the hybrid. That comparison is noisy. A D4 opener alone cannot be credited with the improvement.
+On interior boards the first hit averaged 4.007 shots versus 4.602 for Guard and 4.070 for Standard. The early hunt difference vs Standard had a 99.9% interval [−0.460, +0.046]. At sink seven the averages were still 40.24, 40.84 and 40.56. The improvement was visible before the endgame. With a singleton last on 97.2% of hybrid interior games, 10.20 squares remained on average after sink nine and another 5.51 shots were spent, compared with 9.97 squares and 5.29 shots for Standard. All 4,000 games in each arm and law reached each of the 10, 20 and 30 shot windows. In the small opening control on 60 interior development layouts, forcing D4 alone left Guard at +1.40 vs Standard compared to +0.48 naturally and +0.20 for the hybrid. That comparison is noisy. A D4 opener alone cannot be credited with the improvement.
 
 Of 536,624 eligible primary decisions, 325,945 changed Standard. Of those, 63,956 chose below the sampled leader. Another 55,324 kept the same nominee, 155,295 failed confirmation and 60 failed support. 481,270 called both batches. In the six [prespecified same-evidence probes](main/diagnostics.json) per layout where reached (0 through 50 shots), changes gained/lost 555/339 hits across 2,068 changes on 8,751 Standard positions and 566/353 across 2,361 changes on 8,689 hybrid positions. All 3,667 exact results stayed intact. The raw logger also recorded every tenth position after 50. Those extra 602 Standard and 445 hybrid positions contributed two further changes, both lost hits on Standard histories. The JSON overall fields include those extra probes. Only the six byStep entries define the planned comparison. These repeated positions are dependent. [Detailed metrics](main/summary.json) separate targeting from hunts, report windows at 10/20/30 with denominators, every sink milestone, ship-length discovery, singleton ambiguity and finish costs.
 
@@ -53,3 +56,32 @@ Development used 800 + 2,000 layouts, 5,900 + 8,000 games and 333,264 + 454,271 
 [Node](node.json) used ten warmups and 100 measurements per arm/fixture. Maximum fixture p95 was 1.46/3.34/3.36 ms for Standard/Guard/hybrid. Peak process RSS was 169,628 KiB in this test and up to 303,060 KiB for a simulation worker process, including runtime and harness. Main simulation used 12 processes and 1,037 seconds.
 
 [Fresh browser workers](workers.json) ran an identical 18,528-byte comparison bundle with startup and messaging, three warmups and 30 measurements per fixture and arm. Maximum p95 was 20.0/28.6/28.4 ms in Chromium and 13.0/26.0/27.1 in WebKit. No ordinary expirations. Per browser 120 of 210 eligible hybrid calls changed Standard and 180 attempted both batches. All 25 cancellations per browser cleared without stale application. [Half-CPU stress](workers-limited.json) expired 204/210 eligible hybrid calls per browser. Slowest p95 reached 159.9/200.6 ms, with extra wall time up to 60.5/179 ms under scheduling delays. Interrupted estimates were discarded. [Timed panel](timed.json) matched all 50 ordinary games per arm. A forced 1 ms allowance changed every trajectory and expired 1,234/1,384 eligible hybrid decisions without unexplained divergence. Fixed-work gains depend on enough compute to finish.
+
+## Local integration
+
+[Standard](../../../src/engine/solver.ts) is unchanged. The [worker entry](../../../src/workers/solver.worker.ts) obtains that answer before applying the [frozen rule](../../../src/engine/balanced.ts) with the [production sampler](../../../src/engine/fleetSample.ts). This uses the original 8,000 initial branch attempts and at most 12 witness searches of 2,000 attempts each within 700 ms. Sampling ends at the earlier of that deadline and 48 ms beyond the initial result. The separate production module retains the verified mask and weighting logic, strips historical arms and instrumentation, and serializes rule fields in their standard order. Unit tests compare both full batches to the archived implementation. No research imports enter the app.
+
+Players see **Balanced search** on accepted changes. The setting reads **Hit search** to avoid promising the highest immediate probability. The suggestion can be different from the darkest square. The heatmap and inspected score remain relative placement counts. Exact ties, odds, forced hits, singleton handling, target follow-ups, custom rules, Deeper and Information retain their original behavior. One response per request, no changes to the manual tip, shot count, design, storage schema, privacy, network requirements, paths or update logic.
+
+[Production replay](parity.json) matched all 2,908 decisions on 50 development traces. Of 836 changes, 191 chose below the estimated leader. No unexpected fallback. [Built worker](product.json) and [baseline](product-baseline.json) each had 330 measured fresh calls per browser across 11 states. All decisions matched, with 120 accepted changes per candidate browser. No expired batches there. The worker grew 7,660 → 12,402 bytes, main JS 251,271 → 252,413, CSS unchanged at 9,621. Only the app shell, assets and hashed worker are cached.
+
+| Desktop, mobile viewport | Worst fixture worker p95, old → new | Frame interval p95, old → new | Edit to frame with result p95, old → new |
+|---|---:|---:|---:|
+| Chromium 156 | 26.21 → 28.28 ms | 16.8 → 16.8 ms | 33.6 → 50.0 ms |
+| WebKit 27.2 | 14.0 → 26.0 ms | 28.0 → 27.0 ms | 27.05 → 36.15 ms |
+
+Each frame run alternated 60 undo/redo edits in the built app. The new suggestion sometimes took an extra frame to appear. No measured frame interval exceeded 50 ms. These timings exclude physical touch hardware and use desktop scheduling. The half-CPU stress trial above also ran during simulation, so it measures contention as well as throttling.
+
+Clean install, strict types, lint, 89 tests and build passed. All 48 browser tests passed on each of `/sea-battle-solver/` and `/alt-solver/`. All four waiting-update runs passed, preserving the old tab until next launch and replacing the cache offline. Tests included current and migrated saves, export/reimport, stale tabs, rapid touch input, double text, keyboard focus, landscape, 320 px overflow, interrupted drafts, an accepted offline change and reordered genuine replies. [Commands and audit qualification](reproduce.md#local-candidate-verification) include one newly reported moderate dev-only advisory. Production audit was clean.
+
+To try the local build on the candidate branch, run `npm run preview` after building and use the printed local address. For the old app with the research retained, switch a clean checkout to `astra/conservative-hybrid` and rebuild. For an in-branch rollback of both the measurement tools and the runtime change, use `git revert a7daab0 05e1429` in that order and run `npm run check`. Both commits remain in Git history. No saved-game migration is needed.
+
+## Physical iPhone checklist
+
+**UNRESOLVED before public release.** Desktop emulation cannot clear this requirement.
+
+- [ ] Open Safari and the Home Screen installation. Check safe areas, contrast, landscape, zoom and large text.
+- [ ] Verify actual GamePigeon fleet, spacing, hit continuation and sink feedback. Switch to Messages during entry, suspend, then resume.
+- [ ] Try quick misses, hits, undo/redo, reopen a sink and correct its segments. Confirm that selection and scores follow confirmed evidence.
+- [ ] After caching, close and relaunch in airplane mode. Verify a fresh suggestion and restored history.
+- [ ] Check focus, VoiceOver labels and one announcement per result. Play several games and watch responsiveness, heat and battery use.

@@ -50,3 +50,30 @@ systemd-run --user --scope --quiet -p CPUQuota=50% -p CPUQuotaPeriodSec=20ms npm
 ```
 
 Stage outputs under `benchmarks/results/conservative-hybrid/{screen,finalists,main}` include manifest, completion digest, pairs, audit and summaries. [Screen resume check](screen/resume.json) rejected a configuration mismatch and regenerated 4,714 decisions on 12 withheld layouts with identical non-timing traces. If interrupted, repeat the simulator command with just `--resume` appended in the identical environment and output folder. Main finished without resume. Ignored `<stage>/checkpoints/<index>.json` holds every trace including action, confirmation, feedback, seeds and hidden boards for audit. Also ignored are local-* repeats, temporary per-law tails*.local.json and failure-*.json. Use the committed summary files for review. Do not overwrite archived outputs or mix development and confirmation. The one numerical coverage failure is documented in [methods](methods.md) and [validation](validation.json).
+
+## Local candidate verification
+
+From the candidate checkout, the commands below rebuild the baseline in a temporary directory from the isolated research commit. They do not change branches. The parity script uses the original local screen checkpoints. Substitute local-screen after regenerating them. No benchmark or browser probe requires the live site.
+
+```sh
+npm ci
+npm run check
+node --import tsx benchmarks/hybrid/parity.ts screen parity-new
+scratch=$(mktemp -d)
+git archive 2a4f8b6 | tar -x -C "$scratch"
+(cd "$scratch" && npm ci && npm run build)
+node --import tsx benchmarks/hybrid/product.ts product-control-new "$scratch/dist"
+node --import tsx benchmarks/hybrid/product.ts product-candidate-new
+npm run test:e2e
+npm run test:update
+VITE_BASE_PATH=/alt-solver/ npm run build
+VITE_BASE_PATH=/alt-solver/ npm run test:e2e
+VITE_BASE_PATH=/alt-solver/ npm run test:update
+npm run build
+npm audit --omit=dev
+npm audit
+```
+
+Existing suite baseline before the cycle had 78 tests and 44 browser checks on the default path, plus both waiting-update checks. The unchanged research baseline reached 83 tests. Final verification after a clean install had 89 passing tests, 48 browser passes on each path and two waiting-update passes per path. The first run of the new isolated browser spec stopped during discovery because the JSON import lacked its Node type attribute. The corrected fixture import passed on both engines. No game, estimate or criterion changed.
+
+Both audits were clean at baseline. On December 15 the full audit exited 1 with one moderate [semver advisory](https://github.com/advisories/GHSA-rfgr-cjwv-66j6) in the existing development chain through Babel and eslint-plugin-react-hooks. Production dependencies still had zero findings. The frozen lockfile pins 6.3.1 and matches main byte for byte. The advisory identifies 6.3.2 as patched on this line. Keep a tooling update separate from this comparison. No dependency was changed.
