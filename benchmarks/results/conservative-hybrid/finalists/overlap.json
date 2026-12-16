@@ -1,0 +1,56 @@
+{
+  "records": {
+    "strategies": {
+      "n": 2000,
+      "sha256": "38aaebcf0aa14fcdfe344b4e548eb3acf45b007598b746ad1b5a13ce7e8affb6"
+    },
+    "smallRun": {
+      "n": 60,
+      "sha256": "b936285ba6575952a6962aeacaf0dae9defb003dde554b875eca86f1bd220742"
+    },
+    "budget": {
+      "n": 2000,
+      "sha256": "c2b697113e7ddd219fe7de16f3f40165b6b3ea9df9c6ea5875b15dcb55fc70df"
+    },
+    "budgetPilot": {
+      "n": 100,
+      "sha256": "876922a52fbed6b2165e4942a07cf97e28d2e176969afe0bae8c7eeea4245bc2"
+    },
+    "endgame": {
+      "n": 2000,
+      "sha256": "e3b5bd22d7e959b84882931ba9babb268d57d98ddc45c432e305118e45e30b2e"
+    },
+    "endgamePilot": {
+      "n": 100,
+      "sha256": "49c404377557e1b86d8202d26d11e84978938da41de3e15535d32d66bb050150"
+    },
+    "adaptive": {
+      "n": 5000,
+      "sha256": "674112a4f633d28897ab700b17b2e1d3549298fb8c4431da473b7bd2674d755b"
+    },
+    "adaptivePilot": {
+      "n": 250,
+      "sha256": "b7e7772167c57caed8a19c1c82d006b16129c8703fff53a6ee8a10145d8749a8"
+    },
+    "adaptiveDev": {
+      "n": 400,
+      "sha256": "01e0c0695c642ac5d7c6715e9121ca2d1f5479888fb538cfbc206640d592f43e"
+    },
+    "neutral": {
+      "n": 10000,
+      "sha256": "dff02bb764c461450b56786d9d8fbdd9967fb0efc2fb5fa9ccd50b9f51abc0e0"
+    },
+    "neutralPilot": {
+      "n": 375,
+      "sha256": "60df64d740963a6e7d240a5928d2f1242159369bd061be2b9dfbebbd93c9501e"
+    },
+    "screen": {
+      "n": 800,
+      "sha256": "4658d39d5e09a6b365988c8a4901895031f44ecc536f96226923e921360567ce"
+    }
+  },
+  "priorDistinct": 23082,
+  "main": 2000,
+  "distinct": 2000,
+  "overlaps": []
+}

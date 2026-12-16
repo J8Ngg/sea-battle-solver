@@ -1,0 +1,2472 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700F",
+  "scriptBytes": 18528,
+  "percentiles": [
+    "median",
+    "p95",
+    "p99",
+    "max"
+  ],
+  "results": [
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "cold": {
+        "ms": 40.800000000046566,
+        "inside": 30.5,
+        "extra": 15.800000000046566,
+        "reason": "sample",
+        "cell": 89,
+        "work": 2048,
+        "first": 14.699999999953434
+      },
+      "stale": 0,
+      "discarded": 4468,
+      "expired": {
+        "ms": 8.599999999976717,
+        "inside": 4.5,
+        "extra": 0.09999999997671694,
+        "reason": "time",
+        "cell": 33,
+        "work": 0,
+        "first": 4.400000000023283
+      },
+      "killed": 25,
+      "final": {
+        "ms": 5.5,
+        "inside": 1.1999999999534339,
+        "extra": 0.09999999997671694,
+        "reason": "exact",
+        "cell": 1,
+        "work": 0,
+        "first": 1.099999999976717
+      },
+      "cancelMs": [
+        4.2,
+        6.98,
+        7.456,
+        7.6
+      ],
+      "aggregated": [
+        {
+          "name": "opening",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            7.85,
+            9.71,
+            12.853,
+            14.1
+          ],
+          "inside": [
+            4.55,
+            6.34,
+            6.842,
+            6.9
+          ],
+          "baselineInside": [
+            4.45,
+            6.285,
+            6.813,
+            6.9
+          ],
+          "extra": [
+            0.1,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "opening",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            20.65,
+            24.865,
+            26.065,
+            26.5
+          ],
+          "inside": [
+            17.5,
+            21.63,
+            22.255,
+            22.4
+          ],
+          "baselineInside": [
+            4.5,
+            5.755,
+            5.871,
+            5.9
+          ],
+          "extra": [
+            12.95,
+            16.41,
+            16.642,
+            16.7
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "opening",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            20.55,
+            23.72,
+            26.882,
+            28.1
+          ],
+          "inside": [
+            17.4,
+            19.855,
+            22.74,
+            23.9
+          ],
+          "baselineInside": [
+            4.4,
+            5.825,
+            7.778,
+            8.3
+          ],
+          "extra": [
+            12.9,
+            14.665,
+            15.368,
+            15.6
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 0,
+          "reasons": [
+            "gap"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after2",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            8.75,
+            20.025,
+            22.642,
+            22.7
+          ],
+          "inside": [
+            5.05,
+            12.735,
+            15.323,
+            15.7
+          ],
+          "baselineInside": [
+            5,
+            12.48,
+            15.023,
+            15.4
+          ],
+          "extra": [
+            0.1,
+            0.255,
+            0.3,
+            0.3
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "target"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after2",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            8.6,
+            20.02,
+            21.62,
+            22.2
+          ],
+          "inside": [
+            5,
+            13.16,
+            13.913,
+            14
+          ],
+          "baselineInside": [
+            5,
+            12.915,
+            13.713,
+            13.8
+          ],
+          "extra": [
+            0.1,
+            0.2,
+            0.271,
+            0.3
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "target"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after2",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            9.1,
+            19.155,
+            21.685,
+            22.7
+          ],
+          "inside": [
+            5.55,
+            12.27,
+            13.113,
+            13.2
+          ],
+          "baselineInside": [
+            5.35,
+            12.07,
+            12.913,
+            13
+          ],
+          "extra": [
+            0.1,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "target"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after20",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            6.9,
+            8.655,
+            9.339,
+            9.6
+          ],
+          "inside": [
+            3.4,
+            4.855,
+            5.184,
+            5.3
+          ],
+          "baselineInside": [
+            3.3,
+            4.655,
+            5.055,
+            5.2
+          ],
+          "extra": [
+            0.1,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after20",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            17,
+            26.1,
+            27.213,
+            27.3
+          ],
+          "inside": [
+            13.4,
+            21.43,
+            22.623,
+            23
+          ],
+          "baselineInside": [
+            3.6,
+            7.105,
+            7.813,
+            7.9
+          ],
+          "extra": [
+            10,
+            15.655,
+            17.807,
+            18.3
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after20",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            16.8,
+            21.285,
+            24.582,
+            25.8
+          ],
+          "inside": [
+            13.3,
+            17.3,
+            20.069,
+            21.2
+          ],
+          "baselineInside": [
+            3.3,
+            5.03,
+            7.43,
+            8.3
+          ],
+          "extra": [
+            10,
+            12.955,
+            13,
+            13
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after36",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            10.6,
+            18.415,
+            19.142,
+            19.2
+          ],
+          "inside": [
+            5.35,
+            8.785,
+            10.094,
+            10.5
+          ],
+          "baselineInside": [
+            5.2,
+            8.53,
+            9.794,
+            10.2
+          ],
+          "extra": [
+            0.2,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after36",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            12,
+            16.54,
+            18.462,
+            19.1
+          ],
+          "inside": [
+            6.15,
+            8.155,
+            8.342,
+            8.4
+          ],
+          "baselineInside": [
+            6,
+            7.955,
+            8.071,
+            8.1
+          ],
+          "extra": [
+            0.2,
+            0.355,
+            0.4,
+            0.4
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after36",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            11.1,
+            19.385,
+            20.268,
+            20.5
+          ],
+          "inside": [
+            5.55,
+            8.71,
+            9.51,
+            9.8
+          ],
+          "baselineInside": [
+            5.45,
+            8.455,
+            9.139,
+            9.4
+          ],
+          "extra": [
+            0.2,
+            0.355,
+            0.4,
+            0.4
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after40",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            8.1,
+            15.205,
+            17.262,
+            17.9
+          ],
+          "inside": [
+            2.2,
+            4.81,
+            4.971,
+            5
+          ],
+          "baselineInside": [
+            2.05,
+            4.51,
+            4.671,
+            4.7
+          ],
+          "extra": [
+            0.2,
+            0.3,
+            0.371,
+            0.4
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after40",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            8,
+            14.455,
+            14.713,
+            14.8
+          ],
+          "inside": [
+            2.55,
+            4.51,
+            4.671,
+            4.7
+          ],
+          "baselineInside": [
+            2.35,
+            4.165,
+            4.3,
+            4.3
+          ],
+          "extra": [
+            0.2,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after40",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            9.15,
+            15.115,
+            16.836,
+            17.3
+          ],
+          "inside": [
+            2.8,
+            4.51,
+            5.026,
+            5.2
+          ],
+          "baselineInside": [
+            2.55,
+            4.22,
+            4.755,
+            4.9
+          ],
+          "extra": [
+            0.2,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "manual",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            7.7,
+            9.4,
+            9.4,
+            9.4
+          ],
+          "inside": [
+            4,
+            5.755,
+            5.8,
+            5.8
+          ],
+          "baselineInside": [
+            4,
+            5.6,
+            5.671,
+            5.7
+          ],
+          "extra": [
+            0.1,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "manual",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            20.75,
+            28.61,
+            28.842,
+            28.9
+          ],
+          "inside": [
+            17.45,
+            24.41,
+            25.068,
+            25.3
+          ],
+          "baselineInside": [
+            4.2,
+            6.84,
+            8.478,
+            9
+          ],
+          "extra": [
+            13.1,
+            16.85,
+            17.726,
+            17.9
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "manual",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            20.5,
+            22.435,
+            23.484,
+            23.6
+          ],
+          "inside": [
+            17,
+            18.67,
+            19.3,
+            19.3
+          ],
+          "baselineInside": [
+            3.9,
+            4.51,
+            5.31,
+            5.6
+          ],
+          "extra": [
+            13.05,
+            14.075,
+            14.797,
+            15
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "concentrated",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            6.25,
+            8.155,
+            9.833,
+            10.5
+          ],
+          "inside": [
+            2.7,
+            4.155,
+            4.768,
+            5
+          ],
+          "baselineInside": [
+            2.55,
+            4,
+            4.568,
+            4.8
+          ],
+          "extra": [
+            0.1,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "concentrated",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            12.5,
+            19.71,
+            21.078,
+            21.6
+          ],
+          "inside": [
+            9.1,
+            14.83,
+            15.81,
+            16.1
+          ],
+          "baselineInside": [
+            2.6,
+            5.21,
+            5.371,
+            5.4
+          ],
+          "extra": [
+            6.3,
+            9.62,
+            10.439,
+            10.7
+          ],
+          "maxWork": 1024,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "support"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "concentrated",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            12,
+            15.81,
+            17.959,
+            18.8
+          ],
+          "inside": [
+            8.6,
+            11.91,
+            13.349,
+            13.9
+          ],
+          "baselineInside": [
+            2.45,
+            4.055,
+            4.384,
+            4.5
+          ],
+          "extra": [
+            6.15,
+            7.865,
+            8.994,
+            9.4
+          ],
+          "maxWork": 1024,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "support"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "complete",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            9.7,
+            13.455,
+            14.991,
+            15.6
+          ],
+          "inside": [
+            1.5,
+            2.5,
+            2.5,
+            2.5
+          ],
+          "baselineInside": [
+            1.25,
+            2.2,
+            2.2,
+            2.2
+          ],
+          "extra": [
+            0.2,
+            0.355,
+            0.4,
+            0.4
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "complete"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "complete",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            9.6,
+            12.42,
+            12.813,
+            12.9
+          ],
+          "inside": [
+            1.35,
+            2.1,
+            2.171,
+            2.2
+          ],
+          "baselineInside": [
+            1.2,
+            1.855,
+            1.9,
+            1.9
+          ],
+          "extra": [
+            0.2,
+            0.4,
+            0.471,
+            0.5
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "complete"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "complete",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            7.5,
+            11.885,
+            14.898,
+            16
+          ],
+          "inside": [
+            1.3,
+            2.4,
+            3.11,
+            3.4
+          ],
+          "baselineInside": [
+            1.05,
+            2.055,
+            2.739,
+            3
+          ],
+          "extra": [
+            0.2,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "complete"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "early",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            7.7,
+            8.865,
+            9.142,
+            9.2
+          ],
+          "inside": [
+            3.9,
+            5.075,
+            5.584,
+            5.7
+          ],
+          "baselineInside": [
+            3.8,
+            4.92,
+            5.526,
+            5.7
+          ],
+          "extra": [
+            0.1,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "early",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            19.65,
+            27.285,
+            30.085,
+            31.1
+          ],
+          "inside": [
+            16.55,
+            22.955,
+            25.627,
+            26.7
+          ],
+          "baselineInside": [
+            4,
+            6.93,
+            7.342,
+            7.4
+          ],
+          "extra": [
+            11.9,
+            17.39,
+            18.981,
+            19.3
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "early",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            19.5,
+            21.965,
+            23.307,
+            23.8
+          ],
+          "inside": [
+            15.85,
+            18,
+            18.994,
+            19.4
+          ],
+          "baselineInside": [
+            4.1,
+            5.655,
+            5.842,
+            5.9
+          ],
+          "extra": [
+            11.9,
+            12.92,
+            14.094,
+            14.5
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "middle",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            7.2,
+            11.52,
+            12.552,
+            12.9
+          ],
+          "inside": [
+            3.6,
+            6.82,
+            7.923,
+            8.3
+          ],
+          "baselineInside": [
+            3.5,
+            6.565,
+            7.694,
+            8.1
+          ],
+          "extra": [
+            0.1,
+            0.255,
+            0.3,
+            0.3
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "middle",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            18.8,
+            28.165,
+            32.253,
+            33.5
+          ],
+          "inside": [
+            15.75,
+            21.265,
+            25.447,
+            27.1
+          ],
+          "baselineInside": [
+            4.35,
+            8.45,
+            10.32,
+            10.9
+          ],
+          "extra": [
+            11.1,
+            15.525,
+            16.555,
+            16.7
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 0,
+          "reasons": [
+            "gap"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "middle",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            18,
+            28.445,
+            31.359,
+            32.2
+          ],
+          "inside": [
+            14.7,
+            23.995,
+            26.436,
+            26.9
+          ],
+          "baselineInside": [
+            3.65,
+            7.65,
+            8.313,
+            8.4
+          ],
+          "extra": [
+            10.95,
+            16.715,
+            18.413,
+            18.5
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 0,
+          "reasons": [
+            "gap"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "late",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            6.1,
+            8.295,
+            10.12,
+            10.7
+          ],
+          "inside": [
+            2.4,
+            3.775,
+            4.994,
+            5.4
+          ],
+          "baselineInside": [
+            2.3,
+            3.72,
+            4.823,
+            5.2
+          ],
+          "extra": [
+            0.1,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "late",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            14.05,
+            17.93,
+            19.478,
+            20
+          ],
+          "inside": [
+            10.55,
+            13.465,
+            13.6,
+            13.6
+          ],
+          "baselineInside": [
+            2.65,
+            3.8,
+            4.652,
+            5
+          ],
+          "extra": [
+            7.8,
+            10.1,
+            10.242,
+            10.3
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "late",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            14,
+            24.72,
+            32.973,
+            34.8
+          ],
+          "inside": [
+            10.25,
+            19.015,
+            26.299,
+            28.3
+          ],
+          "baselineInside": [
+            2.6,
+            6.145,
+            9.604,
+            10.3
+          ],
+          "extra": [
+            7.6,
+            13.23,
+            16.695,
+            18
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "cold": {
+        "ms": 29,
+        "inside": 23,
+        "extra": 12,
+        "reason": "sample",
+        "cell": 89,
+        "work": 2048,
+        "first": 11
+      },
+      "stale": 0,
+      "discarded": 4468,
+      "expired": {
+        "ms": 11,
+        "inside": 9,
+        "extra": 1,
+        "reason": "time",
+        "cell": 33,
+        "work": 0,
+        "first": 8
+      },
+      "killed": 25,
+      "final": {
+        "ms": 4,
+        "inside": 3,
+        "extra": 0,
+        "reason": "exact",
+        "cell": 1,
+        "work": 0,
+        "first": 3
+      },
+      "cancelMs": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "aggregated": [
+        {
+          "name": "opening",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            9,
+            11,
+            12.42,
+            13
+          ],
+          "inside": [
+            7,
+            9,
+            10.42,
+            11
+          ],
+          "baselineInside": [
+            7,
+            8.55,
+            10.42,
+            11
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "opening",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            23,
+            26,
+            28.84,
+            30
+          ],
+          "inside": [
+            21,
+            23.55,
+            26.84,
+            28
+          ],
+          "baselineInside": [
+            7,
+            9,
+            10.42,
+            11
+          ],
+          "extra": [
+            14,
+            17,
+            17,
+            17
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "opening",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            23,
+            27.1,
+            28.71,
+            29
+          ],
+          "inside": [
+            22,
+            25.1,
+            26.71,
+            27
+          ],
+          "baselineInside": [
+            7,
+            8,
+            8,
+            8
+          ],
+          "extra": [
+            14,
+            18.1,
+            19.71,
+            20
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 0,
+          "reasons": [
+            "gap"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after2",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            9,
+            13,
+            14.42,
+            15
+          ],
+          "inside": [
+            7,
+            11.1,
+            12.71,
+            13
+          ],
+          "baselineInside": [
+            7,
+            10.55,
+            12.42,
+            13
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "target"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after2",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            9,
+            17.3,
+            20,
+            20
+          ],
+          "inside": [
+            7,
+            14.3,
+            17.71,
+            18
+          ],
+          "baselineInside": [
+            7,
+            14.3,
+            17.71,
+            18
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "target"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after2",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            9,
+            11.55,
+            13.42,
+            14
+          ],
+          "inside": [
+            7,
+            9,
+            11.13,
+            12
+          ],
+          "baselineInside": [
+            7,
+            9,
+            11.13,
+            12
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "target"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after20",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            7,
+            8.55,
+            9.71,
+            10
+          ],
+          "inside": [
+            5,
+            7.55,
+            8,
+            8
+          ],
+          "baselineInside": [
+            5,
+            7.55,
+            8,
+            8
+          ],
+          "extra": [
+            0,
+            0,
+            0.71,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after20",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            17,
+            18.55,
+            19,
+            19
+          ],
+          "inside": [
+            15,
+            16,
+            16,
+            16
+          ],
+          "baselineInside": [
+            5,
+            6,
+            7.42,
+            8
+          ],
+          "extra": [
+            10,
+            10.55,
+            11,
+            11
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after20",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            16,
+            18,
+            18,
+            18
+          ],
+          "inside": [
+            15,
+            16,
+            16.71,
+            17
+          ],
+          "baselineInside": [
+            5,
+            5,
+            5.71,
+            6
+          ],
+          "extra": [
+            10,
+            11,
+            11,
+            11
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after36",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            6,
+            10.55,
+            12.42,
+            13
+          ],
+          "inside": [
+            4,
+            7.55,
+            8.71,
+            9
+          ],
+          "baselineInside": [
+            4,
+            7,
+            8.42,
+            9
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after36",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            6.5,
+            9,
+            9.71,
+            10
+          ],
+          "inside": [
+            5,
+            6.55,
+            7.71,
+            8
+          ],
+          "baselineInside": [
+            5,
+            6.55,
+            7.71,
+            8
+          ],
+          "extra": [
+            0,
+            0.55,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after36",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            6,
+            10.1,
+            13.13,
+            14
+          ],
+          "inside": [
+            4,
+            8,
+            9.42,
+            10
+          ],
+          "baselineInside": [
+            4,
+            7.55,
+            9.42,
+            10
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after40",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            7,
+            11,
+            12.42,
+            13
+          ],
+          "inside": [
+            4,
+            6,
+            6.71,
+            7
+          ],
+          "baselineInside": [
+            4,
+            5,
+            5.71,
+            6
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after40",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            7.5,
+            11.55,
+            13.42,
+            14
+          ],
+          "inside": [
+            4,
+            7,
+            9.13,
+            10
+          ],
+          "baselineInside": [
+            4,
+            6.55,
+            8.42,
+            9
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "after40",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            8,
+            14,
+            14,
+            14
+          ],
+          "inside": [
+            4,
+            7,
+            7.71,
+            8
+          ],
+          "baselineInside": [
+            4,
+            6.55,
+            7.71,
+            8
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "exact"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "manual",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            8,
+            10,
+            10.71,
+            11
+          ],
+          "inside": [
+            6,
+            9,
+            9,
+            9
+          ],
+          "baselineInside": [
+            6,
+            8.55,
+            9,
+            9
+          ],
+          "extra": [
+            0,
+            0.55,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "manual",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            21,
+            26,
+            27.42,
+            28
+          ],
+          "inside": [
+            20,
+            24,
+            25.42,
+            26
+          ],
+          "baselineInside": [
+            6,
+            9,
+            9.71,
+            10
+          ],
+          "extra": [
+            13,
+            15,
+            16.42,
+            17
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "manual",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            22,
+            26.55,
+            27.71,
+            28
+          ],
+          "inside": [
+            20,
+            25.1,
+            26.71,
+            27
+          ],
+          "baselineInside": [
+            7,
+            9,
+            9,
+            9
+          ],
+          "extra": [
+            13,
+            16.1,
+            18.42,
+            19
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "concentrated",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            5,
+            7,
+            7,
+            7
+          ],
+          "inside": [
+            3,
+            5,
+            5.71,
+            6
+          ],
+          "baselineInside": [
+            3,
+            5,
+            5,
+            5
+          ],
+          "extra": [
+            0,
+            0,
+            0.71,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "concentrated",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            13,
+            16,
+            18.84,
+            20
+          ],
+          "inside": [
+            11,
+            14.55,
+            17.13,
+            18
+          ],
+          "baselineInside": [
+            3,
+            5,
+            5.71,
+            6
+          ],
+          "extra": [
+            8,
+            10,
+            12.13,
+            13
+          ],
+          "maxWork": 1024,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "support"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "concentrated",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            13,
+            16.55,
+            19.13,
+            20
+          ],
+          "inside": [
+            11,
+            14,
+            16.84,
+            18
+          ],
+          "baselineInside": [
+            3,
+            4.55,
+            5,
+            5
+          ],
+          "extra": [
+            8,
+            10,
+            12.84,
+            14
+          ],
+          "maxWork": 1024,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "support"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "complete",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            6,
+            9.55,
+            10,
+            10
+          ],
+          "inside": [
+            2,
+            4,
+            4,
+            4
+          ],
+          "baselineInside": [
+            2,
+            3,
+            3,
+            3
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "complete"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "complete",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            5.5,
+            10,
+            10.71,
+            11
+          ],
+          "inside": [
+            2,
+            3,
+            3.71,
+            4
+          ],
+          "baselineInside": [
+            2,
+            3,
+            3.71,
+            4
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "complete"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "complete",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            5,
+            11.1,
+            13.42,
+            14
+          ],
+          "inside": [
+            2,
+            4.1,
+            5.71,
+            6
+          ],
+          "baselineInside": [
+            1,
+            3.55,
+            4.71,
+            5
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "complete"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "early",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            7,
+            9.55,
+            13.55,
+            15
+          ],
+          "inside": [
+            6,
+            7,
+            10.55,
+            12
+          ],
+          "baselineInside": [
+            5,
+            7,
+            10.55,
+            12
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "early",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            19,
+            23.55,
+            24,
+            24
+          ],
+          "inside": [
+            17.5,
+            21,
+            21,
+            21
+          ],
+          "baselineInside": [
+            6,
+            8.55,
+            9,
+            9
+          ],
+          "extra": [
+            12,
+            13,
+            13,
+            13
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "early",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            19,
+            20.55,
+            23.84,
+            25
+          ],
+          "inside": [
+            17,
+            19.55,
+            22.13,
+            23
+          ],
+          "baselineInside": [
+            5,
+            6,
+            6.71,
+            7
+          ],
+          "extra": [
+            12,
+            14.55,
+            15.71,
+            16
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "middle",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            7,
+            9,
+            9.71,
+            10
+          ],
+          "inside": [
+            5,
+            6.55,
+            7.71,
+            8
+          ],
+          "baselineInside": [
+            5,
+            6.55,
+            7.71,
+            8
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "middle",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            17,
+            20,
+            20,
+            20
+          ],
+          "inside": [
+            15,
+            17,
+            17.71,
+            18
+          ],
+          "baselineInside": [
+            5,
+            7,
+            7,
+            7
+          ],
+          "extra": [
+            10,
+            10.55,
+            11,
+            11
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 0,
+          "reasons": [
+            "gap"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "middle",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            16,
+            19,
+            20.42,
+            21
+          ],
+          "inside": [
+            15,
+            17,
+            18.42,
+            19
+          ],
+          "baselineInside": [
+            5,
+            7,
+            7,
+            7
+          ],
+          "extra": [
+            10,
+            11.55,
+            12.71,
+            13
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 0,
+          "reasons": [
+            "gap"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "late",
+          "method": "standard",
+          "n": 30,
+          "roundTrip": [
+            5,
+            6,
+            7.42,
+            8
+          ],
+          "inside": [
+            3,
+            4.55,
+            5,
+            5
+          ],
+          "baselineInside": [
+            3,
+            4,
+            4,
+            4
+          ],
+          "extra": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "maxWork": 0,
+          "full": 0,
+          "accepted": 0,
+          "reasons": [
+            "base"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "late",
+          "method": "guard",
+          "n": 30,
+          "roundTrip": [
+            14,
+            16.55,
+            17.71,
+            18
+          ],
+          "inside": [
+            12,
+            15.1,
+            16,
+            16
+          ],
+          "baselineInside": [
+            4,
+            5,
+            5.71,
+            6
+          ],
+          "extra": [
+            9,
+            10.55,
+            11,
+            11
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        },
+        {
+          "name": "late",
+          "method": "diversity",
+          "n": 30,
+          "roundTrip": [
+            13.5,
+            18.65,
+            21.42,
+            22
+          ],
+          "inside": [
+            12,
+            15.65,
+            19.84,
+            21
+          ],
+          "baselineInside": [
+            3,
+            5,
+            5.71,
+            6
+          ],
+          "extra": [
+            8,
+            10.55,
+            15.26,
+            17
+          ],
+          "maxWork": 2048,
+          "full": 30,
+          "accepted": 30,
+          "reasons": [
+            "sample"
+          ],
+          "timeouts": 0
+        }
+      ]
+    }
+  ]
+}

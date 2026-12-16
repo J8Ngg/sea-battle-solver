@@ -41,3 +41,21 @@ it('invalidates both results and errors when the strategy or budget changes',()=
   expect(result.current.pending).toBe(true);expect(result.current.error).toBeUndefined();
   expect(old.terminate).toHaveBeenCalledOnce();
 });
+
+it('ignores malformed envelopes and accepts at most one result for the active board', () => {
+  vi.stubGlobal('Worker', FakeWorker);
+  const state = {...newGame(), misses: [0]};
+  const { result } = renderHook(() => useSolver(state, {}));
+  const worker = FakeWorker.instances[0], id = worker.postMessage.mock.calls[0][0].id;
+  const base = solve(state);
+  const send = (data: unknown) => act(() => worker.onmessage?.({data} as MessageEvent<SolveResponse>));
+  for (const data of [null, {}, {id}, {id, result: {}}, {id, result: {...base, recommendation: 0}},
+    {id, result: {...base, certification: 'none'}}, {id, result: {...base, scores: []}},
+    {id, result: {...base, balanced: true, probabilities: [1]}}, {id, result: base, error: 'bad'}]) {
+    send(data);
+    expect(result.current.pending).toBe(true);
+  }
+  send({id, result: base});
+  send({id, result: {...base, balanced: true, recommendation: 7}});
+  expect(result.current.result).toEqual(base);
+});

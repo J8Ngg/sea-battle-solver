@@ -1,8 +1,9 @@
-import { solve } from '../engine/solver';
+import { solveForWorker } from '../engine/balanced';
 import type { SolveRequest, SolveResponse } from './protocol';
 
 self.onmessage = (event: MessageEvent<SolveRequest>) => {
+  if (!Number.isSafeInteger(event.data?.id) || !event.data.state?.rules || !event.data.options) return;
   const { id, state, options } = event.data;
-  try { self.postMessage({ id, result: solve(state, options) } satisfies SolveResponse); }
+  try { self.postMessage({ id, result: solveForWorker(state, options) } satisfies SolveResponse); }
   catch (error) { self.postMessage({ id, error: error instanceof Error ? error.message : 'Solver failed.' } satisfies SolveResponse); }
 };

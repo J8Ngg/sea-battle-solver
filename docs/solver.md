@@ -42,11 +42,17 @@ On budget exhaustion, the default score is the number of locally compatible plac
 
 Rank available cells by score, breaking ties in row-major order. If the best-ranked cell occurs in an already found complete arrangement, it is certified feasible. Otherwise run a bounded existence search with that cell additionally required to be occupied. Up to 12 ranked candidates can be tried, each with `max(400, floor(initialBudget/4))` branches, sharing the elapsed-time deadline. An exhaustive unsuccessful certification can zero that particular cell's heuristic score. If certification runs out, an existing witness can still provide a lower-ranked available shot. If no witness exists within budget, return `unresolved`, not a made-up recommendation.
 
-The resulting heuristic heatmap contains locally compatible scores, not globally supported marginals for every cell; **only the recommended shot is necessarily certified**. Search does not normalize or count partial configurations to make estimates. This avoids the highly biased "first N DFS leaves are random samples" error. The default search is deterministic. There is no posterior sampler and therefore no inference sample count or confidence interval to display.
+The resulting heuristic heatmap contains locally compatible scores, not globally supported marginals for every cell; **only the recommended shot is necessarily certified**. Search does not normalize or count partial configurations to make estimates. This avoids the highly biased "first N DFS leaves are random samples" error. The original placement ranking remains the certified fallback.
+
+### Balanced search
+
+For Standard Hit on the default rules only, the worker can refine an incomplete, certified hunt. It uses up to two independent batches of 1,024 complete-fleet proposals. A separate stream from the same public evidence checks the proposed improvement over the original shot. Before three confirmed sinks, an interior nominee within six percentage points of a perimeter leader may be preferred. Sampling has at most 48 ms of cooperative time within Standard’s existing 700 ms allowance. A weak, late or invalid batch leaves the certified choice in place.
+
+The worker marks an accepted change with `balanced: true`. The placement heatmap and selected score retain their original meaning. A balanced recommendation can differ from the highest placement score or estimated occupancy. No sampled percentage, certainty or alternative marker follows from this comparison. Exact shots, unresolved-hit targeting, Deeper, Information and custom rules bypass it. [Policy, validation and study limits](../benchmarks/results/conservative-hybrid/report.md)
 
 ## Strategies and observed outcomes
 
-Immediate hit ranking maximizes exact marginal probability when exhaustive; otherwise it uses the above fallback. Information gain is available only when all configurations have been counted. For each candidate shot, partition configurations into:
+Hit search maximizes exact model occupancy when enumeration finishes. Incomplete positions follow the rules above. Information gain is available only when all configurations have been counted. For each candidate shot, partition configurations into:
 
 - miss;
 - hit with the struck ship still afloat;
@@ -88,13 +94,13 @@ Only JSON game/history data is persisted, never BigInt masks or computed scores.
 
 UI transactions now use a pure session reducer. Batched quick entries, undo/redo, selection and sink drafts operate on the latest queued history rather than a render's closed-over history. Validation failures preserve the current history and editable draft. This does not change the engine's snapshot/validation contract. Preferences have a separate versioned key and validated values, independent of game history. Game persistence runs after state changes and again on page-hide/hidden transitions.
 
-Solver result metadata explicitly distinguishes the requested strategy, search-budget fallback, and certificate scope. The UI hides old shading as well as old recommendations while a new request is pending. These changes add no search/pruning/ranking rules and make no new inference claims.
+Solver result metadata explicitly distinguishes the requested strategy, search-budget fallback, and certificate scope. The UI hides old shading as well as old recommendations while a new request is pending. The worker sends a single final answer and the UI rejects duplicate replies.
 
 ## Interpreting a suggestion
 
 The display derives its summary from a ready worker response and the same board as the grid. During a sink draft it hides suggestions until the shape is confirmed or canceled. Peer comparisons use the engine's unrounded primary score. Exact hit ties use equal counts divided by the same total. Information ties use equality of the computed entropy, so tiny floating-point differences can separate theoretically equal entropies. The secondary ordering favors more hits and then row-major order. A cell with zero feasible hits never receives an alternative marker, even when all scores are zero bits.
 
-For one remaining length-one boat with no afloat hits, each legal open square defines exactly one completion. The uniform model gives each 1/N. With several boats, exclusion neighborhoods can leave different numbers of completions. Heuristic ties count equal positive placement scores without marking alternatives as feasible. The selected cell shows its own score. Heatmap intensity maps positive scores from 6% to 32% ink against the paper color, relative to the current maximum. A zero score receives no tint. While targeting a hit, a zero heuristic score can still be occupied.
+For one remaining length-one boat with no afloat hits, each legal open square defines exactly one completion. The uniform model gives each 1/N. With several boats, exclusion neighborhoods can leave different numbers of completions. Heuristic ties count equal positive placement scores without marking alternatives as feasible. A balanced choice has no displayed peers because equal local density does not imply equal two-batch decisions. The selected cell shows its own score. Heatmap intensity maps positive scores from 6% to 32% ink against the paper color, relative to the current maximum. A zero score receives no tint. While targeting a hit, a zero heuristic score can still be occupied.
 
 The v0 import and v1 history formats and preference keys are unchanged. Only recognized fields are restored. A file import inserts its current board as an undoable edit. A normal page restore retains past and future. Storage writes compare the previously read serialized value with the latest browser copy. A detected conflict pauses writing and offers export, reload or an explicit overwrite. This protects against a stale tab hiding later. Browser storage does not provide an atomic merge for precisely simultaneous writes. Prefer editing in one tab.
 

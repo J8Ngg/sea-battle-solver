@@ -1,0 +1,79 @@
+{
+  "hashes": {
+    "src/engine/types.ts": "e92afc619ec68503b0d236eaae72b71c8b3647d18fdceedda70717f02cbec8af",
+    "src/engine/solver.ts": "ea460ac4cb72071125683ac16984a14fbf2af3d1b4f1d80ceff10c6aea2f2d62",
+    "src/engine/placements.ts": "ed77e334fbb8b3f370914de5bf6ea230813397b64cf82a08a91f7aba7d03230e",
+    "src/engine/search.ts": "a6196c55df09d29855711a8c12626fcc2a771abbe8bfdecbdd73c81e2f858df7",
+    "src/engine/gameState.ts": "873227dad20d6416281ed4bbdeebb9a39fe46317691467dd5e8bef2752c99b61",
+    "src/engine/simulation.ts": "17993bb1f7de96a218176a74aeef9660ebc92a528e24b2e538743888a46b99c7",
+    "src/engine/coordinates.ts": "247c0e206c2b69874f17aa132a2d3022e3acb26ff7ebb3bee4183c9ea535f940",
+    "src/engine/random.ts": "d4121104276d041f4c811cbd3f8365e5e4be86e5d9e237a8e416557fc7af3e45",
+    "benchmarks/neutral/sample.ts": "f5a621533a60249c9d4d66f61efa95195a95e031baa9a51e95127bfcc295604e",
+    "benchmarks/neutral/streams.ts": "01a958ce5ab0fa0840a9782a16334fe6dafd98de3298d4e70abdb8fff5888e7c",
+    "benchmarks/neutral/policy.ts": "88f2a6b1ab069beccb1d301f4c3f7986aaee2c830f5677606fdf8a2e344f0de7",
+    "benchmarks/neutral/boards.ts": "d1b5844148759b7e06e9549bb84d881438d073bcf37cfdc36fc97fa58f973e29",
+    "benchmarks/neutral/opening.cpp": "a94a19186bfd05f1199f0591e51802180edb1a0d7b1d1c8c287dc97097b90b0d",
+    "benchmarks/hybrid/game.ts": "1a8a72eed6ccfe4cc77ba2a6420007635e29c7a96943c4d6f15bebcbda79bb51",
+    "benchmarks/hybrid/policy.ts": "52953c3f17f746d021e9025875138c2e415145bc0646063cf6a0ea67ba713894",
+    "benchmarks/hybrid/run.ts": "83b514282c72f5f0cc9a34144574a013972ba0aafa8747edd3a5a0db8c59ffef",
+    "benchmarks/statistics.ts": "107c310bf9037f307eb3df3dad61e6a6e2bb11a56d289c60b41864e4081ffda2",
+    "docs/hybrid-development.md": "84f17f61934f42a12c8e1cc94b30012195e76ef36fcc5fd28e88b1a5c5a1fbc2",
+    "package-lock.json": "3ab0a5c089284320fa28381d051d5a63bc4e4a8b102a740b75f08aa1c941b374"
+  },
+  "cfg": {
+    "stage": "finalists",
+    "workers": 12,
+    "n": 400,
+    "seed": 950000033,
+    "settings": {
+      "trials": 1024,
+      "extraMs": 48,
+      "standardMs": 700,
+      "nodes": 8000,
+      "minFraction": 0.2,
+      "maxShare": 0.025,
+      "floor": 0.01,
+      "z": 1.5
+    },
+    "arms": [
+      "standard",
+      "guard",
+      "ramp",
+      "diversity"
+    ],
+    "panel": 0,
+    "additionalStreams": 5,
+    "probeBoards": 0,
+    "screenDiagnostic": 0,
+    "populations": [
+      "uniform",
+      "edge",
+      "corner",
+      "interior",
+      "smallEdge"
+    ],
+    "rules": {
+      "size": 10,
+      "fleet": [
+        4,
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "noTouch": true,
+      "hitContinues": true
+    },
+    "formula": "seed + 41000003*populationIndex + 7919*index",
+    "base": "0556e38f85274934fb9f138a3330e8f991e1f888",
+    "node": "v24.22.2",
+    "os": "7.2.15+kali-amd64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700F"
+  },
+  "signature": "8ad1fe16af4d2451e7c152fdc46fae296169b1a7c2fbdffe89ab64b03b79279f"
+}

@@ -146,11 +146,11 @@ export default function App() {
       <h2>Preferences</h2>
       <div className="settings-grid">
         <label>Appearance<select value={theme} onChange={e => preference('theme',e.target.value as Preferences['theme'])}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-        <label>Strategy<select value={strategy} onChange={e => preference('strategy',e.target.value as Preferences['strategy'])}><option value="hit">Immediate hit chance</option><option value="information">Information gain</option></select></label>
+        <label>Strategy<select value={strategy} onChange={e => preference('strategy',e.target.value as Preferences['strategy'])}><option value="hit">Hit search</option><option value="information">Information gain</option></select></label>
         <label>Search budget<select value={budget} onChange={e => preference('budget',Number(e.target.value) as Preferences['budget'])}><option value={8000}>Standard · 8,000 nodes</option><option value={80000}>Deeper · 80,000 nodes</option></select></label>
         <label>Turns in new games<select value={String(hitContinues)} onChange={e => setHitContinues(e.target.value === 'true')}><option value="true">Hit continues</option><option value="false">One shot per turn</option></select></label>
       </div>
-      <p className="muted">Standard allows about 0.7 seconds for search. Deeper allows 2.5 seconds and can finish counting more positions. Actual times vary. Information gain uses exact miss, hit and sink outcomes when possible and falls back to placement scores. Neither strategy optimizes total shots.</p>
+      <p className="muted">Standard allows about 0.7 seconds for search. Deeper allows 2.5 seconds and can finish counting more positions. Actual times vary. Standard Hit search can use sampled fleets to balance early searches between the edges and interior. Information gain uses exact miss, hit and sink outcomes when possible and falls back to placement scores. Neither strategy optimizes total shots.</p>
       <div className="button-row"><button onClick={() => download(encodeSave(history), 'sea-battle-save.json')}>Export game</button><button onClick={() => importInput.current?.click()}>Import game</button></div>
       <input type="file" ref={importInput} accept=".json,application/json" hidden onChange={e => void importSave(e.target.files?.[0])} />
     </section>}
@@ -230,7 +230,7 @@ export default function App() {
             {result?.strategyRequested==='information' && result.fallbackReason==='search-budget' && <p>Information gain unavailable within search budget. Using legal-placement heuristic.</p>}
             {solver.pending && <p>Checking your observations against the remaining fleet…</p>}
             {result && (result.status==='ready' || result.status==='complete') && <p>{result.explanation}</p>}
-            {result?.certification==='recommendation-only' && <p>Only the suggestion is checked against a complete legal fleet. Equal scores can include impossible shots.</p>}
+            {result?.certification==='recommendation-only' && !result.balanced && <p>Only the suggestion is checked against a complete legal fleet. Equal scores can include impossible shots.</p>}
             {summary?.singleton && summary.peers.length>1 && <p>One single-cell boat remains. Each open square has the same chance under the uniform model. Use their habits to break the tie.</p>}
             {summary?.forced && <p>Every legal fleet contains the suggested square, assuming the rules and recorded results are correct.</p>}
           </>}

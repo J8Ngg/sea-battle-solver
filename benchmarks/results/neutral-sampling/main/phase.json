@@ -1,0 +1,463 @@
+[
+  {
+    "pop": "uniform",
+    "overallAndSevere": [
+      {
+        "standard": {
+          "n": 2000,
+          "shots": 57.309,
+          "throughSeven": 41.822,
+          "throughNine": 51.466,
+          "final": 5.843,
+          "finalSingleton": 0.9775,
+          "openingMisses": 6.7765,
+          "perimeterFirst10": 0.0655
+        },
+        "guard": {
+          "n": 2000,
+          "shots": 56.2695,
+          "throughSeven": 40.5485,
+          "throughNine": 50.4475,
+          "final": 5.822,
+          "finalSingleton": 0.9705,
+          "openingMisses": 6.3295,
+          "perimeterFirst10": 5.786
+        }
+      },
+      {
+        "standard": {
+          "n": 52,
+          "shots": 44.42307692307692,
+          "throughSeven": 34.48076923076923,
+          "throughNine": 40.78846153846154,
+          "final": 3.6346153846153846,
+          "finalSingleton": 0.75,
+          "openingMisses": 6.596153846153846,
+          "perimeterFirst10": 0.057692307692307696
+        },
+        "guard": {
+          "n": 52,
+          "shots": 62.17307692307692,
+          "throughSeven": 45.07692307692308,
+          "throughNine": 55.76923076923077,
+          "final": 6.403846153846154,
+          "finalSingleton": 0.9807692307692307,
+          "openingMisses": 6.980769230769231,
+          "perimeterFirst10": 5.75
+        }
+      }
+    ],
+    "bothHitAndSevere": [
+      {
+        "standard": {
+          "n": 89,
+          "shots": 55.82022471910113,
+          "throughSeven": 39.056179775280896,
+          "throughNine": 49.41573033707865,
+          "final": 6.404494382022472,
+          "finalSingleton": 0.9662921348314607,
+          "openingMisses": 5.831460674157303,
+          "perimeterFirst10": 0.0898876404494382
+        },
+        "guard": {
+          "n": 89,
+          "shots": 55.60674157303371,
+          "throughSeven": 39.39325842696629,
+          "throughNine": 49.98876404494382,
+          "final": 5.617977528089888,
+          "finalSingleton": 0.9325842696629213,
+          "openingMisses": 5.157303370786517,
+          "perimeterFirst10": 6.876404494382022
+        }
+      },
+      {
+        "standard": {
+          "n": 2,
+          "shots": 42,
+          "throughSeven": 36,
+          "throughNine": 41,
+          "final": 1,
+          "finalSingleton": 1,
+          "openingMisses": 7,
+          "perimeterFirst10": 0
+        },
+        "guard": {
+          "n": 2,
+          "shots": 58,
+          "throughSeven": 44,
+          "throughNine": 55.5,
+          "final": 2.5,
+          "finalSingleton": 1,
+          "openingMisses": 5.5,
+          "perimeterFirst10": 9.5
+        }
+      }
+    ]
+  },
+  {
+    "pop": "edge",
+    "overallAndSevere": [
+      {
+        "standard": {
+          "n": 2000,
+          "shots": 59.144,
+          "throughSeven": 43.185,
+          "throughNine": 52.8045,
+          "final": 6.3395,
+          "finalSingleton": 0.976,
+          "openingMisses": 7.211,
+          "perimeterFirst10": 0.053
+        },
+        "guard": {
+          "n": 2000,
+          "shots": 57.2155,
+          "throughSeven": 40.3985,
+          "throughNine": 50.6985,
+          "final": 6.517,
+          "finalSingleton": 0.977,
+          "openingMisses": 5.8625,
+          "perimeterFirst10": 6.3945
+        }
+      },
+      {
+        "standard": {
+          "n": 72,
+          "shots": 45.22222222222222,
+          "throughSeven": 34.833333333333336,
+          "throughNine": 41.77777777777778,
+          "final": 3.4444444444444446,
+          "finalSingleton": 0.7083333333333334,
+          "openingMisses": 6.583333333333333,
+          "perimeterFirst10": 0.027777777777777776
+        },
+        "guard": {
+          "n": 72,
+          "shots": 63.44444444444444,
+          "throughSeven": 45.15277777777778,
+          "throughNine": 56.75,
+          "final": 6.694444444444445,
+          "finalSingleton": 1,
+          "openingMisses": 6,
+          "perimeterFirst10": 6.638888888888889
+        }
+      }
+    ],
+    "bothHitAndSevere": [
+      {
+        "standard": {
+          "n": 94,
+          "shots": 54.840425531914896,
+          "throughSeven": 38.212765957446805,
+          "throughNine": 48.47872340425532,
+          "final": 6.361702127659575,
+          "finalSingleton": 0.9468085106382979,
+          "openingMisses": 6.085106382978723,
+          "perimeterFirst10": 0.06382978723404255
+        },
+        "guard": {
+          "n": 94,
+          "shots": 56.4468085106383,
+          "throughSeven": 39.340425531914896,
+          "throughNine": 50.37234042553192,
+          "final": 6.074468085106383,
+          "finalSingleton": 0.9787234042553191,
+          "openingMisses": 4.776595744680851,
+          "perimeterFirst10": 7.308510638297872
+        }
+      },
+      {
+        "standard": {
+          "n": 11,
+          "shots": 42.63636363636363,
+          "throughSeven": 29.545454545454547,
+          "throughNine": 37.63636363636363,
+          "final": 5,
+          "finalSingleton": 0.6363636363636364,
+          "openingMisses": 5.454545454545454,
+          "perimeterFirst10": 0
+        },
+        "guard": {
+          "n": 11,
+          "shots": 59.63636363636363,
+          "throughSeven": 42.63636363636363,
+          "throughNine": 53.72727272727273,
+          "final": 5.909090909090909,
+          "finalSingleton": 1,
+          "openingMisses": 4.818181818181818,
+          "perimeterFirst10": 7.636363636363637
+        }
+      }
+    ]
+  },
+  {
+    "pop": "corner",
+    "overallAndSevere": [
+      {
+        "standard": {
+          "n": 2000,
+          "shots": 57.7995,
+          "throughSeven": 41.9595,
+          "throughNine": 51.4105,
+          "final": 6.389,
+          "finalSingleton": 0.981,
+          "openingMisses": 6.6085,
+          "perimeterFirst10": 0.0805
+        },
+        "guard": {
+          "n": 2000,
+          "shots": 56.6925,
+          "throughSeven": 40.594,
+          "throughNine": 50.1775,
+          "final": 6.515,
+          "finalSingleton": 0.975,
+          "openingMisses": 6.346,
+          "perimeterFirst10": 5.8565
+        }
+      },
+      {
+        "standard": {
+          "n": 49,
+          "shots": 45.89795918367347,
+          "throughSeven": 35.95918367346939,
+          "throughNine": 42.42857142857143,
+          "final": 3.4693877551020407,
+          "finalSingleton": 0.7346938775510204,
+          "openingMisses": 6.244897959183674,
+          "perimeterFirst10": 0.08163265306122448
+        },
+        "guard": {
+          "n": 49,
+          "shots": 63.16326530612245,
+          "throughSeven": 45.204081632653065,
+          "throughNine": 55.61224489795919,
+          "final": 7.551020408163265,
+          "finalSingleton": 1,
+          "openingMisses": 6.938775510204081,
+          "perimeterFirst10": 5.571428571428571
+        }
+      }
+    ],
+    "bothHitAndSevere": [
+      {
+        "standard": {
+          "n": 74,
+          "shots": 55.148648648648646,
+          "throughSeven": 38.13513513513514,
+          "throughNine": 48.25675675675676,
+          "final": 6.891891891891892,
+          "finalSingleton": 1,
+          "openingMisses": 5.324324324324325,
+          "perimeterFirst10": 0.0945945945945946
+        },
+        "guard": {
+          "n": 74,
+          "shots": 54.810810810810814,
+          "throughSeven": 38.391891891891895,
+          "throughNine": 48.567567567567565,
+          "final": 6.243243243243243,
+          "finalSingleton": 1,
+          "openingMisses": 5.081081081081081,
+          "perimeterFirst10": 7.27027027027027
+        }
+      },
+      {
+        "standard": {
+          "n": 0
+        },
+        "guard": {
+          "n": 0
+        }
+      }
+    ]
+  },
+  {
+    "pop": "interior",
+    "overallAndSevere": [
+      {
+        "standard": {
+          "n": 2000,
+          "shots": 55.3145,
+          "throughSeven": 40.4755,
+          "throughNine": 49.9345,
+          "final": 5.38,
+          "finalSingleton": 0.978,
+          "openingMisses": 6.3705,
+          "perimeterFirst10": 0.0815
+        },
+        "guard": {
+          "n": 2000,
+          "shots": 55.6165,
+          "throughSeven": 40.749,
+          "throughNine": 50.2335,
+          "final": 5.383,
+          "finalSingleton": 0.9785,
+          "openingMisses": 6.7625,
+          "perimeterFirst10": 5.2875
+        }
+      },
+      {
+        "standard": {
+          "n": 49,
+          "shots": 43.51020408163265,
+          "throughSeven": 32.55102040816327,
+          "throughNine": 40.142857142857146,
+          "final": 3.36734693877551,
+          "finalSingleton": 0.7142857142857143,
+          "openingMisses": 6,
+          "perimeterFirst10": 0.061224489795918366
+        },
+        "guard": {
+          "n": 49,
+          "shots": 61.06122448979592,
+          "throughSeven": 45.38775510204081,
+          "throughNine": 55.44897959183673,
+          "final": 5.612244897959184,
+          "finalSingleton": 1,
+          "openingMisses": 6.816326530612245,
+          "perimeterFirst10": 5.081632653061225
+        }
+      }
+    ],
+    "bothHitAndSevere": [
+      {
+        "standard": {
+          "n": 57,
+          "shots": 54.421052631578945,
+          "throughSeven": 38.78947368421053,
+          "throughNine": 48.43859649122807,
+          "final": 5.982456140350878,
+          "finalSingleton": 0.9824561403508771,
+          "openingMisses": 5.491228070175438,
+          "perimeterFirst10": 0.03508771929824561
+        },
+        "guard": {
+          "n": 57,
+          "shots": 54.36842105263158,
+          "throughSeven": 39,
+          "throughNine": 48.85964912280702,
+          "final": 5.508771929824562,
+          "finalSingleton": 0.9649122807017544,
+          "openingMisses": 5.631578947368421,
+          "perimeterFirst10": 6.684210526315789
+        }
+      },
+      {
+        "standard": {
+          "n": 1,
+          "shots": 56,
+          "throughSeven": 36,
+          "throughNine": 41,
+          "final": 15,
+          "finalSingleton": 1,
+          "openingMisses": 5,
+          "perimeterFirst10": 0
+        },
+        "guard": {
+          "n": 1,
+          "shots": 72,
+          "throughSeven": 58,
+          "throughNine": 68,
+          "final": 4,
+          "finalSingleton": 1,
+          "openingMisses": 6,
+          "perimeterFirst10": 5
+        }
+      }
+    ]
+  },
+  {
+    "pop": "smallEdge",
+    "overallAndSevere": [
+      {
+        "standard": {
+          "n": 2000,
+          "shots": 58.547,
+          "throughSeven": 42.617,
+          "throughNine": 51.9695,
+          "final": 6.5775,
+          "finalSingleton": 0.981,
+          "openingMisses": 6.567,
+          "perimeterFirst10": 0.0755
+        },
+        "guard": {
+          "n": 2000,
+          "shots": 56.5785,
+          "throughSeven": 40.187,
+          "throughNine": 49.7685,
+          "final": 6.81,
+          "finalSingleton": 0.978,
+          "openingMisses": 6.3225,
+          "perimeterFirst10": 5.83
+        }
+      },
+      {
+        "standard": {
+          "n": 43,
+          "shots": 44.372093023255815,
+          "throughSeven": 34.13953488372093,
+          "throughNine": 40.53488372093023,
+          "final": 3.8372093023255816,
+          "finalSingleton": 0.7906976744186046,
+          "openingMisses": 5.767441860465116,
+          "perimeterFirst10": 0.13953488372093023
+        },
+        "guard": {
+          "n": 43,
+          "shots": 62.72093023255814,
+          "throughSeven": 45.883720930232556,
+          "throughNine": 54.7906976744186,
+          "final": 7.930232558139535,
+          "finalSingleton": 1,
+          "openingMisses": 6.627906976744186,
+          "perimeterFirst10": 6.348837209302325
+        }
+      }
+    ],
+    "bothHitAndSevere": [
+      {
+        "standard": {
+          "n": 76,
+          "shots": 54.723684210526315,
+          "throughSeven": 39.4078947368421,
+          "throughNine": 48.328947368421055,
+          "final": 6.394736842105263,
+          "finalSingleton": 0.9605263157894737,
+          "openingMisses": 5.657894736842105,
+          "perimeterFirst10": 0.15789473684210525
+        },
+        "guard": {
+          "n": 76,
+          "shots": 55.276315789473685,
+          "throughSeven": 39.05263157894737,
+          "throughNine": 48.88157894736842,
+          "final": 6.394736842105263,
+          "finalSingleton": 0.9736842105263158,
+          "openingMisses": 5.5394736842105265,
+          "perimeterFirst10": 7.0131578947368425
+        }
+      },
+      {
+        "standard": {
+          "n": 5,
+          "shots": 41.2,
+          "throughSeven": 31.4,
+          "throughNine": 38.8,
+          "final": 2.4,
+          "finalSingleton": 1,
+          "openingMisses": 4.2,
+          "perimeterFirst10": 0.4
+        },
+        "guard": {
+          "n": 5,
+          "shots": 59.6,
+          "throughSeven": 44.6,
+          "throughNine": 53.4,
+          "final": 6.2,
+          "finalSingleton": 1,
+          "openingMisses": 6.2,
+          "perimeterFirst10": 6.8
+        }
+      }
+    ]
+  }
+]
