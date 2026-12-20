@@ -7,6 +7,13 @@ import type { Plugin } from 'vite';
 function offlineShell(): Plugin {
   return {
     name: 'offline-shell',
+    transformIndexHtml() {
+      const demo=process.env.VITE_SYNTHETIC_PILOT==='1'?' http://127.0.0.1:8787':'';
+      return [{tag:'meta',injectTo:'head-prepend' as const,attrs:{
+        'http-equiv':'Content-Security-Policy',
+        content:"connect-src 'self'"+demo+"; object-src 'none'; base-uri 'none'; form-action 'none'",
+      }}];
+    },
     generateBundle(_, bundle) {
       const assets = ['./', './index.html', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png', './manifest.webmanifest',
         ...Object.keys(bundle).map((name) => `./${name}`)];

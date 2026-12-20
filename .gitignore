@@ -7,3 +7,19 @@ test-results/
 .env
 .env.*
 !.env.example
+
+# Private research and operator files
+.wrangler/
+.dev.vars*
+*.sqlite*
+*.db
+*.db-*
+*.jsonl
+research-private/
+research-api/*.private.*
+research-api/exports/
+*receipt*.json
+*receipt*.txt
+*sea-battle-save*.json
+*sea-battle-recovery*.json
+*research-export*.csv

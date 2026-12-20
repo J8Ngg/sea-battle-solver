@@ -5,6 +5,7 @@ import { derive } from '../engine/gameState';
 import type { GameState, SolveResult } from '../engine/types';
 
 interface Props {
+  own?: boolean;
   state: GameState;
   selected: number | null;
   onSelect: (cell: number) => void;
@@ -14,8 +15,9 @@ interface Props {
   alternatives?: ReadonlySet<number>;
 }
 
-export function Board({ state, selected, onSelect, sinkDraft, result, heatmap, alternatives }: Props) {
+export function Board({ own, state, selected, onSelect, sinkDraft, result, heatmap, alternatives }: Props) {
   const d = derive(state);
+  const prefix=own?'own':'cell';
   const size = state.rules.size;
   const maximum = Math.max(...(result?.scores ?? [0]), 1e-10);
   function navigate(event: KeyboardEvent<HTMLButtonElement>, cell: number) {
@@ -29,10 +31,10 @@ export function Board({ state, selected, onSelect, sinkDraft, result, heatmap, a
     };
     if (event.key in destination) {
       event.preventDefault();
-      document.getElementById(`cell-${destination[event.key]}`)?.focus();
+      document.getElementById(`${prefix}-${destination[event.key]}`)?.focus();
     }
   }
-  return <div className="board" role="group" aria-label="Enemy board. Rows are letters, columns are numbers. Use arrow keys to navigate." style={{ '--size': size } as CSSProperties}>
+  return <div className="board" role="group" aria-label={own?'My fleet. Rows A to J, columns 1 to 10. Use arrow keys to navigate.':'Enemy board. Rows are letters, columns are numbers. Use arrow keys to navigate.'} style={{ '--size': size } as CSSProperties}>
     <span aria-hidden="true" />
     {Array.from({ length: size }, (_, col) => <span className="axis" key={`c${col}`}>{col + 1}</span>)}
     {Array.from({ length: size }, (_, row) => [
@@ -46,9 +48,9 @@ export function Board({ state, selected, onSelect, sinkDraft, result, heatmap, a
         const tied = alternatives?.has(cell);
         const score = result && kind === 'unknown' ? ', ' + cellScore(result, cell) : '';
         const tieLabel = tied ? result?.strategyUsed === 'information' ? ', tied for information' : ', equally likely' : '';
-        const label = `${coordinate(cell, size)} ${kind}${recommended ? ', recommended' : ''}${tieLabel}${score}${unavailable ? `: ${unavailable.reason}` : ''}`;
+        const label = `${coordinate(cell, size)} ${own&&kind==='sunk'?'placed':own&&draft?'proposed':kind}${recommended ? ', recommended' : ''}${tieLabel}${score}${unavailable ? `: ${unavailable.reason}` : ''}`;
         const value = result?.scores[cell] ?? 0;
-        return <button id={`cell-${cell}`} key={cell} type="button"
+        return <button id={`${prefix}-${cell}`} key={cell} type="button"
           className={`cell ${kind}${selected === cell ? ' selected' : ''}${recommended ? ' recommended' : ''}${tied ? ' tied' : ''}${draft ? ' draft' : ''}`}
           aria-label={label} aria-pressed={sinkDraft ? Boolean(draft) : selected === cell}
           tabIndex={cell === (selected ?? result?.recommendation ?? 0) ? 0 : -1}

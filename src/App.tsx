@@ -8,7 +8,8 @@ import { derive, initialHistory } from './engine/gameState';
 import { DEFAULT_RULES, newGame } from './engine/types';
 import { decodeSave, encodeSave, restore, SAVE_KEY } from './persistence/storage';
 import { encodePreferences, PREFERENCES_KEY, restorePreferences, type Preferences } from './persistence/preferences';
-import { gameSession, startSession } from './state/gameSession';
+import { current, matchReducer, startMatch } from './state/match';
+import { MatchTools } from './research/MatchTools';
 import { useSolver } from './state/useSolver';
 
 function loadInitial() {
@@ -24,7 +25,7 @@ function download(contents: string, name: string) {
 
 export default function App() {
   const [initial] = useState(loadInitial);
-  const [session, dispatch] = useReducer(gameSession, initial.history, startSession);
+  const [session, dispatch] = useReducer(matchReducer, initial.history, startMatch);
   const {history,selected,draft,error,mode:sticky}=session;
   const [storageWarning, setStorageWarning] = useState(initial.warning ?? '');
   const [recovery, setRecovery] = useState(initial.recovery);
@@ -41,6 +42,7 @@ export default function App() {
   const [hitContinues, setHitContinues] = useState(history.present.rules.hitContinues);
   const importInput = useRef<HTMLInputElement>(null);
   const state = history.present;
+  const match=current(history);
   const d = useMemo(() => derive(state), [state]);
   const solver = useSolver(state, { strategy, maxNodes: budget, maxMs: budget > 8_000 ? 2500 : 700 });
   const result = solver.result;
@@ -94,7 +96,7 @@ export default function App() {
     } catch { setStorageWarning('Storage unavailable. Export this game before closing.'); }
   }
   function startNewGame() {
-    dispatch({type:'commit',action:{ type: 'replace', state: newGame({ ...DEFAULT_RULES, hitContinues }) }});
+    dispatch({type:'replace-match',state:newGame({ ...DEFAULT_RULES, hitContinues })});
     setNewGameOpen(false); setSaving(!conflict); setRecovery(undefined); setStorageWarning(''); dispatch({type:'mode',value:'select'});
   }
   async function importSave(file?: File) {
@@ -103,7 +105,7 @@ export default function App() {
       if (file.size > 2_000_000) throw new Error('Import is limited to 2 MB.');
       const imported = decodeSave(await file.text());
       // Import is itself one undoable transaction; never erase the current history.
-      dispatch({type:'commit',action:{ type: 'replace', state: imported.present }});
+      dispatch({type:'replace-match',state:imported.present,imported:current(startMatch(imported).history)});
       setSaving(!conflict); setRecovery(undefined); setStorageWarning(''); dispatch({type:'mode',value:'select'});
       setHitContinues(imported.present.rules.hitContinues);
     } catch (cause) { dispatch({type:'message',message:cause instanceof Error ? cause.message : 'Could not import this file.'}); }
@@ -119,7 +121,7 @@ export default function App() {
     <header className="header">
       <div className="wordmark"><img className="brand-mark" src={import.meta.env.BASE_URL + 'icon.svg'} alt="" width="26" height="26" /><h1>Sea Battle <span>Solver</span></h1></div>
       <nav aria-label="Game controls">
-        <button onClick={() => d.observed.size ? setNewGameOpen(true) : startNewGame()}>New game</button>
+        <button onClick={() => (d.observed.size || match.side.ships.length || match.side.opponent!==null || match.outcome || draft) ? setNewGameOpen(true) : startNewGame()}>New game</button>
         <button aria-expanded={settings} onClick={() => setSettings(!settings)}>Settings</button>
       </nav>
     </header>
@@ -216,6 +218,9 @@ export default function App() {
 
       <aside className="sidebar">
         <p className="progress">{shots} {shots===1?'shot':'shots'} recorded · {d.remaining.length} {d.remaining.length===1?'ship':'ships'} left{state.hits.length > 0 && ' · Targeting hits'}</p>
+        <MatchTools key={match.match} match={match} board={state} dispatch={dispatch}
+          disabled={!!draft||conflict||!!recovery} strategy={strategy} budget={budget}
+          exportGame={()=>download(encodeSave(history),'sea-battle-save.json')} />
         <section className="fleet" aria-label="Remaining fleet"><div className="section-heading"><h2>Remaining fleet</h2><span>{state.sunk.length} / {totalShips} sunk</span></div>
           {[...new Set(state.rules.fleet)].sort((a,b) => b-a).map(length => {
             const total = state.rules.fleet.filter(n => n === length).length;
@@ -244,7 +249,7 @@ export default function App() {
           <p className="muted">Unavailable is a manual restriction, separate from a miss. Clear cell removes it.</p>
           <dl className="debug"><dt>Remaining lengths</dt><dd>{d.remaining.join(', ') || 'None'}</dd><dt>Search</dt><dd>{result ? `${result.nodes.toLocaleString()} branches · ${Math.round(result.elapsedMs)} ms` : 'Pending'}</dd><dt>Worker round trip</dt><dd>{solver.roundTripMs===undefined?'Pending':`${Math.round(solver.roundTripMs)} ms including startup`}</dd><dt>Observed misses</dt><dd>{state.misses.map(c => coordinate(c, state.rules.size)).join(', ') || 'None'}</dd><dt>Deduced exclusions</dt><dd>{[...d.blocked].sort((a,b) => a-b).map(c => coordinate(c, state.rules.size)).join(', ') || 'None'}</dd></dl>
         </details>
-        <p className="local-note">On your device. No account. No uploads.<br />{saving && !storageWarning ? 'Progress saves in this browser.' : 'Export to keep this board.'}</p>
+        <p className="local-note">Local by default. No automatic sharing.<br />{saving && !storageWarning ? 'Progress saves in this browser.' : 'Export to keep this board.'}</p>
       </aside>
     </main>
   </div>;

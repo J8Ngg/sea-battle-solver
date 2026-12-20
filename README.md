@@ -20,7 +20,11 @@ Know where your friend likes to stash the little boats? Try picking your first 1
 - **Large controls** lets you pick the row and column separately. Catching up? Tap **Quick miss** or **Quick hit** to enter a whole batch. Return to **Select** for sinks or corrections.
 - Each distinct miss, hit or confirmed ship segment counts as a shot. One turn can cover several shots. Dots around a sink and manual exclusions don't count.
 
-Your game and preferences save in your browser. No account, backend, or uploaded board data. After a successful online load, the production app can work offline too. Export important games if you want a backup—browser storage isn't forever.
+Want to keep score? Scroll below the shot count and tap **Set up my fleet** while you can still see your ships. Tap a starting square, check the preview, then confirm. You can also rotate, tap the other end or turn on **Drag**. Tap a placed ship to fix it. **Back to game** takes you straight to your next shot.
+
+Tap **+1** for each shot your friend takes, including the extras after a hit. **End match** lets you save the result. You can skip all of this and play as usual. Your own fleet never changes the solver’s suggestions.
+
+Your game and preferences save in your browser. No account required. Online contributions are disabled. After a successful online load, the app can work offline too. Export important games if you want a backup.
 
 This doesn't read your opponent's board or connect to Messages. You still enter the results yourself.
 
