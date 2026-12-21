@@ -36,23 +36,3 @@ export function anchored(
   }
   return options[0];
 }
-export function dragLine(ships: number[][], first: number, last: number, n: number): Placement | string {
-  const edit = ships.findIndex((g) => g.includes(first));
-  const dx = (last % 10) - (first % 10),
-    dy = Math.floor(last / 10) - Math.floor(first / 10);
-  if (edit >= 0) {
-    // Preserve the grabbed segment, including when dragging a ship by the middle.
-    const old = ships[edit];
-    const cells = old.map((c) => c + last - first);
-    if (old.some((c) => (c % 10) + dx < 0 || (c % 10) + dx > 9) || cells.some((c) => c < 0 || c >= 100))
-      return 'Keep the entire ship on the board.';
-    return { cells, edit, anchor: cells[0] };
-  }
-  if (!n) return 'Drag a placed ship to move it.';
-  if (n === 1) return { cells: [last], anchor: last };
-  if (Math.abs(dx) === Math.abs(dy)) return 'Drag straight across or down.';
-  const step = Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : 10 * Math.sign(dy);
-  const cells = proposal(first, first + step * (n - 1), n);
-  if (!cells.length || cells[0] < 0 || cells.at(-1)! > 99) return 'Keep the entire ship on the board.';
-  return { cells, anchor: first };
-}

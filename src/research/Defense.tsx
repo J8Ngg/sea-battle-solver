@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { coordinate } from '../engine/coordinates';
-import { DEFAULT_RULES } from '../engine/types';
+import { DEFAULT_RULES, newGame } from '../engine/types';
 import { type Side, type Phase } from './model';
-import { FleetGrid } from './FleetGrid';
+import { Board } from '../components/Board';
 import { anchored, direction, proposal, validatePlacement, type Placement } from './placement';
 export { proposal } from './placement';
 
@@ -17,7 +17,6 @@ export function Defense({ side, update }: { side: Side; update: (p: Partial<Side
   const [clear, confirm] = useState(false);
   const [large, show] = useState(false);
   const [aim, point] = useState(0);
-  const [drag, toggle] = useState(false);
   const editing = draft?.edit !== undefined;
   const issue = error || (draft ? validatePlacement(ships, draft) : '');
   const ready =
@@ -27,12 +26,8 @@ export function Defense({ side, update }: { side: Side; update: (p: Partial<Side
     warn('');
     confirm(false);
   }
-  function preview(next: Placement | string) {
+  function preview(next: Placement) {
     confirm(false);
-    if (typeof next === 'string') {
-      warn(next);
-      return;
-    }
     warn('');
     set(next);
   }
@@ -78,51 +73,46 @@ export function Defense({ side, update }: { side: Side; update: (p: Partial<Side
   return (
     <>
       <section className="placement-panel" aria-label="Fleet placement">
-        <div className="fleet-options">
-          <div role="group" className="inventory" aria-label="Ships left to place">
-            {[4, 3, 2, 1].map((n) => {
-              const left = remaining.filter((x) => x === n).length;
-              return (
-                <button
-                  key={n}
-                  disabled={!remaining.includes(n)}
-                  aria-pressed={!editing && length === n}
-                  aria-label={n + '×' + left + ' · ' + n + '-cell · ' + left + ' left'}
-                  onClick={() => {
-                    choose(n);
-                    reset();
-                  }}
-                >
-                  {n}×{left}
-                </button>
-              );
-            })}
-          </div>
-          <button
-            className="drag-toggle"
-            aria-pressed={drag}
-            onClick={() => {
-              toggle(!drag);
-              confirm(false);
-            }}
-          >
-            Drag
-          </button>
+        <div role="group" className="inventory" aria-label="Ships left to place">
+          {[4, 3, 2, 1].map((n) => {
+            const left = remaining.filter((x) => x === n).length;
+            return (
+              <button
+                key={n}
+                disabled={!remaining.includes(n)}
+                aria-pressed={!editing && length === n}
+                aria-label={n + '×' + left + ' · ' + n + '-cell · ' + left + ' left'}
+                onClick={() => {
+                  choose(n);
+                  reset();
+                }}
+              >
+                {n}×{left}
+              </button>
+            );
+          })}
         </div>
         <p className="fleet-instructions">
-          {drag
-            ? 'Drag on grid. Scroll outside it.'
-            : editing
-              ? draft.cells.length === 1
-                ? 'Tap a new square to move.'
-                : 'Tap a new start or rotate.'
-              : !length
-                ? 'Tap a ship to move or remove it.'
-                : length === 1
-                  ? 'Tap a square to place one ship.'
-                  : 'Tap a start. Confirm, rotate or tap the end.'}
+          {editing
+            ? draft.cells.length === 1
+              ? 'Tap a new square to move.'
+              : 'Tap a new start or rotate.'
+            : !length
+              ? 'Tap a ship to move or remove it.'
+              : length === 1
+                ? 'Tap a square to place one ship.'
+                : 'Tap a start. Confirm, rotate or tap the end.'}
         </p>
-        <FleetGrid ships={ships} length={length} draft={draft} drag={drag} select={select} drop={preview} />
+        <div className="fleet-grid">
+          <Board
+            own
+            state={{ ...newGame(), sunk: ships.filter((_, i) => i !== draft?.edit) }}
+            selected={draft?.anchor ?? null}
+            sinkDraft={draft?.cells ?? null}
+            heatmap={false}
+            onSelect={select}
+          />
+        </div>
         <div className="placement-report" role="status" aria-live="polite" aria-atomic="true">
           {issue ? (
             <p role="alert">{issue}</p>

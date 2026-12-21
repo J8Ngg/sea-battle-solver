@@ -251,9 +251,8 @@ summary { cursor: pointer; padding: 16px 0; min-height: 44px; font-weight: 550; 
 html:has(.match-tools dialog[open]) { overflow:hidden; }
 .placement-panel, .fleet-more { display:grid; gap:8px; grid-template-columns:minmax(0,1fr); align-content:start; }
 .placement-panel { grid-template-areas:"options" "hint" "grid" "status" "actions"; }
-.fleet-options { display:flex; gap:8px; grid-area:options; }
-.fleet-options .inventory { flex:1; min-width:0; grid-template-columns:repeat(auto-fit,minmax(min(100%,max(40px,2.65rem)),1fr)); }
-.fleet-options .inventory button { min-width:0; padding-inline:1px; }
+.placement-panel .inventory { grid-area:options; min-width:0; grid-template-columns:repeat(auto-fit,minmax(min(100%,max(40px,2.65rem)),1fr)); }
+.placement-panel .inventory button { min-width:0; padding-inline:1px; font-size:.875rem; }
 .fleet-grid .axis { font-size:min(.8125rem,16px); white-space:nowrap; }
 .fleet-grid .cell.sunk { font-size:min(.875rem,16px); }
 .fleet-grid .cell:focus-visible { outline:2px solid var(--ink); outline-offset:1px; }
@@ -261,15 +260,10 @@ html:has(.match-tools dialog[open]) { overflow:hidden; }
 .fleet-more .button-row select { min-width:76px; }
 .fleet-more .button-row button { min-width:0; max-width:100%; }
 .placement-report [role=alert] { margin:0; }
-.fleet-options .inventory button:disabled { border-style:dotted; }
-.fleet-grid.drag-on .cell:active { cursor:grabbing; }
+.placement-panel .inventory button:disabled { border-style:dotted; }
 .placement-panel .remove-ship {justify-self:end;}
-.fleet-options button { font-size:.875rem; padding:4px; }
-.match-tools .drag-toggle { border-style:dashed; }
-.match-tools .drag-toggle[aria-pressed=true] { background:var(--ink); color:var(--inverse); border-style:solid; }
 .placement-panel .fleet-instructions { grid-area:hint; margin:0; color:var(--muted); }
 .fleet-grid { grid-area:grid; align-self:start; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
-.fleet-grid.drag-on .cell { touch-action:none; cursor:grab; }
 .fleet-grid .cell.draft { background:var(--ink); color:var(--inverse); border:2px solid var(--ink); outline:1px dashed var(--inverse); outline-offset:-4px; }
 .fleet-grid .cell.draft.selected::after { border-top-color:var(--inverse); }
 .placement-report { grid-area:status; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; min-height:28px; gap:4px; font-size:.875rem; }
@@ -282,8 +276,7 @@ html:has(.match-tools dialog[open]) { overflow:hidden; }
 .fleet-more .button-row { align-items:center; }
 @media(max-width:360px) {
   .match-tools dialog:has(.placement-panel),.placement-panel { gap:5px; }
-  .fleet-options {gap:5px;}
-  .fleet-options .inventory {gap:3px;}
+  .placement-panel .inventory {gap:3px;}
   .placement-report {font-size:.8125rem;}
 }
 @media(min-width:540px) and (max-height:550px) and (orientation:landscape) {
@@ -296,14 +289,13 @@ html:has(.match-tools dialog[open]) { overflow:hidden; }
   }
   .placement-panel {display:contents}
   .match-tools dialog:has(.placement-panel)>*,.placement-panel>* {grid-area:auto;grid-column:2;}
-  .placement-panel .fleet-instructions,.placement-panel .placement-done { grid-area:auto;grid-column:2; }
+  .placement-panel .inventory,.placement-panel .fleet-instructions,.placement-panel .placement-done { grid-area:auto;grid-column:2; }
   .placement-panel .fleet-grid {grid-column:1;grid-row:1/9;position:sticky;top:0;}
   .fleet-grid .axis { font-size:min(.8125rem,15px); }
   .fleet-grid .cell.sunk { font-size:min(.875rem,15px); }
   .fleet-grid .board {grid-template-columns:18px repeat(10,minmax(0,1fr));gap:2px;}
-  .fleet-options {gap:5px;}
-  .fleet-options .inventory {gap:3px;}
-  .fleet-options button {font-size:.8125rem;}
+  .placement-panel .inventory {gap:3px;}
+  .placement-panel .inventory button {font-size:.8125rem;}
   .placement-actions {gap:4px;}
   .match-tools .placement-actions button {font-size:.8125rem;}
   .placement-report {font-size:.8125rem;}

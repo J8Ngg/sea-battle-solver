@@ -112,44 +112,6 @@ test('keyboard, large picker, orientation change and zoomed text keep the same p
   await expect(button(p, 'My fleet · 2/10')).toBeFocused();
 });
 
-test('desktop pointer drag snaps to line, preserves grab offset, supports cancellation and safe edits', async ({
-  page: p,
-}) => {
-  await open(p, 1366, 768);
-  await button(p, 'Drag').click();
-  async function drag(from: number, to: number, offset = 0, cancel = false) {
-    const a = await center(own(p, from)),
-      b = await center(own(p, to));
-    await p.mouse.move(a.x, a.y);
-    await p.mouse.down();
-    await p.mouse.move(b.x + offset, b.y, { steps: 6 });
-    if (cancel) await p.evaluate(() => window.dispatchEvent(new Event('blur')));
-    await p.mouse.up();
-  }
-  await drag(0, 3, 0, true);
-  expect(await draft(p)).toEqual([]);
-  await drag(0, 3, 7);
-  expect(await draft(p)).toEqual([0, 1, 2, 3]);
-  await button(p, 'Confirm ship').click();
-  await drag(2, 54, -5);
-  expect(await draft(p)).toEqual([52, 53, 54, 55]);
-  await button(p, 'Save move').click();
-  await drag(54, 59);
-  await expect(p.getByRole('alert')).toContainText('entire ship');
-  await expect(button(p, 'Confirm ship')).toBeDisabled();
-  await button(p, 'Cancel').click();
-  await drag(0, 22);
-  await expect(p.getByRole('alert')).toContainText('straight');
-  await button(p, 'Cancel').click();
-  await drag(99, 79);
-  expect(await draft(p)).toEqual([79, 89, 99]);
-  await button(p, 'Confirm ship').click();
-  expect((await saved(p)).ships).toEqual([
-    [52, 53, 54, 55],
-    [79, 89, 99],
-  ]);
-});
-
 test('explicit return reveals my chosen square without firing, dismissal restores the opener', async ({
   page: p,
 }) => {
@@ -185,96 +147,24 @@ test('explicit return reveals my chosen square without firing, dismissal restore
   await expect(button(p, 'Set up my fleet')).toBeFocused();
 });
 
-for (const [w, h] of [
-  [320, 568],
-  [375, 667],
-  [390, 844],
-  [430, 932],
-  [412, 915],
-  [568, 320],
-  [844, 390],
-]) {
-  test('drag and cancellation at ' + w + 'x' + h, async ({ page: p, browserName }) => {
-    await open(p, w, h);
-    if (browserName === 'webkit') {
-      // WebKit has touch taps but no CDP touch stream. Exercise native mouse pointer capture here.
-      await button(p, 'Drag').tap();
-      const top = await p.getByRole('dialog').evaluate((d) => d.scrollTop);
-      const drag = async (from: number, to: number, offset: number) => {
-        const a = await center(own(p, from)),
-          b = await center(own(p, to));
-        await p.mouse.move(a.x, a.y);
-        await p.mouse.down();
-        await p.mouse.move(b.x + offset, b.y, { steps: 5 });
-        await p.mouse.up();
-      };
-      await drag(0, 30, 4);
-      expect(await draft(p)).toEqual([0, 10, 20, 30]);
-      await button(p, 'Confirm ship').tap();
-      await drag(10, 19, 30);
-      expect(await draft(p)).toEqual([]);
-      await drag(10, 15, -5);
-      expect(await draft(p)).toEqual([5, 15, 25, 35]);
-      await button(p, 'Save move').tap();
-      expect((await saved(p)).ships).toEqual([[5, 15, 25, 35]]);
-      expect(await p.getByRole('dialog').evaluate((d) => d.scrollTop)).toEqual(top);
-      await button(p, 'Back to game').tap();
-      await expect(p.locator('.progress')).toContainText('0 shots recorded');
-      return;
-    }
+test('fleet placement uses taps and leaves the grid available for scrolling', async ({ page: p, browserName }) => {
+  await open(p, 320, 568);
+  await expect(button(p, 'Drag')).toHaveCount(0);
+  await expect(own(p, 0)).toHaveCSS('touch-action', 'manipulation');
+  if (browserName === 'chromium') {
     const client = await p.context().newCDPSession(p);
-    const dialog = p.getByRole('dialog');
-    const scroll = () => dialog.evaluate((d) => d.scrollTop);
-    const docTop = await p.evaluate(() => scrollY);
-    const touch = async (type: string, points: { x: number; y: number }[]) =>
-      client.send('Input.dispatchTouchEvent', {
-        type: type as 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel',
-        touchPoints: points.map((point, id) => ({ ...point, id })),
+    const start = await center(own(p, 86));
+    const end = await center(own(p, 16));
+    await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [start] });
+    for (let i = 1; i <= 6; i++) {
+      await client.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ x: start.x, y: start.y + ((end.y - start.y) * i) / 6 }],
       });
-    const stroke = async (from: number, to: number, mode = 'drop', dx = 0, dy = 0) => {
-      const a = await center(own(p, from)),
-        b = await center(own(p, to));
-      await touch('touchStart', [a]);
-      for (let i = 1; i <= 6; i++)
-        await touch('touchMove', [
-          { x: a.x + ((b.x + dx - a.x) * i) / 6, y: a.y + ((b.y + dy - a.y) * i) / 6 },
-        ]);
-      if (mode === 'second') await touch('touchStart', [b, await center(own(p, 67))]);
-      await touch(mode === 'cancel' || mode === 'second' ? 'touchCancel' : 'touchEnd', []);
-      await p.waitForTimeout(75);
-    };
-    if (w === 320) {
-      await stroke(86, 16);
-      await expect.poll(scroll).toBeGreaterThan(20);
-      expect(await draft(p)).toEqual([]);
-      await p.waitForTimeout(320);
-      await dialog.evaluate((d) => d.scrollTo(0, 0));
     }
-    await button(p, 'Drag').tap();
-    const top = await scroll();
-    await stroke(0, 30, 'cancel');
+    await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect.poll(() => p.getByRole('dialog').evaluate((d) => d.scrollTop)).toBeGreaterThan(20);
     expect(await draft(p)).toEqual([]);
-    await stroke(1, 31, 'second');
-    expect(await draft(p)).toEqual([]);
-    await stroke(0, 3, 'drop', 0, 4);
-    expect(await draft(p)).toEqual([0, 1, 2, 3]);
     expect((await saved(p)).ships).toEqual([]);
-    await button(p, 'Confirm ship').tap();
-    await stroke(2, 62, 'drop', 5, 3);
-    expect(await draft(p)).toEqual([60, 61, 62, 63]);
-    await button(p, 'Save move').tap();
-    await stroke(61, 69, 'drop', 30);
-    expect(await draft(p)).toEqual([]);
-    await stroke(99, 79, 'drop', -4);
-    expect(await draft(p)).toEqual([79, 89, 99]);
-    await button(p, 'Confirm ship').tap();
-    expect((await saved(p)).ships).toEqual([
-      [60, 61, 62, 63],
-      [79, 89, 99],
-    ]);
-    expect(await scroll()).toEqual(top);
-    expect(await p.evaluate(() => scrollY)).toEqual(docTop);
-    await button(p, 'Back to game').tap();
-    await expect(p.locator('.progress')).toContainText('0 shots recorded');
-  });
-}
+  }
+});

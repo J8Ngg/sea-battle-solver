@@ -98,7 +98,7 @@ async function capture(b, engine, w, h, theme, touch) {
     over = Math.max(over, await overflow());
     await shot('error');
     await act(btn('Cancel'));
-    const improved = !!(await btn('Drag').count());
+    const improved = !!(await btn('Rotate').count());
     if (improved) {
       await act(own(1));
       await act(btn('Rotate'));

@@ -20,7 +20,7 @@ Know where your friend likes to stash the little boats? Try picking your first 1
 - **Large controls** lets you pick the row and column separately. Catching up? Tap **Quick miss** or **Quick hit** to enter a whole batch. Return to **Select** for sinks or corrections.
 - Each distinct miss, hit or confirmed ship segment counts as a shot. One turn can cover several shots. Dots around a sink and manual exclusions don't count.
 
-Want to keep score? Scroll below the shot count and tap **Set up my fleet** while you can still see your ships. Tap a starting square, check the preview, then confirm. You can also rotate, tap the other end or turn on **Drag**. Tap a placed ship to fix it. **Back to game** takes you straight to your next shot.
+Want to keep score? Scroll below the shot count and tap **Set up my fleet** while you can still see your ships. Tap a starting square, check the preview, then confirm. You can also rotate the ship or tap the other end. Tap a placed ship to fix it. **Back to game** takes you straight to your next shot.
 
 Tap **+1** for each shot your friend takes, including the extras after a hit. **End match** lets you save the result. You can skip all of this and play as usual. Your own fleet never changes the solver’s suggestions.
 
