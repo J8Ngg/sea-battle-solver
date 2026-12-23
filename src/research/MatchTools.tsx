@@ -3,7 +3,7 @@ import type { GameState, Strategy } from '../engine/types';
 import type { matchReducer } from '../state/match';
 import { count, standard, type Frame, type Outcome, type Precision, type Side } from './model';
 import { Review, Withdrawal, SaveReceipt, type Attempt } from './Review';
-import { localAPI } from './contribution';
+import { researchAPI, type Receipt } from './contribution';
 import { Defense } from './Defense';
 
 export interface Props {
@@ -15,16 +15,14 @@ export interface Props {
   budget: number;
   exportGame: () => void;
 }
-type Screen = 'fleet' | 'end' | 'summary' | 'invite' | 'review' | 'withdraw';
+type Screen = 'fleet' | 'end' | 'summary' | 'review' | 'withdraw';
 const titles = {
   fleet: 'My fleet',
   end: 'End match',
   summary: 'Match summary',
-  invite: 'Help improve Sea Battle Solver',
   review: 'Review contribution',
   withdraw: 'Withdraw contribution',
 };
-const quiet = 'sea-battle-solver:skip-research';
 
 function Counter({ side, update }: { side: Side; update: (p: Partial<Side>) => void }) {
   const n = side.opponent;
@@ -101,7 +99,7 @@ export function MatchTools(props: Props) {
   function record(next: Attempt) {
     setAttempts((old) => [...old.filter((a) => a.receipt.id !== next.receipt.id), next]);
   }
-  const [message, notice] = useState('');
+  const [selected, selectReceipt] = useState<Receipt>();
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const returnToBoard = useRef(false);
@@ -113,6 +111,7 @@ export function MatchTools(props: Props) {
   }
   function close() {
     show(null);
+    selectReceipt(undefined);
   }
   useEffect(() => {
     const el = dialog.current;
@@ -172,7 +171,8 @@ export function MatchTools(props: Props) {
           if (bottom - top <= innerHeight) area.scrollIntoView({ block: 'start' });
           else cell.scrollIntoView({ block: 'nearest' });
         };
-        if (popDialog) window.addEventListener('popstate', () => requestAnimationFrame(reveal), { once: true });
+        if (popDialog)
+          window.addEventListener('popstate', () => requestAnimationFrame(reveal), { once: true });
         reveal();
       } else target?.focus();
       if (popDialog) window.history.back();
@@ -186,13 +186,7 @@ export function MatchTools(props: Props) {
   }, [screen]);
   function finish(value: Outcome) {
     dispatch({ type: 'finish', outcome: value });
-    let skip = false;
-    try {
-      skip = localStorage.getItem(quiet) === 'yes';
-    } catch {
-      /* preferences unavailable */
-    }
-    show(!localAPI() || skip || !available || value === 'practice' ? 'summary' : 'invite');
+    show('summary');
   }
   return (
     <section
@@ -221,7 +215,7 @@ export function MatchTools(props: Props) {
       )}
       {!outcome && <Counter side={side} update={update} />}
       {outcome && <p>Ended · {outcome}. Editing the board reopens this match.</p>}
-      {localAPI() && (
+      {researchAPI() && (
         <details>
           <summary>Research receipts</summary>
           {attempt && (
@@ -235,12 +229,19 @@ export function MatchTools(props: Props) {
               ))}
             </>
           )}
-          <button onClick={() => show('withdraw')}>Withdraw contribution</button>
+          <button
+            onClick={() => {
+              selectReceipt(undefined);
+              show('withdraw');
+            }}
+          >
+            Withdraw contribution
+          </button>
         </details>
       )}
-      {message && <p role="status">{message}</p>}
       <dialog
         ref={dialog}
+        className={screen === 'review' || screen === 'withdraw' ? 'research-dialog' : undefined}
         aria-labelledby="tool-heading"
         onCancel={(e) => {
           e.preventDefault();
@@ -300,7 +301,11 @@ export function MatchTools(props: Props) {
                       : 'Research needs a standard match with at least one recorded board.'}
                   </p>
                 )}
-                <button onClick={exportGame}>Export my game</button>
+                <p className="muted">
+                  A full save includes both boards, notes and undo history, including earlier matches. Keep it
+                  private.
+                </p>
+                <button onClick={exportGame}>Download full game save</button>
                 <button
                   onClick={() => {
                     dispatch({ type: 'finish', outcome: null });
@@ -311,41 +316,23 @@ export function MatchTools(props: Props) {
                 </button>
               </>
             )}
-            {screen === 'invite' && (
-              <>
-                <p>
-                  We study how people place ships and search. Sharing is optional. Your game stays here unless
-                  you choose to submit.
-                </p>
-                <button className="primary" onClick={() => show('review')}>
-                  Review contribution
-                </button>
-                <button onClick={close}>Not now</button>
-                <button
-                  onClick={() => {
-                    try {
-                      localStorage.setItem(quiet, 'yes');
-                    } catch {
-                      notice('Could not save your preference.');
-                    }
-                    close();
-                  }}
-                >
-                  Don't ask again
-                </button>
-              </>
-            )}
             {screen === 'review' && (
               <Review
-                key={JSON.stringify([match, props.strategy, props.budget])}
+                key={JSON.stringify([match, board, props.strategy, props.budget, disabled])}
                 props={props}
                 attempts={attempts}
                 record={record}
+                dismiss={close}
+                withdraw={(r) => {
+                  selectReceipt(r);
+                  show('withdraw');
+                }}
               />
             )}
             {screen === 'withdraw' && (
               <Withdrawal
                 receipt={attempt?.receipt}
+                selected={selected}
                 forget={(r) =>
                   setAttempts((old) =>
                     old.filter((a) => a.receipt.secret !== r.secret || a.receipt.id !== r.id),

@@ -24,7 +24,7 @@ Want to keep score? Scroll below the shot count and tap **Set up my fleet** whil
 
 Tap **+1** for each shot your friend takes, including the extras after a hit. **End match** lets you save the result. You can skip all of this and play as usual. Your own fleet never changes the solver’s suggestions.
 
-Your game and preferences save in your browser. No account required. Online contributions are disabled. After a successful online load, the app can work offline too. Export important games if you want a backup.
+Your game and preferences save in your browser. No account required. When research is open, players aged 16 or older can choose what to share from Match summary. The app sends a match only when you consent and submit. Save the private receipt to withdraw from Research receipts. After a successful online load, the app can work offline too. Export important games if you want a backup.
 
 This doesn't read your opponent's board or connect to Messages. You still enter the results yourself.
 

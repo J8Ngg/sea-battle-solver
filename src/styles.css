@@ -214,7 +214,7 @@ summary { cursor: pointer; padding: 16px 0; min-height: 44px; font-weight: 550; 
 .match-tools .link { border: none; text-align:left; padding-left:0; text-decoration:underline; text-underline-offset:3px; }
 .tracker { margin-top: 8px; }
 .match-tools form, .match-tools label { display:grid; gap:6px; margin-block:8px; min-width:0; }
-.match-tools input:not([type=checkbox]), .match-tools textarea { width:100%; color:inherit; background:var(--paper); border:1px solid var(--muted); border-radius:6px; padding:8px; min-height:44px; font-size:max(16px,1rem); }
+.match-tools input:not([type=checkbox]):not([type=radio]), .match-tools textarea { width:100%; color:inherit; background:var(--paper); border:1px solid var(--muted); border-radius:6px; padding:8px; min-height:44px; font-size:max(16px,1rem); }
 .match-tools dialog { width:min(480px,calc(100% - 12px)); max-width:none; padding:12px; border:1px solid var(--line); border-radius:12px; max-height:92dvh; overscroll-behavior:contain; color:var(--ink); background:var(--paper); }
 .match-tools dialog[open] { display:grid; gap:10px; grid-template-columns:minmax(0,1fr); }
 .match-tools dialog::backdrop { background:rgb(0 0 0 / .57); }
@@ -227,7 +227,9 @@ summary { cursor: pointer; padding: 16px 0; min-height: 44px; font-weight: 550; 
 .match-tools dialog button { overflow-wrap:anywhere; }
 .match-tools dialog pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.875rem; }
 .match-tools label.choice { grid-template-columns:24px minmax(0,1fr); align-items:center; min-height:44px; margin:0; }
-.match-tools input[type=checkbox] { width:20px; height:20px; accent-color:var(--ink); }
+.match-tools .age-choice { margin:0; padding:0; border:0; min-width:0; }
+.match-tools .age-choice > div { display:grid; grid-template-columns:1fr 1fr; }
+.match-tools input:is([type=checkbox],[type=radio]) { width:20px; height:20px; accent-color:var(--ink); }
 @media(max-width:360px) { .match-tools dialog { padding:8px; } }
 .match-tools label { grid-template-columns:minmax(0,1fr); }
 .match-tools select { min-width:0; width:100%; }
@@ -299,4 +301,22 @@ html:has(.match-tools dialog[open]) { overflow:hidden; }
   .placement-actions {gap:4px;}
   .match-tools .placement-actions button {font-size:.8125rem;}
   .placement-report {font-size:.8125rem;}
+}
+
+/* Keep dismissal reachable while reviewing a long selection or notice. */
+.match-tools .research-dialog { overflow-wrap:anywhere; scroll-padding-top:5rem; }
+.match-tools .research-dialog > .section-heading {
+  position:sticky;
+  top:-12px;
+  z-index:1;
+  margin:-12px -12px 0;
+  padding:8px 12px;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+@media(max-width:360px) {
+  .match-tools .research-dialog > .section-heading { top:-8px; margin:-8px -8px 0; padding-inline:8px; }
+}
+@media(max-height:290px), (max-width:300px) {
+  .match-tools .research-dialog > .section-heading { position:static; }
 }

@@ -153,6 +153,50 @@ it('only projects reviewed fields, excluding unavailable reasons, unknown fields
     ).toBeNull();
   }
 });
+it('keeps local identities and journal metadata out of every section', () => {
+  const s = shoot(load({ ships: [[1]], phase: 'during', opponent: 7, precision: 'exact' }), 10, 'miss');
+  const board = {
+    ...s.history.present,
+    opponentId: 'private',
+    unavailable: [{ cell: 35, reason: 'private' }],
+  };
+  const f = current(s.history);
+  const game = {
+    ...f,
+    outcome: 'abandoned' as const,
+    match: 123456,
+    opponentName: 'private',
+    side: { ...f.side, message: 'private', deviceId: 'private' },
+  };
+  const p = project(board, game, all, 'hit', 8000, false);
+  expect(p).toStrictEqual({
+    schema: 4,
+    notice: 'pilot-16-v1',
+    build: 'balanced-83f7080-rc4',
+    rules: 'standard-10',
+    synthetic: false,
+    outcome: 'abandoned',
+    source: 'live',
+    offense: {
+      hits: [],
+      misses: [10],
+      sunk: [],
+      complete: false,
+      trace: [['miss', 10]],
+      history: 'observed',
+      reviewStrategy: 'hit',
+      reviewBudget: 8000,
+    },
+    defense: { ships: [[1]], complete: false, phase: 'during', corrected: false },
+    metrics: { opponent: 7, precision: 'exact' },
+  });
+  const malformed = JSON.parse(JSON.stringify(game));
+  malformed.trace[0].push('private');
+  expect(project(board, malformed, all, 'hit', 8000, false)).toBeNull();
+  malformed.trace = game.trace;
+  malformed.side.opponent = 'private';
+  expect(project(board, malformed, all, 'hit', 8000, false)).toBeNull();
+});
 it('bounds journal lifetime and never includes private receipt material', () => {
   let s = startMatch();
   for (let i = 0; i < 160; i++) s = shoot(s, 0, i % 2 ? 'clear' : 'miss');
@@ -172,4 +216,30 @@ it('never manufactures a win and can restore custom rule sinks longer than four 
   });
   expect(current(s.history).outcome).toBeNull();
   expect(decodeSave(encodeSave(s.history))).toEqual(s.history);
+});
+it('never creates attestations when preparing the selection', () => {
+  const s = shoot(startMatch(), 22, 'miss');
+  const p = project(
+    s.history.present,
+    { ...current(s.history), outcome: 'abandoned' },
+    all,
+    'hit',
+    8000,
+    false,
+  );
+  expect(p).toBeTruthy();
+  for (const field of ['consent', 'eligible16', 'adult', 'permission', 'secret', 'id'])
+    expect(p).not.toHaveProperty(field);
+});
+it('pins remote builds to their intended origin and scope', async () => {
+  const { endpoint, apiOrigins, gameOrigin, testerOrigin, route } = await import('./targets');
+  const path = '/sea-battle-solver/';
+  expect(endpoint('production', gameOrigin, path)).toBe(apiOrigins.production + route);
+  expect(endpoint('withdraw', gameOrigin, path)).toBe(apiOrigins.production + route);
+  expect(endpoint('staging', testerOrigin, path)).toBe(apiOrigins.staging + route);
+  expect(endpoint('local', testerOrigin, path)).toBe(apiOrigins.local + route);
+  for (const origin of [testerOrigin, gameOrigin + '.example', gameOrigin + ':444', 'null'])
+    expect(endpoint('production', origin, path)).toBe('');
+  expect(endpoint('production', gameOrigin, '/')).toBe('');
+  for (const mode of ['off', 'staging', 'local'] as const) expect(endpoint(mode, gameOrigin, path)).toBe('');
 });

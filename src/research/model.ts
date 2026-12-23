@@ -128,16 +128,20 @@ export function replay(s: Snapshot, trace: Observation[], source: Source) {
 }
 export function provenance(source: Source, trace: Observation[]) {
   if (!trace.length) return 'snapshot_only';
-  return source === 'live' && !trace.some((e) => e[0] === 'sink' && e[2].length !== 1) ? 'observed' : 'partial';
+  return source === 'live' && !trace.some((e) => e[0] === 'sink' && e[2].length !== 1)
+    ? 'observed'
+    : 'partial';
 }
-export type Payload = {
-  schema: 1;
-  notice: 'pilot-1';
-  build: 'journal-1';
-  rules: 'standard-10';
+// Shared by the form and Worker. This version is independent of local game saves.
+export const researchVersion = {
+  schema: 4,
+  notice: 'pilot-16-v1',
+  build: 'balanced-83f7080-rc4',
+  rules: 'standard-10',
+} as const;
+export type Payload = typeof researchVersion & {
   synthetic: boolean;
-  adult: true;
-  permission: true;
+  eligible16: true;
   consent: true;
   outcome: Exclude<Outcome, 'practice'>;
   source: Source;

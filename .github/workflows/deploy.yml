@@ -35,13 +35,21 @@ jobs:
         run: npm run test:e2e
       - name: Waiting-update and offline state preservation
         run: npm run test:update
+      - name: Build Pages release with the approved public notice
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          RESEARCH_MODE: ${{ vars.RESEARCH_MODE || 'off' }}
+          RESEARCH_OPERATOR: ${{ vars.RESEARCH_OPERATOR }}
+          RESEARCH_CONTACT: ${{ vars.RESEARCH_CONTACT }}
+        run: |
+          case "$RESEARCH_MODE" in off|withdraw|production) npm run build ;; *) exit 1 ;; esac
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: dist
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

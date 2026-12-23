@@ -1,11 +1,24 @@
+import { endpoint, type Mode } from './targets';
 import type { GameState, Strategy } from '../engine/types';
-import { count, groups, provenance, snapshot, standard, type Frame, type Payload } from './model';
+import {
+  count,
+  groups,
+  provenance,
+  researchVersion,
+  snapshot,
+  standard,
+  validTrace,
+  validCount,
+  type Frame,
+  type Payload,
+} from './model';
 
 export interface Choices {
   offense: boolean;
   defense: boolean;
   metrics: boolean;
 }
+export type Preview = Omit<Payload, 'eligible16' | 'consent'>;
 export function project(
   board: GameState,
   match: Frame,
@@ -13,22 +26,17 @@ export function project(
   strategy: Strategy,
   budget: number,
   synthetic: boolean,
-): Payload | null {
+): Preview | null {
   const { side, outcome, trace, source } = match;
   if (!outcome || outcome === 'practice' || !standard(board)) return null;
-  const payload: Payload = {
-    schema: 1,
-    notice: 'pilot-1',
-    build: 'journal-1',
-    rules: 'standard-10',
+  const payload: Preview = {
+    ...researchVersion,
     synthetic,
-    adult: true,
-    permission: true,
-    consent: true,
     outcome,
     source,
   };
-  if (choices.offense && count(board))
+  if (choices.offense && count(board)) {
+    if (!validTrace(trace)) return null;
     payload.offense = {
       ...snapshot(board),
       complete: board.sunk.length === 10,
@@ -37,6 +45,7 @@ export function project(
       reviewStrategy: strategy,
       reviewBudget: budget,
     };
+  }
   if (choices.defense && side.ships.length)
     payload.defense = {
       ships: groups(side.ships),
@@ -44,14 +53,33 @@ export function project(
       phase: side.phase,
       corrected: side.corrected,
     };
-  if (choices.metrics) payload.metrics = { opponent: side.opponent, precision: side.precision };
+  if (choices.metrics) {
+    if (!validCount(side.opponent, side.precision)) return null;
+    payload.metrics = { opponent: side.opponent, precision: side.precision };
+  }
   return payload.offense || payload.defense ? payload : null;
 }
-// This release candidate has no remote target. Test mode cannot be enabled by a URL or saved preference.
-export function localAPI() {
-  return import.meta.env.VITE_SYNTHETIC_PILOT === '1' && location.hostname === '127.0.0.1'
-    ? 'http://127.0.0.1:8787/v1/contributions'
-    : '';
+export const mode = import.meta.env.RESEARCH_MODE as Mode;
+export const operator = import.meta.env.RESEARCH_OPERATOR as string;
+export const contact = import.meta.env.RESEARCH_CONTACT as string;
+export const synthetic = mode === 'local' || mode === 'staging';
+export const researchAPI = () =>
+  import.meta.env.RESEARCH_MODE === 'off' ? '' : endpoint(mode, location.origin, location.pathname);
+export const canSubmit = () => mode !== 'withdraw' && !!researchAPI();
+
+// A private section download is never an attestation or an importable save.
+export function selection(p: Preview) {
+  const { schema, build, rules, source, outcome, offense, defense, metrics } = p;
+  return { schema, build, rules, source, outcome, offense, defense, metrics };
+}
+export function downloadSelection(p: Preview) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(
+    new Blob([JSON.stringify(selection(p), null, 2)], { type: 'application/json' }),
+  );
+  link.download = 'sea-battle-research-selection.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 export type Receipt = { id: string; secret: string };
 export function newReceipt(): Receipt {
@@ -68,8 +96,16 @@ export function parseReceipt(text: string) {
   return { id, secret };
 }
 export async function send(receipt: Receipt, payload?: Payload) {
-  const api = localAPI();
-  if (!api) throw Error('Submission is disabled.');
+  const api = researchAPI();
+  if (
+    !api ||
+    (payload &&
+      (!canSubmit() ||
+        payload.synthetic !== synthetic ||
+        payload.eligible16 !== true ||
+        payload.consent !== true))
+  )
+    throw Error('Submission is disabled.');
   if (!navigator.onLine) throw Error('Offline. Keep your game and try again online.');
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
@@ -81,9 +117,11 @@ export async function send(receipt: Receipt, payload?: Payload) {
       cache: 'no-store',
       redirect: 'error',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload ? { ...receipt, payload } : receipt),
+      body: JSON.stringify({ id: receipt.id, secret: receipt.secret, payload }),
       signal: controller.signal,
     });
+    if (payload && response.status === 503)
+      return 'Submissions are unavailable. Keep your receipt and game. Nothing will retry automatically.';
     if (response.status === 429) return 'Intake limit reached. Keep your receipt and try later.';
     if (response.status === 409) return 'This receipt is closed or already in use. No new match was added.';
     if (response.status === 422 || response.status === 400)

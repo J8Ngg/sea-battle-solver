@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import type { Props } from './MatchTools';
 import {
-  localAPI,
+  canSubmit,
+  contact,
+  downloadSelection,
+  mode,
+  selection,
+  synthetic,
   newReceipt,
   parseReceipt,
   privateText,
@@ -10,6 +15,7 @@ import {
   type Choices,
   type Receipt,
 } from './contribution';
+import { ResearchPrivacy } from './Privacy';
 import { count } from './model';
 
 export type Attempt = { body: string; receipt: Receipt; accepted: boolean };
@@ -42,40 +48,41 @@ export function Review({
   props,
   attempts,
   record,
+  dismiss,
+  withdraw,
 }: {
   props: Props;
   attempts: Attempt[];
   record: (a: Attempt) => void;
+  dismiss: () => void;
+  withdraw: (r: Receipt) => void;
 }) {
-  const { board, match, strategy, budget, disabled, exportGame } = props;
+  const { board, match, strategy, budget, disabled } = props;
   const [choices, set] = useState<Choices>({ offense: false, defense: false, metrics: false });
-  const [adult, age] = useState(false),
-    [permission, allow] = useState(false),
-    [consent, agree] = useState(false);
+  const [eligible16, age] = useState<boolean>();
   const [status, report] = useState(''),
     [busy, wait] = useState(false);
 
-  const available = !!localAPI();
-  const payload = project(board, match, choices, strategy, budget, true);
-  const ready = !!payload && adult && permission && consent && available && !disabled;
+  const available = canSubmit();
+  const payload = project(board, match, choices, strategy, budget, synthetic);
+  const ready = !!payload && eligible16 === true && available && !disabled;
   const body = JSON.stringify(payload);
   const prior = attempts.find((a) => a.body === body);
+  const submitting = available && !prior?.accepted;
   function choose(key: keyof Choices, value: boolean) {
     set({ ...choices, [key]: value });
-    age(false);
-    allow(false);
-    agree(false);
+    age(undefined);
     report('');
   }
   async function submit() {
-    if (!ready || !payload || busy) return;
+    if (!ready || !payload || busy || !submitting) return;
     const a = prior ?? { body, receipt: newReceipt(), accepted: false };
     record(a);
     report('');
     wait(true);
     try {
       if (!a.accepted) {
-        const error = await send(a.receipt, payload);
+        const error = await send(a.receipt, { ...payload, eligible16: true, consent: true });
         if (error) {
           report(error);
           return;
@@ -91,7 +98,7 @@ export function Review({
   const offered = [
     [
       'offense',
-      'Offensive board and history',
+      'Offensive board and your shots',
       count(board) ? (board.sunk.length === 10 ? 'complete' : 'partial') : 'unavailable',
     ],
     [
@@ -101,24 +108,26 @@ export function Review({
     ],
     [
       'metrics',
-      'Opponent shots and precision',
-      match.side.opponent === null ? 'not tracked' : String(match.side.opponent),
+      'Opponent shot count',
+      match.side.opponent === null
+        ? 'not tracked'
+        : String(match.side.opponent) + ' (' + match.side.precision + ')',
     ],
   ] as const;
   return (
     <>
       <p>
         <strong>
-          {available
-            ? 'Local synthetic demo only. Use made-up games.'
-            : 'Online submissions are disabled. You can review or export locally.'}
+          {!available
+            ? 'Online submissions are disabled. You can review or export locally.'
+            : synthetic
+              ? mode === 'local'
+                ? 'Local test only. Use made-up games.'
+                : 'Cloudflare staging. Use made-up games only.'
+              : 'Optional research · Ages 16+'}
         </strong>
       </p>
-      <p>
-        Choose at least one board. Outcome, source and versions accompany it. Offensive settings reflect review
-        time. Cell 0 is A1, 9 is A10 and 99 is J10. A sink lists the whole ship and newly entered cells, which
-        may have unknown order.
-      </p>
+      <p>Choose one or both boards. Each includes the outcome, source and versions.</p>
       {offered.map(([key, label, description]) => (
         <Check
           key={key}
@@ -129,80 +138,120 @@ export function Review({
         />
       ))}
       {payload && (
-        <p>
-          Outcome · {payload.outcome} · Source · {payload.source}.{' '}
-          {payload.offense && (
-            <>
-              History · {payload.offense.history} · {payload.offense.trace.length} entries · {strategy},{' '}
-              {budget} nodes.{' '}
-            </>
-          )}
-          {payload.defense && <>Fleet · {payload.defense.phase}. </>}Standard 10 × 10 · journal-1 · pilot-1.
-        </p>
-      )}
-      {payload && (
-        <details>
-          <summary>Data to share</summary>
-          <pre>{JSON.stringify({ ...payload, adult, permission, consent }, null, 2)}</pre>
-        </details>
-      )}
-      <p>
-        We study placements and search patterns in aggregate. Only the project owner may analyze raw records.
-        The demo sends selections only to local Cloudflare emulation. A future pilot would send the selection
-        and a random receipt to Cloudflare, which may process IP addresses and network logs. This is not
-        anonymous.
-      </p>
-      <p>
-        Keep the receipt private. Use Withdraw contribution with it to delete live data early. Without it we may
-        be unable to locate your contribution. Proposed limits are 180 days for records, 14 for review and up to
-        7 more for provider recovery copies. Published aggregate results may remain.
-      </p>
-      <p>
-        Skip if anyone’s age or permission is uncertain. No names or account needed. Changing sections resets
-        permission.
-      </p>
-      {available && (
         <>
-          <Check label="I am 18 or older and eligible." value={adult} disabled={busy} change={age} />
-          <Check
-            label="The other player is an adult and agreed to this sharing."
-            value={permission}
-            disabled={busy}
-            change={allow}
-          />
-          <Check
-            label="I consent to research use of the selected data."
-            value={consent}
-            disabled={busy}
-            change={agree}
-          />
+          <p>
+            Outcome · {payload.outcome} · Source · {payload.source}.{' '}
+            {payload.offense && (
+              <>
+                History · {payload.offense.history} · {payload.offense.trace.length}{' '}
+                {payload.offense.trace.length === 1 ? 'entry' : 'entries'} ·{' '}
+                {strategy === 'information' ? 'Information gain' : 'Hit search'}, {budget} nodes at
+                review.{' '}
+              </>
+            )}
+            {payload.defense && (
+              <>
+                Fleet · {payload.defense.phase}
+                {payload.defense.corrected ? ' · edited' : ''}.{' '}
+              </>
+            )}
+            {payload.metrics && (
+              <>
+                Opponent shots · {payload.metrics.opponent ?? 'unknown'} ({payload.metrics.precision}).
+              </>
+            )}
+          </p>
+          <details>
+            <summary>{submitting ? 'Review submission fields' : 'View selected data'}</summary>
+            <p>
+              0 is A1, 9 is A10 and 99 is J10. A sink lists the whole ship, then newly entered cells. Their
+              order may be unknown.
+              {submitting &&
+                ' This shows the payload if you confirm eligibility and submit. A random receipt ID and private code travel separately in the same request.'}
+            </p>
+            <pre>
+              {JSON.stringify(
+                submitting ? { ...payload, eligible16: true, consent: true } : selection(payload),
+                null,
+                2,
+              )}
+            </pre>
+          </details>
+          <button disabled={busy} onClick={() => downloadSelection(payload)}>
+            Download selected data
+          </button>
+          <p className="muted">Local copy only. No consent answers, notes or undo history.</p>
         </>
       )}
-      {available && !prior?.accepted && (
-        <button className="primary" disabled={!ready || busy} onClick={submit}>
-          {busy ? 'Sending…' : 'Submit research contribution'}
-        </button>
+      {!available && (
+        <p>
+          Selections stay local. GitHub Pages logs visits, including IP addresses. Keep downloads private.
+        </p>
       )}
-      {prior && <SaveReceipt receipt={prior.receipt} />}
+      {available && <ResearchPrivacy />}
+      {submitting && (
+        <>
+          {payload && (
+            <fieldset className="age-choice" disabled={busy}>
+              <legend>Are you at least 16 years old?</legend>
+              <div>
+                {[true, false].map((answer) => (
+                  <label key={String(answer)} className="choice">
+                    <input
+                      type="radio"
+                      name="eligible16"
+                      checked={eligible16 === answer}
+                      onChange={() => age(answer)}
+                    />
+                    {answer ? 'Yes' : 'No'}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          {eligible16 === false && <p role="status">Research is for ages 16 and up. You can keep playing.</p>}
+          <button className="primary" disabled={busy} onClick={dismiss}>
+            Skip research
+          </button>
+          <button disabled={!ready || busy} onClick={submit}>
+            {busy ? 'Sending…' : 'I consent and submit for research'}
+          </button>
+        </>
+      )}
       {status && <p role="alert">{status}</p>}
       {prior && (
         <p role="status">
           {busy
             ? 'Waiting for confirmation…'
             : prior.accepted
-              ? 'Contribution stored locally.'
+              ? mode === 'local'
+                ? 'Contribution stored locally.'
+                : 'Contribution stored. Download your private receipt now.'
               : 'Save your private receipt even if confirmation fails.'}
         </p>
       )}
+      {prior && (
+        <>
+          <SaveReceipt receipt={prior.receipt} />
+          <button disabled={busy} onClick={() => withdraw(prior.receipt)}>
+            Withdraw this contribution
+          </button>
+        </>
+      )}
       {disabled && <p>Resolve the saved game conflict before submitting.</p>}
-      <button disabled={busy} onClick={exportGame}>
-        Export my game
-      </button>
     </>
   );
 }
-export function Withdrawal({ receipt, forget }: { receipt?: Receipt; forget: (r: Receipt) => void }) {
-  const [text, set] = useState(''),
+export function Withdrawal({
+  receipt,
+  selected,
+  forget,
+}: {
+  receipt?: Receipt;
+  selected?: Receipt;
+  forget: (r: Receipt) => void;
+}) {
+  const [text, set] = useState(selected ? privateText(selected) : ''),
     [status, report] = useState(''),
     [busy, wait] = useState(false);
   async function withdraw() {
@@ -213,7 +262,8 @@ export function Withdrawal({ receipt, forget }: { receipt?: Receipt; forget: (r:
     try {
       const error = await send(r);
       report(
-        error || 'Request processed. Any matching record was removed. Receipts cannot be checked for a match.',
+        error ||
+          'Request processed. Any matching record was removed. Receipts cannot be checked for a match.',
       );
       if (!error) {
         set('');
@@ -228,8 +278,11 @@ export function Withdrawal({ receipt, forget }: { receipt?: Receipt; forget: (r:
   return (
     <>
       <p>
-        Paste the private receipt from your download. Deletion cannot be undone and does not change this game.
-        We cannot recover lost receipts.
+        {selected ? 'Your selected receipt is filled in.' : 'Paste the private receipt from your download.'}{' '}
+        Deletion cannot be undone and does not change this game. We cannot recover lost receipts. This sends
+        the receipt {mode === 'local' ? 'to the local test server' : 'to Cloudflare'}. If a submission was
+        still pending, repeat deletion once it settles.
+        {contact && <> Privacy questions · {contact}.</>}
       </p>
       <label>
         Private receipt
@@ -241,7 +294,7 @@ export function Withdrawal({ receipt, forget }: { receipt?: Receipt; forget: (r:
           onChange={(e) => set(e.target.value)}
         />
       </label>
-      {receipt && <button onClick={() => set(privateText(receipt))}>Use latest receipt</button>}
+      {receipt && !selected && <button onClick={() => set(privateText(receipt))}>Use latest receipt</button>}
       <button disabled={busy || !parseReceipt(text)} onClick={withdraw}>
         Delete contribution
       </button>
@@ -250,5 +303,7 @@ export function Withdrawal({ receipt, forget }: { receipt?: Receipt; forget: (r:
   );
 }
 export function SaveReceipt({ receipt, index }: { receipt: Receipt; index?: number }) {
-  return <button onClick={() => download(receipt)}>Download private receipt{index ? ' ' + index : ''}</button>;
+  return (
+    <button onClick={() => download(receipt)}>Download private receipt{index ? ' ' + index : ''}</button>
+  );
 }

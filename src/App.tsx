@@ -9,6 +9,7 @@ import { DEFAULT_RULES, newGame } from './engine/types';
 import { decodeSave, encodeSave, restore, SAVE_KEY } from './persistence/storage';
 import { encodePreferences, PREFERENCES_KEY, restorePreferences, type Preferences } from './persistence/preferences';
 import { current, matchReducer, startMatch } from './state/match';
+import { ResearchPrivacy } from './research/Privacy';
 import { MatchTools } from './research/MatchTools';
 import { useSolver } from './state/useSolver';
 
@@ -153,6 +154,7 @@ export default function App() {
         <label>Turns in new games<select value={String(hitContinues)} onChange={e => setHitContinues(e.target.value === 'true')}><option value="true">Hit continues</option><option value="false">One shot per turn</option></select></label>
       </div>
       <p className="muted">Standard allows about 0.7 seconds for search. Deeper allows 2.5 seconds and can finish counting more positions. Actual times vary. Standard Hit search can use sampled fleets to balance early searches between the edges and interior. Information gain uses exact miss, hit and sink outcomes when possible and falls back to placement scores. Neither strategy optimizes total shots.</p>
+      <p className="muted">Export game saves both boards, notes and undo history, including earlier matches. Keep the file private.</p>
       <div className="button-row"><button onClick={() => download(encodeSave(history), 'sea-battle-save.json')}>Export game</button><button onClick={() => importInput.current?.click()}>Import game</button></div>
       <input type="file" ref={importInput} accept=".json,application/json" hidden onChange={e => void importSave(e.target.files?.[0])} />
     </section>}
@@ -252,5 +254,6 @@ export default function App() {
         <p className="local-note">Local by default. No automatic sharing.<br />{saving && !storageWarning ? 'Progress saves in this browser.' : 'Export to keep this board.'}</p>
       </aside>
     </main>
+    <ResearchPrivacy standalone />
   </div>;
 }

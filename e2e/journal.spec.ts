@@ -141,7 +141,7 @@ test('explicit outcomes, selective private preview and no network on normal or p
       await expect(page.getByRole('dialog').locator('input:checked')).toHaveCount(0);
       await page.getByLabel(/Offensive board/).check();
       await expect(page.locator('pre')).not.toContainText('"defense"');
-      await expect(button(page, 'Submit research contribution')).toHaveCount(0);
+      await expect(button(page, 'I consent and submit for research')).toHaveCount(0);
     }
     await page.keyboard.press('Escape');
     await page.reload();
@@ -190,4 +190,51 @@ test('tab boundaries, browser Back, storage quota warning and continued play', a
   await page.locator('#cell-0').tap();
   await button(page, 'Miss').tap();
   await expect(page.locator('#cell-0')).toHaveClass(/miss/);
+});
+
+test('research download matches selected fields and full backup is separate', async ({ page, context }) => {
+  const { readFile } = await import('node:fs/promises');
+  const calls: string[] = [];
+  context.on('request', (r) => {
+    if (r.method() === 'POST' || r.url().includes('/v1/')) calls.push(r.url());
+  });
+  const download = async (label: string) => {
+    const event = page.waitForEvent('download');
+    await button(page, label).tap();
+    const file = await event;
+    return JSON.parse(await readFile(await file.path(), 'utf8'));
+  };
+  await page.goto('./');
+  await button(page, 'Set up my fleet').tap();
+  await page.locator('#own-0').tap();
+  await button(page, 'Confirm ship').tap();
+  await button(page, 'Back to game').tap();
+  await button(page, 'Add one opponent shot').tap();
+  await page.locator('#cell-77').tap();
+  await button(page, 'Miss').tap();
+  await button(page, 'End match').tap();
+  await page.getByLabel('Outcome').selectOption('abandoned');
+  await button(page, 'Finish match').tap();
+  await expect(page.locator('#research-privacy')).toHaveCount(0);
+  const save = await download('Download full game save');
+  expect(save.frames[save.history.past.length].side.ships).toEqual([[0, 1, 2, 3]]);
+  expect(save.history.present.misses).toEqual([77]);
+  await button(page, 'Contribute match').tap();
+  await expect(button(page, 'Download full game save')).toHaveCount(0);
+  await expect(button(page, 'Download selected data')).toHaveCount(0);
+  await page.getByLabel(/Defensive layout/).check();
+  const defense = await download('Download selected data');
+  expect(defense).toEqual(JSON.parse((await page.locator('pre').textContent())!));
+  expect(Object.keys(defense).sort()).toEqual(['build', 'defense', 'outcome', 'rules', 'schema', 'source']);
+  expect(defense.schema).toBe(4);
+  expect(save.version).toBe(2);
+  expect(defense.defense.ships).toEqual([[0, 1, 2, 3]]);
+  await page.getByLabel(/Defensive layout/).uncheck();
+  await page.getByLabel(/Offensive board/).check();
+  await page.getByLabel(/Opponent shot count/).check();
+  const offense = await download('Download selected data');
+  expect(offense.offense.trace).toEqual([['miss', 77]]);
+  expect(offense.metrics.opponent).toBe(1);
+  expect(offense.defense).toBeUndefined();
+  expect(calls).toEqual([]);
 });
