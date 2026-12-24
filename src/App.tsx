@@ -9,7 +9,7 @@ import { DEFAULT_RULES, newGame } from './engine/types';
 import { decodeSave, encodeSave, restore, SAVE_KEY } from './persistence/storage';
 import { encodePreferences, PREFERENCES_KEY, restorePreferences, type Preferences } from './persistence/preferences';
 import { current, matchReducer, startMatch } from './state/match';
-import { ResearchPrivacy } from './research/Privacy';
+import { PrivacyModal } from './research/Privacy';
 import { MatchTools } from './research/MatchTools';
 import { useSolver } from './state/useSolver';
 
@@ -254,6 +254,6 @@ export default function App() {
         <p className="local-note">Local by default. No automatic sharing.<br />{saving && !storageWarning ? 'Progress saves in this browser.' : 'Export to keep this board.'}</p>
       </aside>
     </main>
-    <ResearchPrivacy standalone />
+    <PrivacyModal />
   </div>;
 }

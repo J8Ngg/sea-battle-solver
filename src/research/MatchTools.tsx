@@ -4,6 +4,7 @@ import type { matchReducer } from '../state/match';
 import { count, standard, type Frame, type Outcome, type Precision, type Side } from './model';
 import { Review, Withdrawal, SaveReceipt, type Attempt } from './Review';
 import { researchAPI, type Receipt } from './contribution';
+import { privacyHash } from './Privacy';
 import { Defense } from './Defense';
 
 export interface Props {
@@ -127,12 +128,16 @@ export function MatchTools(props: Props) {
     } catch {
       /* embedded browser */
     }
-    const back = () => show(null);
+    const back = (event: PopStateEvent) => {
+      // The notice has its own fragment entry above the still-mounted review.
+      if (location.hash === privacyHash || event.state?.[marker]) return;
+      show(null);
+    };
     const contain = (e: KeyboardEvent) => {
       if (e.key !== 'Tab') return;
       const controls = [
         ...el.querySelectorAll<HTMLElement>(
-          'button:enabled,input:enabled,select:enabled,summary,[tabindex="0"]',
+          'button:enabled,input:enabled,select:enabled,summary,a[href],[tabindex="0"]',
         ),
       ].filter((c) => c.tabIndex >= 0 && c.getClientRects().length);
       const first = controls[0],
