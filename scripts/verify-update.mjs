@@ -42,6 +42,8 @@ try {
       await page.getByRole('button',{name:/^A1 unknown/}).click();
       await page.getByRole('button',{name:'Miss',exact:true}).click();
       await page.getByLabel('Heatmap',{exact:true}).check();
+      await page.locator('#about > summary').tap();
+      await page.waitForFunction(()=>localStorage.getItem('sea-battle-solver:about-open')==='true');
       const before=await savedValues(page);
       revision=2;
       await page.evaluate(async()=>{const registration=await navigator.serviceWorker.ready;await registration.update();});
@@ -65,10 +67,12 @@ try {
       assert.equal(await next.locator('meta[name="qa-build"]').getAttribute('content'),'2');
       await next.getByRole('button',{name:'A1 miss',exact:true}).waitFor();
       assert.equal(await next.getByLabel('Heatmap',{exact:true}).isChecked(),true);
+      assert.equal(await next.locator('#about').evaluate(el=>el.open),true);
       await context.setOffline(true);
       await next.reload();
       await next.waitForFunction(()=>/^[A-J](10|[1-9])$/.test(document.querySelector('.next-coordinate')?.textContent??''));
       assert.deepEqual(await savedValues(next),before);
+      assert.equal(await next.locator('#about').evaluate(el=>el.open),true);
       const caches=await next.evaluate(()=>window.caches.keys());
       assert.equal(caches.some(key=>key.endsWith('update-fixture-1')),false);
       assert.equal(caches.some(key=>key.endsWith('update-fixture-2')),true);

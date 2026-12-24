@@ -162,6 +162,7 @@ test('production HTML has useful instructions and the canonical address before h
   await page.goto(baseURL!);
   await expect(page).toHaveTitle('Sea Battle Solver for GamePigeon');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://jonathan-garcia.dev/sea-battle-solver/');
+  await page.locator('#about > summary').click();
   await page.locator('#help summary').click();
   await expect(page.locator('#help')).toContainText('10–15 shots');
   await expect(page.locator('#help')).toContainText('One turn can include several shots');
