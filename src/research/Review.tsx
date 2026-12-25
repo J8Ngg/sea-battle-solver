@@ -208,11 +208,6 @@ export function Review({
       {available && <ResearchPrivacy />}
       {submitting && (
         <>
-          {inconsistent && (
-            <p role="alert">
-              That exact opponent count is too low for a loss. Correct it or leave the count out.
-            </p>
-          )}
           {payload && (
             <fieldset className="age-choice" disabled={busy}>
               <legend>Are you at least 16 years old?</legend>

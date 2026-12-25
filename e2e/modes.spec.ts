@@ -221,3 +221,20 @@ test('phone and desktop layouts across themes and orientation', async ({ page },
     await button(page, 'Back to game').click();
   }
 });
+
+test('a short exact count on a loss raises one accessible warning until deselected', async ({ page }) => {
+  await page.goto('./');
+  await button(page, '9×9').tap();
+  await button(page, 'Add one opponent shot').tap();
+  await page.locator('#cell-80').tap();
+  await button(page, 'Miss').tap();
+  await button(page, 'End match').tap();
+  await page.getByLabel('Outcome').selectOption('lost');
+  await button(page, 'Finish match').tap();
+  await button(page, 'Contribute match').tap();
+  await page.getByLabel(/Offensive board/).check();
+  await page.getByLabel(/Opponent shot count/).check();
+  await expect(page.getByRole('alert')).toContainText('too low for a loss');
+  await page.getByLabel(/Opponent shot count/).uncheck();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+});
