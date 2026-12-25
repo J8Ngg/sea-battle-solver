@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#161616" />
-    <meta name="description" content="Track GamePigeon Sea Battle shots by hand, mark sunk ships and see suggested targets. Works in your browser with local saves and offline play after setup." />
+    <meta name="description" content="Track GamePigeon Sea Battle shots on 8×8, 9×9 or 10×10 by hand, mark sunk ships and see suggested targets. Works in your browser with local saves and offline play after setup." />
     <link rel="canonical" href="https://jonathan-garcia.dev/sea-battle-solver/" />
     <meta property="og:url" content="https://jonathan-garcia.dev/sea-battle-solver/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Sea Battle Solver for GamePigeon" />
-    <meta property="og:description" content="Record each miss, hit and sink on one board. Compare suggested shots and equally likely alternatives." />
+    <meta property="og:description" content="Record each miss, hit and sink on 8×8, 9×9 or 10×10. Compare suggested shots and equally likely alternatives." />
     <meta property="og:image" content="https://jonathan-garcia.dev/sea-battle-solver/icon-512.png" />
     <meta name="twitter:card" content="summary" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -42,23 +42,23 @@
       <details id="about">
         <summary>About this solver &amp; how to play.</summary>
         <p class="guide-intro">Use this free GamePigeon Sea Battle solver for iMessage. Record misses, hits and sunk ships by hand, then inspect the board and see a suggested next shot. The solver runs in your browser and has no access to Messages.</p>
-        <p>On 20,000 fresh simulated fleet layouts, Balanced search used 1.079 fewer shots on average than the previous Standard Hit strategy across five equally weighted synthetic placement models. The benchmark measures shots to clear a fleet. Real matches depend on both players.</p>
+        <p>On 20,000 fresh simulated fleet layouts on 10×10, Balanced search used 1.079 fewer shots on average than the previous Standard Hit strategy across five equally weighted synthetic placement models. The benchmark measures shots to clear a fleet. Real matches depend on both players.</p>
         <p><a href="https://github.com/J8Ngg/sea-battle-solver/blob/cec6eb282ea52ee346c0cb64ff84ed7674c4891a/benchmarks/results/conservative-hybrid/report.md">Benchmark and limitations</a> · <a href="https://github.com/J8Ngg/sea-battle-solver">Open-source code</a></p>
         <details id="help">
           <summary>How to use the GamePigeon Sea Battle solver</summary>
-          <p>Enter results by hand. Rows run from A at the top to J at the bottom. Columns run from 1 on the left to 10 on the right. H4 means row H, column 4. Use Large controls to pick them separately.</p>
+          <p>Enter results by hand. Each size saves a separate match. Rows run from top to bottom and columns from left to right, from A1 to H8, I9 or J10. H4 means row H, column 4. Use Large controls to pick them separately.</p>
           <ol>
             <li>Fire in GamePigeon. Tap the suggested coordinate or any square you played. Keyboard users can move with arrow keys and press Enter or Space to choose.</li>
             <li>Record Miss or Hit. Hit means the ship stayed afloat. For a final hit, choose Sink ship, check every segment and confirm. A one-cell boat needs just one square.</li>
             <li>To catch up, Quick miss and Quick hit record each tap immediately. Return to Select for sinks and corrections. Use Undo, Clear cell or Reopen ship to fix mistakes.</li>
           </ol>
           <h2>When to follow suggestions</h2>
-          <p>The solver knows the rules and your results. You may know a friend’s habits. Try picking your first 10–15 shots yourself if that helps. This is an optional rule of thumb with no proven best cutoff. Suggestions work from shot one, and you can switch whenever you like.</p>
+          <p>The solver knows the rules and your results. You may know a friend’s habits. On 10×10, try picking your first 10–15 shots yourself if that helps. This is an optional rule of thumb with no proven best cutoff. Suggestions work from shot one, and you can switch whenever you like.</p>
           <p>Record every result from the start. Each distinct miss, hit or sunk segment counts as one shot. One turn can include several shots. Blocked dots and manual exclusions never count.</p>
         </details>
         <details id="model">
           <summary>How the solver works and what the scores mean</summary>
-          <p>The default board has ten straight ships with 20 occupied squares. Different ships cannot touch, even diagonally. Dots around a sink follow from that rule. A hit gives another shot and a miss ends the turn.</p>
+          <p>The default 10×10 board has ten straight ships with 20 occupied squares. On 8×8, place one four, three threes and three twos (19 squares). On 9×9, place three fours and five threes (27 squares). Different ships cannot touch, even diagonally. Dots around a sink follow from that rule. A hit gives another shot and a miss ends the turn.</p>
           <p><strong>Exact</strong> shows hit probabilities only when the solver finishes counting all legal remaining fleets under a model that gives each fleet equal weight. A forced hit depends on correct rules and observations. With one last single-cell boat and no unresolved hits, each legal square is equally likely. Use your knowledge of the player to choose among ties.</p>
           <p><strong>Information gain</strong> scores how much a miss, hit or particular sink is expected to teach you, in bits. Two tied scores can have different hit chances. Ties favor a higher hit count, then earlier board order.</p>
           <p><strong>Balanced search</strong> can refine a Standard Hit suggestion by sampling complete legal fleets. Early on, it can favor a supported interior square when the estimates are close. A separate sample checks the proposed change. If that check does not support it or sampling runs out of time, the solver keeps the original suggestion. Shading and scores describe local ship placements in these cases.</p>

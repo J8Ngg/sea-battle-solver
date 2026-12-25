@@ -1,10 +1,11 @@
+import type { Size } from '../engine/modes';
 import { endpoint, type Mode } from './targets';
 import type { GameState, Strategy } from '../engine/types';
 import {
   count,
   groups,
   provenance,
-  researchVersion,
+  versionFor,
   snapshot,
   standard,
   validTrace,
@@ -18,7 +19,8 @@ export interface Choices {
   defense: boolean;
   metrics: boolean;
 }
-export type Preview = Omit<Payload, 'eligible16' | 'consent'>;
+export type Preview = ReturnType<typeof versionFor> &
+  Omit<Payload, 'eligible16' | 'consent' | keyof ReturnType<typeof versionFor>>;
 export function project(
   board: GameState,
   match: Frame,
@@ -30,7 +32,7 @@ export function project(
   const { side, outcome, trace, source } = match;
   if (!outcome || outcome === 'practice' || !standard(board)) return null;
   const payload: Preview = {
-    ...researchVersion,
+    ...versionFor(board.rules.size as Size),
     synthetic,
     outcome,
     source,
@@ -39,7 +41,7 @@ export function project(
     if (!validTrace(trace)) return null;
     payload.offense = {
       ...snapshot(board),
-      complete: board.sunk.length === 10,
+      complete: board.sunk.length === board.rules.fleet.length,
       trace,
       history: provenance(source, trace),
       reviewStrategy: strategy,
@@ -49,12 +51,12 @@ export function project(
   if (choices.defense && side.ships.length)
     payload.defense = {
       ships: groups(side.ships),
-      complete: side.ships.length === 10,
+      complete: side.ships.length === board.rules.fleet.length,
       phase: side.phase,
       corrected: side.corrected,
     };
   if (choices.metrics) {
-    if (!validCount(side.opponent, side.precision)) return null;
+    if (!validCount(side.opponent, side.precision, board.rules.size ** 2)) return null;
     payload.metrics = { opponent: side.opponent, precision: side.precision };
   }
   return payload.offense || payload.defense ? payload : null;

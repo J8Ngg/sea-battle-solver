@@ -5,17 +5,19 @@ import { coordinate } from './engine/coordinates';
 import { HeatmapKey, Recommendation } from './components/Recommendation';
 import { cellScore, recordedShots, summarizeShots } from './state/shotSummary';
 import { derive, initialHistory } from './engine/gameState';
-import { DEFAULT_RULES, newGame } from './engine/types';
-import { decodeSave, encodeSave, restore, SAVE_KEY } from './persistence/storage';
+import { isSize,rulesFor,sizes,type Size } from './engine/modes';
+import type { Attempt } from './research/Review';
+import { newGame } from './engine/types';
+import { decodeSave, encodeSave, restore, saveKey, scoped } from './persistence/storage';
 import { encodePreferences, PREFERENCES_KEY, restorePreferences, type Preferences } from './persistence/preferences';
 import { current, matchReducer, startMatch } from './state/match';
 import { PrivacyModal } from './research/Privacy';
-import { MatchTools } from './research/MatchTools';
+import { MatchTools,type Props } from './research/MatchTools';
 import { useSolver } from './state/useSolver';
 
-function loadInitial() {
-  try { return restore(localStorage); }
-  catch { return { source: null, history: initialHistory(), warning: 'Browser storage is unavailable. Export your game before closing this tab.', recovery: undefined }; }
+function loadInitial(size:Size) {
+  try { return restore(localStorage,size); }
+  catch { return { source: null, history: initialHistory(newGame(rulesFor(size))), warning: 'Browser storage is unavailable. Export your game before closing this tab.', recovery: undefined }; }
 }
 function download(contents: string, name: string) {
   const url = URL.createObjectURL(new Blob([contents], { type: 'application/json' }));
@@ -25,17 +27,39 @@ function download(contents: string, name: string) {
 }
 
 export default function App() {
-  const [initial] = useState(loadInitial);
+  const modeKey='sea-battle-solver:board';
+  const [size,setSize]=useState<Size>(()=>{
+    try {const saved=Number(localStorage.getItem(modeKey));return isSize(saved)?saved:10;}
+    catch {return 10;}
+  });
+  const receipts=useState<Attempt[]>([]);
+  const [changed,markChanged]=useState(false);
+  function choose(next:Size) {
+    try {localStorage.setItem(modeKey,String(next));}catch { /* Session only. */ }
+    markChanged(true);
+    setSize(next);
+  }
+  return <Match key={size} size={size} choose={choose} changed={changed} receipts={receipts}/>;
+}
+
+function Match({size,choose,changed,receipts}:{
+  size:Size; choose:(next:Size)=>void; changed:boolean; receipts:Props['receipts'];
+}) {
+  const storageKey=saveKey(size);
+  const [initial] = useState(()=>loadInitial(size));
   const [session, dispatch] = useReducer(matchReducer, initial.history, startMatch);
   const {history,selected,draft,error,mode:sticky}=session;
   const [storageWarning, setStorageWarning] = useState(initial.warning ?? '');
   const [recovery, setRecovery] = useState(initial.recovery);
   const lastSave = useRef(initial.source);
   const [conflict, setConflict] = useState(false);
-  const [saving, setSaving] = useState(!initial.recovery);
+  const [saving, setSaving] = useState(initial.recovery===undefined);
+  const [original]=useState(history);
+  const [failed,setFailed]=useState(false);
+  const unsaved=original!==history && (!saving || failed);
   const [newGameOpen, setNewGameOpen] = useState(false);
   const [settings, setSettings] = useState(false);
-  const [initialPreferences]=useState(restorePreferences);
+  const [initialPreferences]=useState(()=>restorePreferences(size));
   const [preferences,setPreferences]=useState(initialPreferences.values);
   const [preferencesWarning,setPreferencesWarning]=useState(initialPreferences.warning??'');
   const {heatmap,strategy,budget,theme}=preferences;
@@ -56,58 +80,62 @@ export default function App() {
 
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
   useEffect(()=>{
-    try {localStorage.setItem(PREFERENCES_KEY,encodePreferences(preferences));}
+    try {localStorage.setItem(scoped(PREFERENCES_KEY,size),encodePreferences(preferences));localStorage.setItem('sea-battle-solver:theme',JSON.stringify(theme));}
     catch {setPreferencesWarning('Preferences cannot be saved in this browser.');}
-  },[preferences]);
+  },[preferences,size,theme]);
   useEffect(() => {
     if (!saving) return;
-    const value = encodeSave(history);
+    // Keep a valid legacy save byte-for-byte until the first committed edit.
+    const value = history===original && initial.source!==null && initial.recovery===undefined
+      ? initial.source : encodeSave(history);
     const persist=()=>{
       try {
-        const stored = localStorage.getItem(SAVE_KEY);
+        const stored = localStorage.getItem(storageKey);
         if (stored !== lastSave.current && stored !== value) {
           setConflict(true);
           setSaving(false);
           return;
         }
-        if (stored !== value) localStorage.setItem(SAVE_KEY, value);
+        if (stored !== value) localStorage.setItem(storageKey, value);
+        if(stored!==value && localStorage.getItem(storageKey)!==value)throw Error('Save verification failed');
         lastSave.current = value;
+        setFailed(false);
       }
-      catch { setStorageWarning('Could not save in this browser. Export your game before closing this tab.'); }
+      catch { setFailed(true);setStorageWarning('Could not save in this browser. Export your game before switching boards or closing this tab.'); }
     };
     const onVisibility=()=>{if(document.visibilityState==='hidden') persist();};
     const onStorage = (event: StorageEvent) => {
-      if (event.key === SAVE_KEY || event.key === null) persist();
+      if (event.key === storageKey || event.key === null) persist();
     };
     persist();
     window.addEventListener('storage',onStorage);
     window.addEventListener('pagehide',persist);
     document.addEventListener('visibilitychange',onVisibility);
     return ()=>{window.removeEventListener('storage',onStorage);window.removeEventListener('pagehide',persist);document.removeEventListener('visibilitychange',onVisibility);};
-  }, [history, saving]);
+  }, [history, saving,original,initial,storageKey]);
 
   function preference<K extends keyof Preferences>(key:K,value:Preferences[K]) {
     setPreferences(current=>({...current,[key]:value}));
   }
   function keepThisTab() {
     try {
-      lastSave.current = localStorage.getItem(SAVE_KEY);
+      lastSave.current = localStorage.getItem(storageKey);
       setConflict(false);
       setSaving(true);
     } catch { setStorageWarning('Storage unavailable. Export this game before closing.'); }
   }
   function startNewGame() {
-    dispatch({type:'replace-match',state:newGame({ ...DEFAULT_RULES, hitContinues })});
-    setNewGameOpen(false); setSaving(!conflict); setRecovery(undefined); setStorageWarning(''); dispatch({type:'mode',value:'select'});
+    dispatch({type:'replace-match',state:newGame({ ...rulesFor(size), hitContinues })});
+    setNewGameOpen(false); dispatch({type:'mode',value:'select'});
   }
   async function importSave(file?: File) {
     if (!file) return;
     try {
       if (file.size > 2_000_000) throw new Error('Import is limited to 2 MB.');
-      const imported = decodeSave(await file.text());
+      const imported = decodeSave(await file.text(),size);
       // Import is itself one undoable transaction; never erase the current history.
       dispatch({type:'replace-match',state:imported.present,imported:current(startMatch(imported).history)});
-      setSaving(!conflict); setRecovery(undefined); setStorageWarning(''); dispatch({type:'mode',value:'select'});
+      dispatch({type:'mode',value:'select'});
       setHitContinues(imported.present.rules.hitContinues);
     } catch (cause) { dispatch({type:'message',message:cause instanceof Error ? cause.message : 'Could not import this file.'}); }
     if (importInput.current) importInput.current.value = '';
@@ -136,12 +164,12 @@ export default function App() {
       </div>
     </section>}
     {storageWarning && <section className="notice" role="alert"><p>{storageWarning}</p>
-      {recovery && <div className="button-row"><button onClick={() => download(recovery, 'sea-battle-recovery.json')}>Export original save</button><button onClick={() => { setSaving(!conflict); setRecovery(undefined); setStorageWarning(''); }}>Use this new save</button></div>}
+      {recovery!==undefined && <div className="button-row"><button onClick={() => download(recovery, 'sea-battle-recovery.json')}>Export original save</button><button onClick={() => { setSaving(!conflict); setRecovery(undefined); setStorageWarning(''); }}>Use this new save</button></div>}
     </section>}
     {preferencesWarning && <p className="notice" role="status">{preferencesWarning}</p>}
 
     {newGameOpen && <section className="notice" role="dialog" aria-label="Start a new game" aria-modal="false">
-      <p>Start a fresh 10 × 10 game? Your current game will remain available with Undo.</p>
+      <p>Start a fresh {size} × {size} game? Your current game will remain available with Undo.</p>
       <div className="button-row"><button className="primary" onClick={startNewGame}>Start new game</button><button onClick={() => setNewGameOpen(false)}>Cancel</button></div>
     </section>}
 
@@ -161,6 +189,13 @@ export default function App() {
 
     <main>
       <section className="play-area" aria-label="Game board and shot entry">
+        <div className="size-row" role="group" aria-label="Board size">
+          <span>Board size</span>
+          {sizes.map(n=><button key={n} aria-pressed={size===n} autoFocus={changed&&size===n}
+            disabled={!!draft||conflict} onClick={()=>{
+              if(n!==size && (!unsaved || window.confirm('This game is not saved. Switching boards will lose your changes. Continue?')))choose(n);
+            }}>{n}×{n}</button>)}
+        </div>
         <Recommendation result={result} summary={summary} pending={solver.pending} size={state.rules.size}
           shots={shots} misses={state.misses.length} drafting={draft !== null}
           onSelect={cell => dispatch({type:'select',cell,selectionOnly:true})} />
@@ -188,7 +223,7 @@ export default function App() {
               <button disabled={selected === null || selectedSunk} onClick={() => dispatch({type:'mark',value:'hit'})}><span aria-hidden="true">+</span> Hit</button>
               <button className="primary" disabled={!canSink} onClick={() => dispatch({type:'start-sink'})}>Sink ship</button>
             </div>
-            {shots===0 && <p className="opening">
+            {shots===0 && size===10 && <p className="opening">
               <strong>Know their habits?</strong> Try picking your first 10–15 shots yourself, then follow suggestions. Record every result. Unsure? Use the solver from shot one.
             </p>}
             <div className="modes" role="group" aria-label="Tap mode">
@@ -220,8 +255,8 @@ export default function App() {
 
       <aside className="sidebar">
         <p className="progress">{shots} {shots===1?'shot':'shots'} recorded · {d.remaining.length} {d.remaining.length===1?'ship':'ships'} left{state.hits.length > 0 && ' · Targeting hits'}</p>
-        <MatchTools key={match.match} match={match} board={state} dispatch={dispatch}
-          disabled={!!draft||conflict||!!recovery} strategy={strategy} budget={budget}
+        <MatchTools receipts={receipts} key={match.match} match={match} board={state} dispatch={dispatch}
+          disabled={!!draft||conflict||recovery!==undefined} strategy={strategy} budget={budget}
           exportGame={()=>download(encodeSave(history),'sea-battle-save.json')} />
         <section className="fleet" aria-label="Remaining fleet"><div className="section-heading"><h2>Remaining fleet</h2><span>{state.sunk.length} / {totalShips} sunk</span></div>
           {[...new Set(state.rules.fleet)].sort((a,b) => b-a).map(length => {

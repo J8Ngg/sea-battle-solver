@@ -34,7 +34,7 @@ export function Board({ own, state, selected, onSelect, sinkDraft, result, heatm
       document.getElementById(`${prefix}-${destination[event.key]}`)?.focus();
     }
   }
-  return <div className="board" role="group" aria-label={own?'My fleet. Rows A to J, columns 1 to 10. Use arrow keys to navigate.':'Enemy board. Rows are letters, columns are numbers. Use arrow keys to navigate.'} style={{ '--size': size } as CSSProperties}>
+  return <div className="board" role="group" aria-label={(own?'My fleet':'Enemy board') + '. Rows A to ' + String.fromCharCode(64+size) + ', columns 1 to '+size+'. Use arrow keys to navigate.'} style={{ '--size': size } as CSSProperties}>
     <span aria-hidden="true" />
     {Array.from({ length: size }, (_, col) => <span className="axis" key={`c${col}`}>{col + 1}</span>)}
     {Array.from({ length: size }, (_, row) => [

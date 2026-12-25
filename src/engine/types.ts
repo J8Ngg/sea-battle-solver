@@ -1,3 +1,4 @@
+import { rulesFor } from './modes';
 export interface Rules {
   size: number;
   fleet: number[];
@@ -13,9 +14,7 @@ export interface GameState {
   unavailable: { cell: number; reason: string }[];
 }
 
-export const DEFAULT_RULES: Rules = {
-  size: 10, fleet: [4, 3, 3, 2, 2, 2, 1, 1, 1, 1], noTouch: true, hitContinues: true,
-};
+export const DEFAULT_RULES: Rules = rulesFor(10);
 
 export const newGame = (rules: Rules = DEFAULT_RULES): GameState => ({
   rules: { ...rules, fleet: [...rules.fleet] }, misses: [], hits: [], sunk: [], unavailable: [],

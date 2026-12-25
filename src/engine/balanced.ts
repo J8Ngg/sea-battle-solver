@@ -1,17 +1,18 @@
 import { frame, sample, top, TRIALS } from './fleetSample';
 import { DEFAULT_NODES, solve } from './solver';
-import { DEFAULT_RULES, type GameState, type SolveOptions, type SolveResult } from './types';
+import { matchesBoard } from './modes';
+import { type GameState, type SolveOptions, type SolveResult } from './types';
 
 /** Scores still describe placement density. Only exact results supply probabilities. */
-export type WorkerResult = SolveResult & { balanced?: true };
+export type WorkerResult = SolveResult & { balanced?: true; opening?: true };
 
 function reliable(batch: ReturnType<typeof sample>): batch is NonNullable<typeof batch> {
   return !!batch && batch.accepted > 0 && Number.isFinite(batch.ess) && batch.ess >= 0.2 * TRIALS &&
     batch.maxShare > 0 && batch.maxShare <= 0.025;
 }
 
-function perimeter(cell: number) {
-  return cell < 10 || cell >= 90 || cell % 10 === 0 || cell % 10 === 9;
+function perimeter(cell: number, size:number) {
+  return cell < size || cell >= size*(size-1) || cell % size === 0 || cell % size === size-1;
 }
 
 /** Frozen diversity rule. A changed shot has a complete witness in both batches. */
@@ -20,8 +21,7 @@ export function refineHunt(state: GameState, base: SolveResult, nodes: number, d
   const original = base.recommendation;
   if (base.status !== 'ready' || original === null || base.certification === 'none' ||
       base.method === 'Exact' || hits.length || base.strategyRequested !== 'hit' ||
-      nodes !== DEFAULT_NODES || rules.size !== 10 || !rules.noTouch || !rules.hitContinues ||
-      rules.fleet.join() !== DEFAULT_RULES.fleet.join() || performance.now() >= deadline) return base;
+      nodes !== DEFAULT_NODES || !matchesBoard(rules) || !rules.hitContinues || performance.now() >= deadline) return base;
 
   const canonical = frame(state);
   const discovery = sample(canonical, '0/a', deadline);
@@ -32,8 +32,8 @@ export function refineHunt(state: GameState, base: SolveResult, nodes: number, d
   let choice = leader;
   if (sunk.length < 3) {
     if (!p.some((x, c) => x > 0 && base.scores[c] > 0 && Number.isFinite(base.scores[c]))) return base;
-    if (perimeter(leader)) {
-      const interior = top(p.map((x, c) => !perimeter(c) && base.scores[c] > 0 ? x : 0));
+    if (perimeter(leader,rules.size)) {
+      const interior = top(p.map((x, c) => !perimeter(c,rules.size) && base.scores[c] > 0 ? x : 0));
       if (interior >= 0 && p[leader] - p[interior] <= 0.06) choice = interior;
     }
   }
@@ -57,10 +57,24 @@ export function solveForWorker(state: GameState, options: SolveOptions = {}): Wo
   const base = solve(state, options);
   const deadline = Math.min(start + Math.min(700, options.maxMs ?? 700), performance.now() + 48);
   try {
-    const result = refineHunt(state, base, options.maxNodes ?? DEFAULT_NODES, deadline);
+    const result = chooseHunt(state, base, options.maxNodes ?? DEFAULT_NODES, deadline);
     return { ...result, elapsedMs: performance.now() - start };
   } catch {
     // Refinement is optional. A failure must never discard an already certified answer.
     return base;
   }
+}
+
+// The small-board opening has a complete witness and positive exact occupancy
+// under the uniform fleet model. Never reuse it with edited evidence.
+export function chooseHunt(state: GameState, base: SolveResult, nodes: number, deadline: number): WorkerResult {
+  const { rules, hits, misses, sunk, unavailable } = state;
+  if (rules.size < 10 && matchesBoard(rules) && rules.hitContinues && !hits.length &&
+      !misses.length && !sunk.length && !unavailable.length && base.status==='ready' &&
+      base.certification!=='none' && base.method==='Heuristic' && base.strategyRequested==='hit' &&
+      nodes===DEFAULT_NODES && performance.now()<deadline) {
+    return { ...base, opening:true, recommendation:2,
+      explanation:'A3 is the tested opening for this board size. It fits a complete legal fleet. Shading shows local placement scores.' };
+  }
+  return refineHunt(state,base,nodes,deadline);
 }

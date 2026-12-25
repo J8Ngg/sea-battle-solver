@@ -10,9 +10,11 @@ A little second screen for Sea Battle. Tell it where you missed, hit, or sank a 
 
 ## How to use it
 
+Pick **8×8**, **9×9** or **10×10** above the board. Each size remembers its own match, fleet, history and search settings in this browser. New visitors start on 10×10. Switch to the matching size before importing a save.
+
 Keep this open next to your GamePigeon match. Fire a shot in the game, then record the result here. **H4** means row H, column 4.
 
-Know where your friend likes to stash the little boats? Try picking your first 10–15 shots yourself, then follow the suggestions. That's a rule of thumb. You can use the solver from shot one or pick your own square anytime. Record every result from the start.
+Playing 10×10 and know where your friend likes to stash the little boats? Try picking your first 10–15 shots yourself, then follow the suggestions. That's a rule of thumb. You can use the solver from shot one or pick your own square anytime. Record every result from the start.
 
 - **Miss / Hit** record what actually happened. A hit means the ship is still afloat.
 - Select the final hit, tap **Sink ship**, check that every segment is included, and confirm the sink. The surrounding no-touch squares get crossed out automatically.
@@ -40,7 +42,13 @@ If there's one single-cell boat left and ten equally likely spots, B1 and J1 bot
 
 [Opening tip](docs/screenshots/astra-opening.png) · [Last boat in dark mode](docs/screenshots/astra-singleton.png)
 
-## Does it actually help?
+## Smaller boards
+
+The 8×8 board has seven ships (4, 3, 3, 3, 2, 2, 2). The 9×9 board has eight (4, 4, 4, 3, 3, 3, 3, 3). Standard Hit starts at A3 on both, then uses the same guarded Balanced search as 10×10, which still opens at D4.
+
+On 1,150 fresh synthetic layouts per size, this combination saved an average of 0.91 shots on 8×8 and 0.58 on 9×9 versus placement scoring with the same exact endgame. We gave equal weight to uniform, edge, corner, interior and small-ship perimeter models. Individual games can go the other way. These tests tell us how the strategies clear simulated fleets. We haven't measured how GamePigeon generates smaller boards.
+
+## Does it actually help on 10×10?
 
 The [original benchmark](https://github.com/J8Ngg/sea-battle-solver/tree/0650f61/benchmarks/results/expanded) ran **10,000 simulated games**. All five strategies played the same 1,000 boards per placement style. Lower numbers are better.
 
@@ -68,7 +76,7 @@ Reproduce the same paired comparison with Node 24 and `npm ci`, then run `npm ru
 - 89 unit and integration tests, 48 Chromium and WebKit browser checks per base path, plus offline update tests. [Review and verification](docs/product-reevaluation.md)
 - Independent exhaustive small-board validation matched 480 cell marginals exactly in the expanded benchmark.
 - Earlier desktop-browser worker round-trip p95 was about **14–28 ms** across measured positions and budgets. Phone performance can differ. [Measurement details](docs/performance.md)
-- The default fleet is 4, 3, 3, 2, 2, 2, 1, 1, 1, 1. Ships can't touch, including diagonally. The model follows community GamePigeon references. If your version uses different rules, adjust the settings to match.
+- The default fleet is 4, 3, 3, 2, 2, 2, 1, 1, 1, 1. Ships can't touch, including diagonally. The model follows community GamePigeon references. Check the fleet in your game before using the suggestions.
 
 [How the solver works](docs/solver.md) · [Phone screenshot](docs/screenshots/astra-mobile.png) · [Large controls](docs/screenshots/astra-mobile-large-controls.png)
 

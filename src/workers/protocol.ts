@@ -3,15 +3,18 @@ import type { WorkerResult } from '../engine/balanced';
 import type { GameState, SolveOptions } from '../engine/types';
 
 export interface SolveRequest { id: number; state: GameState; options: SolveOptions }
-export interface SolveResponse { id: number; result?: WorkerResult; error?: string }
+export interface SolveResponse { id: number; size?:number; result?: WorkerResult; error?: string }
 
 /** Only one worker owns a request. Check its envelope before a reply can reach the board. */
-export function validReply({ result, error }: SolveResponse, state: GameState, options: SolveOptions): boolean {
+export function validReply({ result, error, size }: SolveResponse, state: GameState, options: SolveOptions): boolean {
+  if (size!==undefined && size!==state.rules.size) return false;
   if (!result) return typeof error === 'string' && error.length > 0;
   const { recommendation: cell, status, certification, method, scores, forced, probabilities } = result;
   if (error !== undefined || result.strategyRequested !== (options.strategy ?? 'hit') ||
       !Array.isArray(forced) || !Array.isArray(scores) || scores.length !== state.rules.size ** 2 ||
       !scores.every(Number.isFinite) || typeof result.explanation !== 'string') return false;
+  if(result.opening && (state.rules.size===10 || cell!==2 || result.balanced || method!=='Heuristic' ||
+      derive(state).available.length!==scores.length || result.strategyRequested!=='hit' || (options.maxNodes??8000)!==8000))return false;
   if (status !== 'ready') {
     return ['complete', 'impossible', 'unresolved'].includes(status) && cell === null && !result.balanced;
   }

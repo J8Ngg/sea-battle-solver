@@ -63,9 +63,15 @@ export function Review({
   const [status, report] = useState(''),
     [busy, wait] = useState(false);
 
+  const { size, fleet } = board.rules;
   const available = canSubmit();
   const payload = project(board, match, choices, strategy, budget, synthetic);
-  const ready = !!payload && eligible16 === true && available && !disabled;
+  const inconsistent =
+    choices.metrics &&
+    match.outcome === 'lost' &&
+    match.side.precision === 'exact' &&
+    (match.side.opponent ?? 0) < fleet.reduce((a, b) => a + b, 0);
+  const ready = !inconsistent && !!payload && eligible16 === true && available && !disabled;
   const body = JSON.stringify(payload);
   const prior = attempts.find((a) => a.body === body);
   const submitting = available && !prior?.accepted;
@@ -99,12 +105,16 @@ export function Review({
     [
       'offense',
       'Offensive board and your shots',
-      count(board) ? (board.sunk.length === 10 ? 'complete' : 'partial') : 'unavailable',
+      count(board) ? (board.sunk.length === fleet.length ? 'complete' : 'partial') : 'unavailable',
     ],
     [
       'defense',
       'Defensive layout',
-      match.side.ships.length ? (match.side.ships.length === 10 ? 'complete' : 'partial') : 'unavailable',
+      match.side.ships.length
+        ? match.side.ships.length === fleet.length
+          ? 'complete'
+          : 'partial'
+        : 'unavailable',
     ],
     [
       'metrics',
@@ -127,7 +137,9 @@ export function Review({
               : 'Optional research · Ages 16+'}
         </strong>
       </p>
-      <p>Choose one or both boards. Each includes the outcome, source and versions.</p>
+      <p>
+        Choose one or both {size}×{size} boards. Each includes the outcome, source and versions.
+      </p>
       {offered.map(([key, label, description]) => (
         <Check
           key={key}
@@ -137,6 +149,11 @@ export function Review({
           change={(v) => choose(key, v)}
         />
       ))}
+      {inconsistent && (
+        <p role="alert">
+          That exact opponent count is too low for a loss. Correct it or leave the count out.
+        </p>
+      )}
       {payload && (
         <>
           <p>
@@ -164,8 +181,8 @@ export function Review({
           <details>
             <summary>{submitting ? 'Review submission fields' : 'View selected data'}</summary>
             <p>
-              0 is A1, 9 is A10 and 99 is J10. A sink lists the whole ship, then newly entered cells. Their
-              order may be unknown.
+              0 is A1, {size - 1} is A{size} and {size * size - 1} is {String.fromCharCode(64 + size)}
+              {size}. A sink lists the whole ship, then newly entered cells. Their order may be unknown.
               {submitting &&
                 ' This shows the payload if you confirm eligibility and submit. A random receipt ID and private code travel separately in the same request.'}
             </p>
@@ -191,6 +208,11 @@ export function Review({
       {available && <ResearchPrivacy />}
       {submitting && (
         <>
+          {inconsistent && (
+            <p role="alert">
+              That exact opponent count is too low for a loss. Correct it or leave the count out.
+            </p>
+          )}
           {payload && (
             <fieldset className="age-choice" disabled={busy}>
               <legend>Are you at least 16 years old?</legend>

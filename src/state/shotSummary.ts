@@ -15,7 +15,8 @@ export function summarizeShots(state: GameState, board: ReturnType<typeof derive
   // Mirror the engine's primary sort key, before its count and board-order tie breaks.
   // A forced hit can have zero entropy. An impossible hit can also have zero entropy.
   // Equal placement counts do not imply a tie in the two-batch decision.
-  const peers = result.balanced ? [target] : board.available.filter(cell => result.scores[cell] === score &&
+  const opening='opening' in result && result.opening;
+  const peers = result.balanced || opening ? [target] : board.available.filter(cell => result.scores[cell] === score &&
     (probabilities ? probabilities[cell] > 0 : score > 0));
   const singleton = probabilities && !state.hits.length && board.remaining.length === 1 && board.remaining[0] === 1;
   const information = result.strategyUsed === 'information';
@@ -23,7 +24,9 @@ export function summarizeShots(state: GameState, board: ReturnType<typeof derive
   const forced = result.forced.includes(target);
 
   let detail = '';
-  if (result.balanced) {
+  if (opening) {
+    detail='Tested opening';
+  } else if (result.balanced) {
     detail = 'Sampled legal fleets';
   } else if (!probabilities) {
     detail = peers.length > 1 ? `${peers.length} equal scores` : 'Relative placement score';

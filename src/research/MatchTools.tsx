@@ -8,6 +8,7 @@ import { privacyHash } from './Privacy';
 import { Defense } from './Defense';
 
 export interface Props {
+  receipts: [Attempt[], Dispatch<React.SetStateAction<Attempt[]>>];
   match: Frame;
   board: GameState;
   dispatch: Dispatch<Parameters<typeof matchReducer>[1]>;
@@ -25,7 +26,7 @@ const titles = {
   withdraw: 'Withdraw contribution',
 };
 
-function Counter({ side, update }: { side: Side; update: (p: Partial<Side>) => void }) {
+function Counter({ side, update, limit }: { limit: number; side: Side; update: (p: Partial<Side>) => void }) {
   const n = side.opponent;
   const [editing, edit] = useState(false);
   const change = (opponent: number, precision: Precision = n === null ? 'exact' : side.precision) =>
@@ -36,7 +37,11 @@ function Counter({ side, update }: { side: Side; update: (p: Partial<Side>) => v
         <button className="link" aria-live="polite" aria-expanded={editing} onClick={() => edit(!editing)}>
           Opponent shots · {n === null ? 'Not tracked' : (side.precision === 'estimated' ? '≈ ' : '') + n}
         </button>
-        <button aria-label="Add one opponent shot" disabled={n === 100} onClick={() => change((n ?? 0) + 1)}>
+        <button
+          aria-label="Add one opponent shot"
+          disabled={n === limit}
+          onClick={() => change((n ?? 0) + 1)}
+        >
           +1
         </button>
       </div>
@@ -49,7 +54,7 @@ function Counter({ side, update }: { side: Side; update: (p: Partial<Side>) => v
             <button disabled={!n} aria-label="Subtract one opponent shot" onClick={() => change(n! - 1)}>
               −1
             </button>
-            <button disabled={(n ?? 0) > 95} onClick={() => change((n ?? 0) + 5)}>
+            <button disabled={(n ?? 0) > limit - 5} onClick={() => change((n ?? 0) + 5)}>
               +5
             </button>
             <button onClick={() => update({ opponent: null, precision: 'unknown' })}>Reset to unknown</button>
@@ -60,7 +65,7 @@ function Counter({ side, update }: { side: Side; update: (p: Partial<Side>) => v
               e.preventDefault();
               const form = new FormData(e.currentTarget);
               const value = Number(form.get('shots'));
-              if (Number.isInteger(value) && value >= 0 && value <= 100)
+              if (Number.isInteger(value) && value >= 0 && value <= limit)
                 change(value, form.get('precision') as Precision);
             }}
           >
@@ -71,7 +76,7 @@ function Counter({ side, update }: { side: Side; update: (p: Partial<Side>) => v
                 type="number"
                 inputMode="numeric"
                 min="0"
-                max="100"
+                max={limit}
                 required
                 defaultValue={n ?? ''}
               />
@@ -95,7 +100,7 @@ export function MatchTools(props: Props) {
   const { side, outcome } = match;
   const [screen, show] = useState<Screen | null>(null);
   const [answer, select] = useState<Outcome | ''>('');
-  const [attempts, setAttempts] = useState<Attempt[]>([]);
+  const [attempts, setAttempts] = props.receipts;
   const attempt = attempts.at(-1);
   function record(next: Attempt) {
     setAttempts((old) => [...old.filter((a) => a.receipt.id !== next.receipt.id), next]);
@@ -203,7 +208,9 @@ export function MatchTools(props: Props) {
     >
       <div className="section-heading">
         <button disabled={disabled} onClick={() => show('fleet')}>
-          {side.ships.length ? 'My fleet · ' + side.ships.length + '/10' : 'Set up my fleet'}
+          {side.ships.length
+            ? 'My fleet · ' + side.ships.length + '/' + board.rules.fleet.length
+            : 'Set up my fleet'}
         </button>
         <button
           disabled={disabled}
@@ -218,7 +225,7 @@ export function MatchTools(props: Props) {
       {!side.ships.length && !side.started && !outcome && (
         <p className="muted">Optional · Save your fleet while you can still see it in GamePigeon.</p>
       )}
-      {!outcome && <Counter side={side} update={update} />}
+      {!outcome && <Counter limit={board.rules.size ** 2} side={side} update={update} />}
       {outcome && <p>Ended · {outcome}. Editing the board reopens this match.</p>}
       {researchAPI() && (
         <details>
@@ -226,8 +233,8 @@ export function MatchTools(props: Props) {
           {attempt && (
             <>
               <p>
-                Keep this private before you close the tab or change matches. It can remove a submission even
-                after a lost response.
+                Keep this private before you reload or close the tab. It can remove a submission even after a
+                lost response.
               </p>
               {attempts.map((a, i) => (
                 <SaveReceipt key={a.receipt.id} receipt={a.receipt} index={i + 1} />
@@ -269,7 +276,7 @@ export function MatchTools(props: Props) {
                 {screen === 'fleet' ? 'Back to game' : 'Close'}
               </button>
             </div>
-            {screen === 'fleet' && <Defense side={side} update={update} />}
+            {screen === 'fleet' && <Defense rules={board.rules} side={side} update={update} />}
             {screen === 'end' && (
               <>
                 <p>Keep a local summary. You can return to play or correct your board at any time.</p>
@@ -292,10 +299,19 @@ export function MatchTools(props: Props) {
             {screen === 'summary' && (
               <>
                 <p>
-                  Outcome · {outcome}. {count(board)} shots recorded · {board.sunk.length} ships sunk.
+                  {board.rules.size}×{board.rules.size} · Outcome · {outcome}. {count(board)} shots recorded ·{' '}
+                  {board.sunk.length} ships sunk.
                 </p>
+                {board.rules.hitContinues && board.sunk.length === board.rules.fleet.length && (
+                  <p>
+                    Recorded clear · {board.misses.length} {board.misses.length === 1 ? 'miss' : 'misses'} ·{' '}
+                    {board.misses.length + 1} attacking {board.misses.length ? 'turns' : 'turn'}
+                  </p>
+                )}
                 <p>
-                  My fleet · {side.ships.length ? side.ships.length + '/10' : 'Unavailable'}. Opponent shots ·{' '}
+                  My fleet ·{' '}
+                  {side.ships.length ? side.ships.length + '/' + board.rules.fleet.length : 'Unavailable'}.
+                  Opponent shots ·{' '}
                   {side.opponent === null ? 'Not tracked' : side.opponent + ' (' + side.precision + ')'}.
                 </p>
                 {offered && <button onClick={() => show('review')}>Contribute match</button>}

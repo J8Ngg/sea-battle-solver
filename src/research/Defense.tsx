@@ -1,14 +1,23 @@
 import { useState } from 'react';
 import { coordinate } from '../engine/coordinates';
-import { DEFAULT_RULES, newGame } from '../engine/types';
+import { type Rules, newGame } from '../engine/types';
 import { type Side, type Phase } from './model';
 import { Board } from '../components/Board';
 import { anchored, direction, proposal, validatePlacement, type Placement } from './placement';
 export { proposal } from './placement';
 
-export function Defense({ side, update }: { side: Side; update: (p: Partial<Side>) => void }) {
+export function Defense({
+  side,
+  update,
+  rules,
+}: {
+  rules: Rules;
+  side: Side;
+  update: (p: Partial<Side>) => void;
+}) {
   const { ships } = side;
-  const remaining = [...DEFAULT_RULES.fleet];
+  const { size, fleet } = rules;
+  const remaining = [...fleet];
   for (const g of ships) remaining.splice(remaining.indexOf(g.length), 1);
   const [preferred, choose] = useState(0);
   const length = remaining.includes(preferred) ? preferred : remaining[0];
@@ -18,7 +27,7 @@ export function Defense({ side, update }: { side: Side; update: (p: Partial<Side
   const [large, show] = useState(false);
   const [aim, point] = useState(0);
   const editing = draft?.edit !== undefined;
-  const issue = error || (draft ? validatePlacement(ships, draft) : '');
+  const issue = error || (draft ? validatePlacement(ships, draft, rules) : '');
   const ready =
     draft && !issue && (draft.edit === undefined || draft.cells.join() !== ships[draft.edit].join());
   function reset() {
@@ -35,22 +44,29 @@ export function Defense({ side, update }: { side: Side; update: (p: Partial<Side
     const index = ships.findIndex((g) => g.includes(c));
     if (editing) {
       if (index === draft.edit && c === draft.anchor) return;
-      return preview(anchored(ships, c, draft.cells.length, draft.edit, direction(draft.cells)));
+      return preview(anchored(ships, c, draft.cells.length, draft.edit, direction(draft.cells, size), rules));
     }
     if (draft && length > 1) {
       if (c === draft.anchor) return;
-      const group = proposal(draft.anchor, c, length);
+      const group = proposal(draft.anchor, c, length, size);
       if (!group.length) return warn('Choose a straight ' + length + '-cell ship or cancel.');
       return preview({ cells: group, anchor: draft.anchor });
     }
     if (index >= 0) return preview({ edit: index, cells: ships[index], anchor: ships[index][0] });
-    if (length) preview(anchored(ships, c, length));
+    if (length) preview(anchored(ships, c, length, undefined, undefined, rules));
     else warn('Fleet complete. Tap a ship to edit.');
   }
   function rotate() {
     if (draft)
       preview(
-        anchored(ships, draft.anchor, draft.cells.length, draft.edit, direction(draft.cells) === 1 ? 10 : 1),
+        anchored(
+          ships,
+          draft.anchor,
+          draft.cells.length,
+          draft.edit,
+          direction(draft.cells, size) === 1 ? size : 1,
+          rules,
+        ),
       );
   }
   function apply(next: number[][]) {
@@ -68,13 +84,14 @@ export function Defense({ side, update }: { side: Side; update: (p: Partial<Side
     apply(editing ? ships.map((old, i) => (i === draft.edit ? draft.cells : old)) : [...ships, draft.cells]);
   }
   const label = draft
-    ? coordinate(draft.cells[0]) + (draft.cells.length === 1 ? '' : '–' + coordinate(draft.cells.at(-1)!))
+    ? coordinate(draft.cells[0], size) +
+      (draft.cells.length === 1 ? '' : '–' + coordinate(draft.cells.at(-1)!, size))
     : '';
   return (
     <>
       <section className="placement-panel" aria-label="Fleet placement">
         <div role="group" className="inventory" aria-label="Ships left to place">
-          {[4, 3, 2, 1].map((n) => {
+          {[...new Set(fleet)].map((n) => {
             const left = remaining.filter((x) => x === n).length;
             return (
               <button
@@ -106,7 +123,7 @@ export function Defense({ side, update }: { side: Side; update: (p: Partial<Side
         <div className="fleet-grid">
           <Board
             own
-            state={{ ...newGame(), sunk: ships.filter((_, i) => i !== draft?.edit) }}
+            state={{ ...newGame(rules), sunk: ships.filter((_, i) => i !== draft?.edit) }}
             selected={draft?.anchor ?? null}
             sinkDraft={draft?.cells ?? null}
             heatmap={false}
@@ -119,8 +136,8 @@ export function Defense({ side, update }: { side: Side; update: (p: Partial<Side
           ) : (
             <>
               <strong>
-                {ships.length}/10 ·{' '}
-                {ships.length === 10 ? 'Complete' : ships.length ? 'Partial' : 'Not recorded'}
+                {ships.length}/{fleet.length} ·{' '}
+                {ships.length === fleet.length ? 'Complete' : ships.length ? 'Partial' : 'Not recorded'}
               </strong>
               <span>
                 {draft
@@ -176,21 +193,23 @@ export function Defense({ side, update }: { side: Side; update: (p: Partial<Side
               <select
                 key={axis}
                 aria-label={'Fleet ' + axis}
-                value={i ? aim % 10 : Math.floor(aim / 10)}
+                value={i ? aim % size : Math.floor(aim / size)}
                 onChange={(e) =>
                   point(
-                    i ? aim - (aim % 10) + Number(e.target.value) : (aim % 10) + 10 * Number(e.target.value),
+                    i
+                      ? aim - (aim % size) + Number(e.target.value)
+                      : (aim % size) + size * Number(e.target.value),
                   )
                 }
               >
-                {Array.from({ length: 10 }, (_, v) => (
+                {Array.from({ length: size }, (_, v) => (
                   <option key={v} value={v}>
                     {i ? v + 1 : String.fromCharCode(65 + v)}
                   </option>
                 ))}
               </select>
             ))}
-            <button onClick={() => select(aim)}>Choose {coordinate(aim)}</button>
+            <button onClick={() => select(aim)}>Choose {coordinate(aim, size)}</button>
           </div>
         )}
         {ships.length > 0 && (

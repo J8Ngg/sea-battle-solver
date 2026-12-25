@@ -19,7 +19,7 @@ export function Recommendation({result, summary, pending, size, shots, misses, d
   const label = complete ? 'Fleet cleared' : drafting ? 'Editing ship' : 'Suggested';
   const name = target == null ? undefined : coordinate(target, size);
   const method = pending ? 'Checking fleet…' : result?.status === 'impossible' ? 'Conflicting evidence'
-    : result?.status === 'unresolved' ? 'Budget reached' : result?.balanced ? 'Balanced search' : result?.method ?? 'Unavailable';
+    : result?.status === 'unresolved' ? 'Budget reached' : result?.opening ? 'Hit search' : result?.balanced ? 'Balanced search' : result?.method ?? 'Unavailable';
   return <div className="recommendation" aria-live="polite" aria-atomic="true">
     <div className="aim">
       <p className="eyebrow">{label}</p>
@@ -37,7 +37,7 @@ export function Recommendation({result, summary, pending, size, shots, misses, d
         <strong className="method">{method}</strong>
         {summary && <>
           {summary.chance ? <span>{summary.forced && 'Forced hit · '}{summary.chance} hit chance</span>
-            : !result?.balanced && <span>{result?.strategyRequested === 'information' ? 'Information unavailable' : 'Placement ranking'}</span>}
+            : !result?.balanced && !result?.opening && <span>{result?.strategyRequested === 'information' ? 'Information unavailable' : 'Placement ranking'}</span>}
           {summary.detail && <span>{summary.detail}</span>}
         </>}
       </>}

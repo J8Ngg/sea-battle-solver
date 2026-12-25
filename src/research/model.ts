@@ -1,5 +1,6 @@
+import { boards, matchesBoard, type Size } from '../engine/modes';
 import { validate } from '../engine/gameState';
-import { DEFAULT_RULES, newGame, type GameState, type Strategy } from '../engine/types';
+import { DEFAULT_RULES, newGame, type GameState, type Rules, type Strategy } from '../engine/types';
 
 export type Outcome = 'won' | 'lost' | 'abandoned' | 'unknown' | 'practice';
 export type Phase = 'setup' | 'during' | 'reconstructed' | 'unknown';
@@ -37,11 +38,7 @@ export const frame = (match: number, source: Source = 'live'): Frame => ({
   outcome: null,
   side: emptySide(),
 });
-export const standard = (s: GameState) =>
-  s.rules.size === 10 &&
-  s.rules.hitContinues &&
-  s.rules.noTouch &&
-  s.rules.fleet.join() === DEFAULT_RULES.fleet.join();
+export const standard = (s: GameState) => matchesBoard(s.rules) && s.rules.hitContinues;
 export const sorted = (cells: number[]) => [...cells].sort((a, b) => a - b);
 export const groups = (ships: number[][]) => ships.map(sorted).sort((a, b) => a[0] - b[0]);
 export const exactKeys = (v: unknown, keys: string) =>
@@ -58,31 +55,31 @@ export function cells(v: unknown, max = 100): v is number[] {
 export function fleet(v: unknown): v is number[][] {
   return Array.isArray(v) && v.length <= 10 && v.every((g) => cells(g, 4) && g.length > 0);
 }
-export function fleetError(ships: number[][]) {
+export function fleetError(ships: number[][], rules: Rules = DEFAULT_RULES) {
   return (
-    validate({ ...newGame(), sunk: ships })[0]
+    validate({ ...newGame(rules), sunk: ships })[0]
       ?.replaceAll('sunk ship', 'ship')
       .replace('Correct that hit or reopen the ship.', 'Move one ship first.') ?? ''
   );
 }
-export function validCount(opponent: unknown, precision: unknown) {
+export function validCount(opponent: unknown, precision: unknown, limit = 100) {
   return precision === 'unknown'
     ? opponent === null
     : (precision === 'exact' || precision === 'estimated') &&
         typeof opponent === 'number' &&
         Number.isInteger(opponent) &&
         opponent >= 0 &&
-        opponent <= 100;
+        opponent <= limit;
 }
-export function validSide(v: Side) {
+export function validSide(v: Side, rules: Rules = DEFAULT_RULES) {
   return (
     exactKeys(v, 'ships phase corrected opponent precision started') &&
     fleet(v.ships) &&
-    !fleetError(v.ships) &&
+    !fleetError(v.ships, rules) &&
     ['setup', 'during', 'unknown', 'reconstructed'].includes(v.phase) &&
     typeof v.started === 'boolean' &&
     typeof v.corrected === 'boolean' &&
-    validCount(v.opponent, v.precision)
+    validCount(v.opponent, v.precision, rules.size ** 2)
   );
 }
 export type Snapshot = Pick<GameState, 'hits' | 'misses' | 'sunk'>;
@@ -112,8 +109,8 @@ export function validTrace(v: unknown): v is Observation[] {
 }
 // Invert the suffix from its final snapshot. A hit already present when a ship
 // sinks is restored, not fired again. No prefix is manufactured for partial data.
-export function replay(s: Snapshot, trace: Observation[], source: Source) {
-  if (s.sunk.length === 10 && trace.length && trace.at(-1)?.[0] !== 'sink') return false;
+export function replay(s: Snapshot, trace: Observation[], source: Source, total = 10) {
+  if (s.sunk.length === total && trace.length && trace.at(-1)?.[0] !== 'sink') return false;
   const hits = new Set(s.hits),
     misses = new Set(s.misses),
     sunk = new Set(s.sunk.map((g) => sorted(g).join()));
@@ -139,7 +136,18 @@ export const researchVersion = {
   build: 'balanced-83f7080-rc4',
   rules: 'standard-10',
 } as const;
-export type Payload = typeof researchVersion & {
+// Keep the original 10x10 wire contract, including fingerprints and idempotent retries.
+export function versionFor(size: Size) {
+  return size === 10
+    ? researchVersion
+    : ({
+        schema: 5,
+        notice: researchVersion.notice,
+        build: 'multiboard-v1',
+        rules: boards[size].id,
+      } as const);
+}
+export type Payload = ReturnType<typeof versionFor> & {
   synthetic: boolean;
   eligible16: true;
   consent: true;

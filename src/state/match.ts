@@ -78,7 +78,7 @@ export function matchReducer(s: Session, a: Event): Session {
   if (result.history === h) return result;
   if (a.type === 'undo' || a.type === 'redo') return { ...result, history: { ...result.history, frames } };
   const e =
-    standard(h.present) && h.present.sunk.length < 10 ? observation(h.present, result.history.present) : null;
+    standard(h.present) && h.present.sunk.length < h.present.rules.fleet.length ? observation(h.present, result.history.present) : null;
   const started = f.side.started || count(result.history.present) > 0;
   const side = { ...f.side, started };
   const updated = frames.slice(0, i + 1).map((t) => (t.match === f.match ? { ...t, side } : t));

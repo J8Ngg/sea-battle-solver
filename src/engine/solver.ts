@@ -1,3 +1,5 @@
+import { matchesBoard } from './modes';
+import { witness as denseWitness } from './witness';
 import { bit, coordinate } from './coordinates';
 import { derive, validate } from './gameState';
 import { candidates, density } from './placements';
@@ -74,15 +76,22 @@ export function solve(state: GameState, options: SolveOptions = {}): SolveResult
   // complete fleet before showing it. A witness proves feasibility, not likelihood.
   result.scores = density(state, prepared);
   const ranked = [...d.available].sort((a, b) => result.scores[b] - result.scores[a] || a - b);
+  const dense = state.rules.size < 10 && matchesBoard(state.rules);
   let witness = enumeration.witness;
   let provenImpossible = 0;
   for (const c of ranked.slice(0, 12)) {
     if (witness?.some(p => Boolean(p.mask & bit(c)))) { result.recommendation = c; break; }
     if (performance.now() >= deadline) break;
-    const certificate = search(prepared, { maxNodes: Math.max(400, Math.floor(maxNodes / 4)), deadline }, undefined, c, true);
+    const certificate = dense ? denseWitness(prepared, Math.max(2000, maxNodes), deadline, c) : search(prepared, { maxNodes: Math.max(400, Math.floor(maxNodes / 4)), deadline }, undefined, c, true);
     result.nodes += certificate.nodes;
     if (certificate.witness) { witness = certificate.witness; result.recommendation = c; break; }
     if (certificate.exhaustive) { result.scores[c] = 0; provenImpossible++; }
+  }
+  if (dense && !witness && performance.now()<deadline && maxNodes>0) {
+    const check=denseWitness(prepared,Math.max(2_000_000,maxNodes),deadline);
+    result.nodes+=check.nodes;
+    if(check.exhaustive){ result.status='impossible'; result.explanation='No legal fleet fits these observations.'; return finish(); }
+    witness=check.witness;
   }
   if (result.recommendation === null && witness) {
     result.recommendation = ranked.find(c => witness!.some(p => Boolean(p.mask & bit(c)))) ?? null;
