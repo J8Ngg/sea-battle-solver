@@ -54,8 +54,6 @@ function offlineShell(): Plugin {
     },
     generateBundle(_, bundle) {
       const assets = [
-        './',
-        './index.html',
         './icon.svg',
         './icon-180.png',
         './icon-192.png',
@@ -63,6 +61,8 @@ function offlineShell(): Plugin {
         './manifest.webmanifest',
         ...Object.keys(bundle).map((name) => `./${name}`),
       ];
+      const entries = Object.keys(bundle).filter(name => /^assets\/index-.*\.(js|css)$/.test(name));
+      if (!entries.some(name => name.endsWith('.js'))) throw Error('Missing app entry');
       this.emitFile({
         type: 'asset',
         fileName: 'sw.js',
@@ -70,11 +70,28 @@ function offlineShell(): Plugin {
 const PREFIX = 'sea-battle:' + self.registration.scope + ':';
 const CACHE = PREFIX + ${JSON.stringify(Date.now().toString(36))};
 const ASSETS = ${JSON.stringify(assets)};
+const ENTRIES = ${JSON.stringify(entries)};
 self.addEventListener('install', event => {
-  // The browser may still have the last release's HTML cached for ten minutes.
-  // Fill each new offline cache from the network, leaving active clients alone.
-  const requests = ASSETS.map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' }));
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(requests)));
+  // A CDN can serve a new worker while the directory URL still serves old HTML.
+  // Fetch one shell for both entry URLs, using only a build-wide cache key.
+  event.waitUntil((async () => {
+    const url = path => new URL(path, self.registration.scope);
+    const page = url('./index.html');
+    page.searchParams.set('build', CACHE.slice(PREFIX.length));
+    const response = await fetch(page, { cache: 'reload', credentials: 'omit', redirect: 'error' });
+    if (!response.ok) throw Error('Offline shell unavailable');
+    const html = await response.clone().text();
+    if (!ENTRIES.every(name => html.includes(name))) throw Error('Offline assets still updating');
+    const cache = await caches.open(CACHE);
+    try {
+      await cache.addAll(ASSETS.map(path => new Request(url(path), { cache: 'reload' })));
+      await cache.put(url('./'), response.clone());
+      await cache.put(url('./index.html'), response);
+    } catch (error) {
+      await caches.delete(CACHE);
+      throw error;
+    }
+  })());
 });
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key))))));
 self.addEventListener('fetch', event => {

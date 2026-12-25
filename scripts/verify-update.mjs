@@ -17,7 +17,9 @@ const server=createServer(async(req,res)=>{
     const name=pathname.slice(base.length)||'index.html';
     let contents=await readFile(`${root}${name}`);
     if(name==='sw.js') contents=Buffer.from(contents.toString().replace(/const CACHE = PREFIX \+ [^;]+;/,`const CACHE = PREFIX + 'update-fixture-${revision}';`));
-    if(name==='index.html') contents=Buffer.from(contents.toString().replace('<head>',`<head><meta name="qa-build" content="${revision}">`));
+    // Simulate an edge still serving revision 1 on both ordinary HTML URLs.
+    const fresh=new URL(req.url,'http://localhost').searchParams.get('build')==='update-fixture-'+revision;
+    if(name==='index.html') contents=Buffer.from(contents.toString().replace('<head>',`<head><meta name="qa-build" content="${fresh?revision:1}">`));
     const extension=name.slice(name.lastIndexOf('.'));
     // Pages serves cacheable HTML. A new worker must fetch the new shell even
     // when the previous HTML is still fresh in the browser's HTTP cache.
