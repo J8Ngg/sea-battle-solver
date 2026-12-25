@@ -118,3 +118,19 @@ test('the guide works at narrow widths with large text even when storage is bloc
   await expect(page.locator('#about')).toHaveJSProperty('open', false);
   await expect(page.getByRole('link', { name: 'Back to board' })).toBeVisible();
 });
+
+test('a disclosure change survives an immediate reload even before toggle dispatch', async ({ page }) => {
+  await page.goto('./');
+  await page.locator('#cell-99').waitFor();
+  for (const open of [true, false]) {
+    const loaded = page.waitForEvent('load');
+    await page.evaluate((open) => {
+      const guide = document.querySelector<HTMLDetailsElement>('#about')!;
+      guide.open = open;
+      window.location.reload();
+    }, open);
+    await loaded;
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('sea-battle-solver:about-open'))).toBe(String(open));
+    await expect(page.locator('#about')).toHaveJSProperty('open', open);
+  }
+});

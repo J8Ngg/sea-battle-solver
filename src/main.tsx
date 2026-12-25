@@ -37,7 +37,10 @@ if (about) {
   revealInstructions();
   savePreference(); // The visitor may have opened the guide while the app loaded.
   window.addEventListener('hashchange', revealInstructions);
-  about.addEventListener('toggle', savePreference);
+  // Native toggle events can still be queued when a fast reload starts.
+  // Commit the actual open attribute at the end of the current task.
+  new MutationObserver(savePreference).observe(about, { attributes: true, attributeFilter: ['open'] });
+  window.addEventListener('pagehide', savePreference);
 }
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
